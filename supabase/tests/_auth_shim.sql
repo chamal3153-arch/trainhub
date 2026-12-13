@@ -1,0 +1,23 @@
+-- Local-only Supabase shim so schema.sql + migrations load in bare Postgres.
+-- NOT for production — Supabase provides auth.users, auth.uid() and the
+-- anon/authenticated/service_role roles itself.
+CREATE SCHEMA IF NOT EXISTS auth;
+
+CREATE TABLE IF NOT EXISTS auth.users (
+  id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email              TEXT UNIQUE,
+  raw_user_meta_data JSONB DEFAULT '{}'::jsonb,
+  created_at         TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- auth.uid() reads the JWT 'sub' in Supabase; locally driven by a GUC.
+CREATE OR REPLACE FUNCTION auth.uid()
+RETURNS UUID LANGUAGE sql STABLE AS $$
+  SELECT NULLIF(current_setting('test.user_id', true), '')::uuid;
+$$;
+
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='anon')          THEN CREATE ROLE anon          NOLOGIN NOBYPASSRLS; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='authenticated') THEN CREATE ROLE authenticated NOLOGIN NOBYPASSRLS; END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='service_role')  THEN CREATE ROLE service_role  NOLOGIN NOBYPASSRLS; END IF;
+END $$;
