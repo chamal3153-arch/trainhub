@@ -7,7 +7,8 @@ export default async function SopsLayout({ children }: { children: React.ReactNo
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  let userName = 'User', userRole = 'Bookkeeper', completionRate = 0
+  let userName = 'User', userRole = 'Bookkeeper'
+  const completionRate = 0
 
   if (user) {
     try {

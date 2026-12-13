@@ -250,7 +250,7 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
       const quizAvg = withQuizzes.length > 0
         ? Math.round((withQuizzes.reduce((s, l) => s + (l.quizAverage ?? 0), 0) / withQuizzes.length) * 10) / 10 : null
 
-      let y = statRow(doc, autoTable, 34, [
+      const y = statRow(doc, autoTable, 34, [
         ['TEAM MEMBERS', String(learners.length)],
         ['AVERAGE COMPLETION', `${avg}%`],
         ['AVG QUIZ SCORE', quizAvg != null ? `${quizAvg}%` : '—'],
