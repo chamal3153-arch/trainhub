@@ -47,12 +47,12 @@ export async function GET(request: NextRequest) {
     }
 
     // 1. Look up profile by user ID
-    const profiles1: any[] = await sbAdmin(`profiles?id=eq.${user.id}&select=id,role`) ?? []
-    let profile: { id: string; role: string } | null = profiles1[0] ?? null
+    const profiles1: any[] = await sbAdmin(`profiles?id=eq.${user.id}&select=id,role,org_id`) ?? []
+    let profile: { id: string; role: string; org_id: string } | null = profiles1[0] ?? null
 
     // 2. If not found by ID, look up by email (handles Google re-auth creating a new UUID)
     if (!profile && user.email) {
-      const profiles2: any[] = await sbAdmin(`profiles?email=eq.${encodeURIComponent(user.email)}&select=id,role`) ?? []
+      const profiles2: any[] = await sbAdmin(`profiles?email=eq.${encodeURIComponent(user.email)}&select=id,role,org_id`) ?? []
       const byEmail = profiles2[0] ?? null
       if (byEmail) {
         await sbAdmin(`profiles?id=eq.${byEmail.id}`, {
@@ -81,8 +81,8 @@ export async function GET(request: NextRequest) {
         const pRows: any[] = await sbAdmin(`profiles?id=eq.${user.id}&select=full_name`) ?? []
         const fullName = pRows[0]?.full_name ?? user.email.split('@')[0]
 
-        // Get all admin emails to notify
-        const adminRows: any[] = await sbAdmin(`profiles?role=eq.admin&select=email`) ?? []
+        // Notify only admins in the new member's own organization.
+        const adminRows: any[] = await sbAdmin(`profiles?role=eq.admin&org_id=eq.${profile.org_id}&select=email`) ?? []
         const adminEmails = adminRows.map((a: any) => a.email).filter(Boolean)
 
         await Promise.allSettled([

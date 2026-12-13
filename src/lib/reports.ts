@@ -76,16 +76,19 @@ async function sbAll(path: string): Promise<any[]> {
 
 // Exported so admin/reports/page.tsx's module/client breakdown sections use
 // the same fully-paginated data instead of duplicating (and re-breaking) this.
-export async function getAllStepProgress(): Promise<{ user_id: string; step_id: string; completed_at: string }[]> {
-  return sbAll('step_progress?select=user_id,step_id,completed_at')
+// orgId scopes the query to one tenant — service-role bypasses RLS, so this
+// filter is the ONLY thing preventing cross-company data leakage.
+export async function getAllStepProgress(orgId: string): Promise<{ user_id: string; step_id: string; completed_at: string }[]> {
+  return sbAll(`step_progress?org_id=eq.${orgId}&select=user_id,step_id,completed_at`)
 }
 
-export async function getLearnerReports(): Promise<LearnerReport[]> {
+export async function getLearnerReports(orgId: string): Promise<LearnerReport[]> {
+  const o = `org_id=eq.${orgId}`
   const [users, subjects, stepProgress, quizCompletions] = await Promise.all([
-    sb('profiles?role=eq.user&select=id,full_name,email,pod&order=full_name'),
-    sb('subjects?select=id,title,emoji,order_index,is_client_training,topics(id,title,steps(id))&order=order_index'),
-    sbAll('step_progress?select=user_id,step_id,completed_at'),
-    sbAll('topic_quiz_completions?select=user_id,topic_id,score,passed,completed_at'),
+    sb(`profiles?role=eq.user&${o}&select=id,full_name,email,pod&order=full_name`),
+    sb(`subjects?${o}&select=id,title,emoji,order_index,is_client_training,topics(id,title,steps(id))&order=order_index`),
+    sbAll(`step_progress?${o}&select=user_id,step_id,completed_at`),
+    sbAll(`topic_quiz_completions?${o}&select=user_id,topic_id,score,passed,completed_at`),
   ])
 
   const stepIdsOf = (s: any): string[] =>

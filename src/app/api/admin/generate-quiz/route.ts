@@ -1,26 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const ANON   = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY!
-
-async function getAdminUserId(token: string): Promise<string | null> {
-  const r = await fetch(`${SB_URL}/auth/v1/user`, {
-    headers: { 'apikey': ANON, 'Authorization': `Bearer ${token}` },
-  })
-  if (!r.ok) return null
-  const user = await r.json()
-  const userId = user?.id
-  if (!userId) return null
-
-  // Check admin role in profiles
-  const pr = await fetch(`${SB_URL}/rest/v1/profiles?id=eq.${userId}&select=role&limit=1`, {
-    headers: { 'apikey': SVC, 'Authorization': `Bearer ${SVC}` },
-  })
-  const profiles = await pr.json()
-  const role = profiles?.[0]?.role
-  return role === 'admin' ? userId : null
-}
+import { requireAdmin, SB_URL, SVC } from '@/lib/supabase/admin'
 
 function extractText(node: any): string {
   if (!node) return ''
@@ -34,16 +13,16 @@ function extractText(node: any): string {
 export async function POST(req: NextRequest) {
   try {
     const token = req.headers.get('Authorization')?.split(' ')[1]
-    if (!token) return NextResponse.json({ error: 'No auth token' }, { status: 401 })
-    const adminId = await getAdminUserId(token)
-    if (!adminId) return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
+    const caller = await requireAdmin(token)
+    if (!caller) return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
 
     const { topicId, force = false } = await req.json()
     if (!topicId) return NextResponse.json({ error: 'topicId required' }, { status: 400 })
 
-    // Fetch topic with steps
+    // Fetch topic with steps — scoped to the caller's org so a topicId from
+    // another tenant simply resolves to "not found".
     const topicRes = await fetch(
-      `${SB_URL}/rest/v1/topics?id=eq.${topicId}&select=id,title,ai_quiz,steps(id,title,content,order_index)&limit=1`,
+      `${SB_URL}/rest/v1/topics?id=eq.${topicId}&org_id=eq.${caller.orgId}&select=id,title,ai_quiz,steps(id,title,content,order_index)&limit=1`,
       { headers: { 'apikey': SVC, 'Authorization': `Bearer ${SVC}` } }
     )
     const topics = await topicRes.json()

@@ -5,7 +5,7 @@ const ANON   = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY!
 
 // Verify caller is an admin — pure fetch, no supabase-js
-async function verifyAdmin(token: string): Promise<{ id: string; email: string } | null> {
+async function verifyAdmin(token: string): Promise<{ id: string; email: string; orgId: string } | null> {
   const r1 = await fetch(`${SB_URL}/auth/v1/user`, {
     headers: { 'apikey': ANON, 'Authorization': `Bearer ${token}` },
   })
@@ -13,12 +13,13 @@ async function verifyAdmin(token: string): Promise<{ id: string; email: string }
   const user = await r1.json()
   if (!user?.id) return null
 
-  const r2 = await fetch(`${SB_URL}/rest/v1/profiles?select=role&id=eq.${user.id}&limit=1`, {
+  const r2 = await fetch(`${SB_URL}/rest/v1/profiles?select=role,org_id&id=eq.${user.id}&limit=1`, {
     headers: { 'apikey': SVC, 'Authorization': `Bearer ${SVC}` },
   })
   if (!r2.ok) return null
   const profiles = await r2.json()
-  return profiles?.[0]?.role === 'admin' ? { id: user.id, email: user.email } : null
+  const row = profiles?.[0]
+  return row?.role === 'admin' && row?.org_id ? { id: user.id, email: user.email, orgId: row.org_id } : null
 }
 
 // GET — list pending invites (invited but never accepted)
@@ -50,24 +51,27 @@ export async function GET(req: NextRequest) {
         invited_at: u.invited_at,
       }))
 
+    // Scope to the caller's organization: only keep pending invites whose
+    // profile belongs to caller.orgId. (The auth admin list spans all tenants.)
+    let scoped = pending
     if (pending.length > 0) {
       const ids = pending.map((p: any) => p.id).join(',')
-      const r2 = await fetch(`${SB_URL}/rest/v1/profiles?select=id,role,full_name&id=in.(${ids})`, {
+      const r2 = await fetch(`${SB_URL}/rest/v1/profiles?select=id,role,full_name,org_id&id=in.(${ids})`, {
         headers: { 'apikey': SVC, 'Authorization': `Bearer ${SVC}` },
       })
-      if (r2.ok) {
-        const profiles: any[] = await r2.json()
-        const pm = Object.fromEntries(profiles.map((p: any) => [p.id, p]))
-        pending.forEach((p: any) => {
-          if (pm[p.id]) {
-            p.role = pm[p.id].role ?? 'user'
-            p.full_name = pm[p.id].full_name || p.full_name
-          }
-        })
-      }
+      const pm: Record<string, any> = r2.ok
+        ? Object.fromEntries((await r2.json()).map((p: any) => [p.id, p]))
+        : {}
+      scoped = pending
+        .filter((p: any) => pm[p.id]?.org_id === caller.orgId)
+        .map((p: any) => ({
+          ...p,
+          role: pm[p.id]?.role ?? 'user',
+          full_name: pm[p.id]?.full_name || p.full_name,
+        }))
     }
 
-    return NextResponse.json({ pending })
+    return NextResponse.json({ pending: scoped })
   } catch (e: any) {
     return NextResponse.json({ error: `Exception: ${e?.message ?? String(e)}` }, { status: 500 })
   }
@@ -84,6 +88,15 @@ export async function DELETE(req: NextRequest) {
     const { userId } = await req.json()
     if (!userId) return NextResponse.json({ error: 'userId required' }, { status: 400 })
     if (userId === caller.id) return NextResponse.json({ error: 'Cannot revoke your own account' }, { status: 400 })
+
+    // The target must belong to the caller's organization.
+    const pr = await fetch(`${SB_URL}/rest/v1/profiles?select=org_id&id=eq.${userId}&limit=1`, {
+      headers: { 'apikey': SVC, 'Authorization': `Bearer ${SVC}` },
+    })
+    const prRows = pr.ok ? await pr.json() : []
+    if (prRows?.[0]?.org_id !== caller.orgId) {
+      return NextResponse.json({ error: 'User not found in your organization' }, { status: 404 })
+    }
 
     // Fetch user to confirm they haven't accepted yet
     const r1 = await fetch(`${SB_URL}/auth/v1/admin/users/${userId}`, {

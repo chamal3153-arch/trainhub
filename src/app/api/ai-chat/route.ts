@@ -1,7 +1,7 @@
 export const maxDuration = 30
 
 import { NextRequest } from 'next/server'
-import { createClient as createSupabaseAdmin } from '@supabase/supabase-js'
+import { createClient } from '@/lib/supabase/server'
 
 const BASE_PROMPT = `You are a helpful, friendly AI assistant built into TrainHub — a training platform for a bookkeeping team at a company called GP (General Practice). Your role is to help team members quickly find information, understand their training materials, and get answers about their responsibilities and company policies.
 
@@ -59,6 +59,18 @@ function selectRelevantFiles(
 export async function POST(req: NextRequest) {
   const { messages, userContext } = await req.json()
 
+  // Authenticate the caller. The session (anon-key) client is RLS-scoped, so
+  // the knowledge base it reads below is automatically limited to the user's
+  // own organization — no cross-tenant context can leak into the AI prompt.
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) {
+    return new Response(
+      JSON.stringify({ error: 'Not authenticated.' }),
+      { status: 401, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
   if (!process.env.ANTHROPIC_API_KEY) {
     return new Response(
       JSON.stringify({ error: 'AI assistant is not configured. Please add ANTHROPIC_API_KEY to your environment.' }),
@@ -66,14 +78,11 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  // Fetch knowledge base files — 5s timeout so it never blocks the AI response
+  // Fetch knowledge base files — 5s timeout so it never blocks the AI response.
+  // RLS scopes this to the caller's organization automatically.
   let knowledgeSection = ''
   try {
-    const admin = createSupabaseAdmin(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    )
-    const kbPromise = admin
+    const kbPromise = supabase
       .from('knowledge_files')
       .select('name, content')
       .order('created_at', { ascending: true })

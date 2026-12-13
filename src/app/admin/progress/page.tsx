@@ -3,6 +3,7 @@ export const dynamic = 'force-dynamic'
 import Link from 'next/link'
 import { Users, TrendingUp, CheckCircle2, Clock, Award, ChevronRight } from 'lucide-react'
 import { formatRelativeDate } from '@/lib/utils'
+import { createClient } from '@/lib/supabase/server'
 
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY!
@@ -14,6 +15,15 @@ async function sbFetch(path: string) {
   })
   if (!r.ok) return []
   return r.json()
+}
+
+/** The signed-in admin's organization — scopes every service-role read below. */
+async function currentOrgId(): Promise<string | null> {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return null
+  const { data } = await supabase.from('profiles').select('org_id').eq('id', user.id).single()
+  return data?.org_id ?? null
 }
 
 function pct(done: number, total: number) {
@@ -29,14 +39,27 @@ function statusOf(done: number, total: number, started: boolean) {
 }
 
 export default async function ProgressPage() {
+  const orgId = await currentOrgId()
+  if (!orgId) {
+    return (
+      <div className="p-6 md:p-8 max-w-6xl">
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Learner Progress</h1>
+        <p className="text-slate-400 text-sm mt-4">Unable to resolve your organization. Please sign in again.</p>
+      </div>
+    )
+  }
+  const o = `org_id=eq.${orgId}`
+
+  // Every read is scoped to the admin's organization — service-role bypasses
+  // RLS, so these filters are what enforce tenant isolation on this page.
   const [profiles, assignments, subjects, topics, steps, rawProgress, attempts] = await Promise.all([
-    sbFetch('profiles?role=neq.admin&select=id,full_name,email,created_at&order=full_name.asc'),
-    sbFetch('assignments?select=user_id,subject_id'),
-    sbFetch('subjects?select=id,title,emoji,cover_color'),
-    sbFetch('topics?select=id,subject_id'),
-    sbFetch('steps?select=id,topic_id'),
-    sbFetch('step_progress?select=user_id,step_id,completed_at'),
-    sbFetch('quiz_attempts?select=user_id,passed,score,completed_at'),
+    sbFetch(`profiles?role=neq.admin&${o}&select=id,full_name,email,created_at&order=full_name.asc`),
+    sbFetch(`assignments?${o}&select=user_id,subject_id`),
+    sbFetch(`subjects?${o}&select=id,title,emoji,cover_color`),
+    sbFetch(`topics?${o}&select=id,subject_id`),
+    sbFetch(`steps?${o}&select=id,topic_id`),
+    sbFetch(`step_progress?${o}&select=user_id,step_id,completed_at`),
+    sbFetch(`quiz_attempts?${o}&select=user_id,passed,score,completed_at`),
   ])
 
   // Build lookup maps

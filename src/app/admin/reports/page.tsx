@@ -55,6 +55,22 @@ function toStatus(pct: number, started: boolean): Status {
 export default async function ReportsPage() {
   const supabase = await createClient()
 
+  // Resolve the admin's organization to scope the service-role report queries.
+  const { data: { user } } = await supabase.auth.getUser()
+  const { data: me } = user
+    ? await supabase.from('profiles').select('org_id').eq('id', user.id).single()
+    : { data: null }
+  const orgId = me?.org_id as string | undefined
+
+  if (!orgId) {
+    return (
+      <div className="p-6 md:p-8 max-w-6xl">
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Reports</h1>
+        <p className="text-slate-400 text-sm mt-4">Unable to resolve your organization. Please sign in again.</p>
+      </div>
+    )
+  }
+
   const [
     { data: users },
     { data: subjects },
@@ -65,10 +81,10 @@ export default async function ReportsPage() {
     supabase.from('subjects').select('id, title, emoji, order_index, is_client_training, topics(id, title, steps(id))').order('order_index'),
     // Paginated — an unfiltered Supabase query silently caps at ~1000 rows,
     // which was quietly dropping the team's most recent step completions.
-    getAllStepProgress(),
+    getAllStepProgress(orgId),
     // Same computation the "Download PDF" button re-fetches fresh at click
     // time — kept in one place (src/lib/reports.ts) so the two can never disagree.
-    getLearnerReports(),
+    getLearnerReports(orgId),
   ])
 
   // ── Categorise modules (for the module/client breakdown sections below) ────

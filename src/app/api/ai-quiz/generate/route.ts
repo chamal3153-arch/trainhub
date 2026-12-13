@@ -1,18 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-
-const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
-const ANON   = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY!
-
-// ── Verify JWT token with Supabase ──────────────────────────────────────────
-async function verifyUser(token: string): Promise<string | null> {
-  const r = await fetch(`${SB_URL}/auth/v1/user`, {
-    headers: { 'apikey': ANON, 'Authorization': `Bearer ${token}` },
-  })
-  if (!r.ok) return null
-  const user = await r.json()
-  return user?.id ?? null
-}
+import { getCaller, SB_URL, SVC } from '@/lib/supabase/admin'
 
 // ── Extract plain text from TipTap JSONB content ────────────────────────────
 function extractText(node: any): string {
@@ -28,16 +15,16 @@ export async function POST(req: NextRequest) {
   try {
     // Auth check
     const token = req.headers.get('Authorization')?.split(' ')[1]
-    if (!token) return NextResponse.json({ error: 'No auth token' }, { status: 401 })
-    const userId = await verifyUser(token)
-    if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const caller = await getCaller(token)
+    if (!caller) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
     const { topicId } = await req.json()
     if (!topicId) return NextResponse.json({ error: 'topicId required' }, { status: 400 })
 
-    // Fetch the topic (with existing ai_quiz and steps)
+    // Fetch the topic (with existing ai_quiz and steps) — scoped to the
+    // caller's org so a topicId from another tenant is "not found".
     const topicRes = await fetch(
-      `${SB_URL}/rest/v1/topics?id=eq.${topicId}&select=id,title,ai_quiz,steps(id,title,content,order_index)&limit=1`,
+      `${SB_URL}/rest/v1/topics?id=eq.${topicId}&org_id=eq.${caller.orgId}&select=id,title,ai_quiz,steps(id,title,content,order_index)&limit=1`,
       { headers: { 'apikey': SVC, 'Authorization': `Bearer ${SVC}` } }
     )
     const topics = await topicRes.json()

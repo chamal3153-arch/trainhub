@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS organizations (
                            CHECK (subscription_status IN
                              ('trialing','active','past_due','canceled','incomplete','unpaid')),
   plan                   TEXT NOT NULL DEFAULT 'standard',
-  trial_ends_at          TIMESTAMPTZ DEFAULT (NOW() + INTERVAL '14 days'),
+  trial_ends_at          TIMESTAMPTZ DEFAULT (NOW() + INTERVAL '3 days'),
   created_at             TIMESTAMPTZ DEFAULT NOW()
 );
 
