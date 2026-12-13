@@ -1,0 +1,19 @@
+name = "trainhub"
+main = ".open-next/worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = ".open-next/assets"
+
+[vars]
+NEXT_PUBLIC_SUPABASE_URL = "https://yqefhohpfdcfripuswpw.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZWZob2hwZmRjZnJpcHVzd3B3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0MjA1MzEsImV4cCI6MjA5NDk5NjUzMX0.fWeJDJi8W_tZS99evVuXqa2xK_g8aFDRGKctdUk9skA"
+RESEND_FROM = "TrainHub <onboarding@resend.dev>"
+
+# Secrets — set via: wrangler secret put ANTHROPIC_API_KEY (etc.)
+# ANTHROPIC_API_KEY
+# NEXT_PUBLIC_ANTHROPIC_API_KEY
+# SUPABASE_SERVICE_ROLE_KEY
+# RESEND_API_KEY

@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+.next/
+out/
+dist/
+build/
+.open-next/
+.wrangler/
+
+# Env files — NEVER commit secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude
+.claude/
+
+# Local Netlify folder
+.netlify
+
+# Non-TrainHub / one-time scripts
+public/app.js
+public/app.css
+public/index.html
+call-reports.html
+render.yaml
+PROJECT_INSTRUCTIONS.md
+scripts/scrape-trainual.js
+scripts/trainual-data.json
+scripts/trainual-debug.html
+scripts/trainual-import.sql
+scripts/nav-login.js
+scripts/github-push.mjs
+scripts/upload-kb.mjs
+scripts/upload-pdfs.mjs
+scripts/run-seed-team-training.mjs
