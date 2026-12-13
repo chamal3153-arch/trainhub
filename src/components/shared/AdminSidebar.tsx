@@ -7,8 +7,9 @@ import { cn } from '@/lib/utils'
 import React, { useEffect, useState } from 'react'
 import {
   LayoutDashboard, BookOpen, Users, Bell,
-  BarChart3, LogOut, GraduationCap, HelpCircle, Eye, Brain, Building2, FileText, TrendingUp,
+  BarChart3, LogOut, HelpCircle, Eye, Brain, Building2, FileText, TrendingUp,
 } from 'lucide-react'
+import { BrandMark } from './BrandMark'
 
 interface NavItem {
   href: string
@@ -95,15 +96,7 @@ export function AdminSidebar({ userName, userEmail }: AdminSidebarProps) {
     <aside className="w-[220px] h-full bg-[#1E1B4B] flex flex-col shrink-0 select-none overflow-y-auto">
       {/* Logo */}
       <div className="px-5 h-16 flex items-center border-b border-white/[0.07]">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-md">
-            <GraduationCap className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="text-white font-semibold text-sm leading-none">TrainHub</p>
-            <p className="text-violet-500 text-[10px] mt-0.5 leading-none">Admin Portal</p>
-          </div>
-        </div>
+        <BrandMark subtitle="Admin Portal" />
       </div>
 
       {/* Grouped nav */}

@@ -4,6 +4,7 @@ import { GraduationCap, CheckCircle2, Clock, AlertTriangle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { hasAccess, trialActive, trialDaysLeft, type OrgBilling } from '@/lib/access'
 import { billingConfigured, PLAN_PRICE_LABEL } from '@/lib/stripe'
+import { APP_NAME } from '@/lib/brand'
 import BillingActions from './BillingActions'
 
 export const dynamic = 'force-dynamic'
@@ -74,7 +75,7 @@ export default async function BillingPage({
           <div className="w-8 h-8 rounded-lg bg-violet-700 flex items-center justify-center">
             <GraduationCap className="w-4 h-4 text-white" />
           </div>
-          <span className="font-bold text-slate-900">TrainHub</span>
+          <span className="font-bold text-slate-900">{APP_NAME}</span>
         </div>
         {access && (
           <Link href={isAdmin ? '/admin' : '/dashboard'} className="ml-auto text-sm font-medium text-violet-600 hover:text-violet-800">

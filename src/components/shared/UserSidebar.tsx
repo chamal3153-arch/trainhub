@@ -69,7 +69,7 @@ export function UserSidebar({ userName }: { userName?: string }) {
             <GraduationCap className="w-4 h-4 text-white" />
           </div>
           <div>
-            <p className="text-white font-semibold text-sm leading-none">TrainHub</p>
+            <p className="text-white font-semibold text-sm leading-none">MyLearning</p>
             <p className="text-violet-500 text-[10px] mt-0.5 leading-none">Learner Portal</p>
           </div>
         </div>

@@ -1,13 +1,14 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextRequest, NextResponse } from 'next/server'
 import { welcomeEmail, newMemberEmail } from '@/lib/emails'
+import { APP_NAME, DEFAULT_EMAIL_FROM } from '@/lib/brand'
 
 export async function GET(request: NextRequest) {
   // Read secrets at request time — Cloudflare Workers secrets aren't available at module load
   const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
   const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY!
   const RESEND_KEY = process.env.RESEND_API_KEY
-  const FROM = process.env.RESEND_FROM ?? 'TrainHub <onboarding@resend.dev>'
+  const FROM = process.env.RESEND_FROM ?? DEFAULT_EMAIL_FROM
 
   async function sbAdmin(path: string, opts?: RequestInit) {
     const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
@@ -90,14 +91,14 @@ export async function GET(request: NextRequest) {
           fetch('https://api.resend.com/emails', {
             method: 'POST',
             headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ from: FROM, to: user.email, subject: 'Welcome to TrainHub! 🎉', html: welcomeEmail({ fullName, appUrl: origin }) }),
+            body: JSON.stringify({ from: FROM, to: user.email, subject: `Welcome to ${APP_NAME}! 🎉`, html: welcomeEmail({ fullName, appUrl: origin }) }),
           }),
           // Notification to all admins
           ...adminEmails.map(adminEmail =>
             fetch('https://api.resend.com/emails', {
               method: 'POST',
               headers: { Authorization: `Bearer ${RESEND_KEY}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ from: FROM, to: adminEmail, subject: `${fullName} just joined TrainHub 👋`, html: newMemberEmail({ userName: fullName, userEmail: user.email!, appUrl: origin }) }),
+              body: JSON.stringify({ from: FROM, to: adminEmail, subject: `${fullName} just joined ${APP_NAME} 👋`, html: newMemberEmail({ userName: fullName, userEmail: user.email!, appUrl: origin }) }),
             })
           ),
         ])

@@ -32,7 +32,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   } catch { /* fail silently */ }
 
   const userName = profile?.full_name ?? 'User'
-  const userRole = profile?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+  const userRole = profile?.role === 'admin' ? 'Administrator' : 'Member'
 
   return (
     <UserClientWrapper userName={userName} userRole={userRole} completionRate={completionRate}>

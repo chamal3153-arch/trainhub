@@ -3,6 +3,7 @@ import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { resend, FROM } from '@/lib/resend'
 import { inviteEmail, welcomeEmail } from '@/lib/emails'
 import { newInviteCode } from '@/lib/invite'
+import { APP_NAME } from '@/lib/brand'
 
 const SB_URL = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const ANON   = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -119,7 +120,7 @@ export async function POST(req: NextRequest) {
       await resend.emails.send({
         from: FROM,
         to: email,
-        subject: `You've been invited to TrainHub`,
+        subject: `You've been invited to ${APP_NAME}`,
         html: inviteEmail({ fullName: fullName ?? email.split('@')[0], inviteUrl, invitedByName }),
       })
     }

@@ -23,7 +23,7 @@ export default async function AdminSettingsPage({
 
   const userName  = profile?.full_name ?? ''
   const userEmail = user.email ?? profile?.email ?? ''
-  const userRole  = profile?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+  const userRole  = profile?.role === 'admin' ? 'Administrator' : 'Member'
 
   return (
     <div className="h-full">

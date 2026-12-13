@@ -5,7 +5,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
-import { LayoutDashboard, BookOpen, TrendingUp, Wrench, Settings, Building2, FileText, GraduationCap, LogOut, CheckSquare } from 'lucide-react'
+import { LayoutDashboard, BookOpen, TrendingUp, Wrench, Settings, Building2, FileText, LogOut, CheckSquare } from 'lucide-react'
+import { BrandMark } from './BrandMark'
 
 const mainItems = [
   { href: '/dashboard',       icon: LayoutDashboard, label: 'Home',            exact: true  },
@@ -86,15 +87,7 @@ export function UserNarrowSidebar({ userName }: Props) {
     <aside className="w-[200px] min-h-screen bg-[#1E1B4B] flex flex-col shrink-0 select-none">
       {/* Logo */}
       <div className="px-5 h-16 flex items-center border-b border-white/[0.07]">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-md">
-            <GraduationCap className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="text-white font-semibold text-sm leading-none">TrainHub</p>
-            <p className="text-violet-500 text-[10px] mt-0.5 leading-none">Learner Portal</p>
-          </div>
-        </div>
+        <BrandMark subtitle="Learner Portal" />
       </div>
 
       {/* Nav */}

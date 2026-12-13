@@ -1,5 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// TrainHub AI Engine — rule-based assistant powered by live Supabase data
+// AI Engine — rule-based assistant powered by live Supabase data.
+// Organization-agnostic: all specifics come from the caller's own data (ctx).
 // No external API key required.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -106,7 +107,7 @@ function responsibilitiesResponse(ctx: AiContext): string {
   const inProg = ctx.modules.filter(m => m.percent > 0 && m.percent < 100)
   const notYet = ctx.modules.filter(m => m.percent === 0)
 
-  let msg = `As a **${ctx.userRole}** at GP, your main responsibility is to complete your assigned training and apply those skills to your bookkeeping work.\n\n`
+  let msg = `As a **${ctx.userRole}**, your main responsibility is to complete your assigned training and apply those skills to your day-to-day work.\n\n`
 
   if (inProg.length > 0) {
     msg += `**Your current priority** is to finish modules in progress:\n`
@@ -125,28 +126,8 @@ function responsibilitiesResponse(ctx: AiContext): string {
 }
 
 function teamResponse(): string {
-  return `GP's bookkeeping team is organised into **3 pods**:\n\n` +
-    `• **MAS Legato** — led by Ridmal\n` +
-    `• **Jemajo** — led by Mahesh\n` +
-    `• **Philippines** — led by Jobelle\n\n` +
-    `The team has around 30 members in total. Reach out to your pod lead for team-specific questions.`
-}
-
-function xeroResponse(): string {
-  return `**Xero** is your main cloud-based accounting platform. It's used for:\n\n` +
-    `• Client account management & reconciliation\n` +
-    `• Payroll processing\n` +
-    `• Financial reporting\n` +
-    `• Receiving documents published from Dext Prepare\n\n` +
-    `Check your Library for Xero training modules, and visit xero.com for official guides.`
-}
-
-function dextResponse(): string {
-  return `**Dext Prepare** (formerly Receipt Bank) is your data capture tool. It:\n\n` +
-    `• Automatically extracts data from receipts, invoices and bank statements\n` +
-    `• Publishes documents directly into Xero\n` +
-    `• Saves time on manual data entry\n\n` +
-    `Your Library may have a Dext training module — check there for step-by-step instructions.`
+  return `Your team structure and the people in it are managed by your administrator.\n\n` +
+    `For team-specific questions — who to contact, how your group is organised, or who leads what — reach out to your team lead or administrator.`
 }
 
 function greetingResponse(ctx: AiContext): string {
@@ -170,8 +151,8 @@ function fallbackResponse(query: string): string {
     `• Your training progress & completion rate\n` +
     `• Your assigned modules & steps\n` +
     `• Software & tools your team uses\n` +
-    `• Your responsibilities as a bookkeeper\n` +
-    `• Team pod structure\n\n` +
+    `• Your responsibilities in your role\n` +
+    `• Your team structure\n\n` +
     `For policy questions like PTO, speak to your team lead or check your company's HR documentation.`
 }
 
@@ -188,12 +169,8 @@ export function processQuery(query: string, ctx: AiContext): string {
   if (has(q, 'completion', 'complete', 'progress', 'percent', '%', 'how far', 'how much', 'done', 'finish', 'my training'))
     return progressResponse(ctx)
 
-  // Specific tools
-  if (has(q, 'xero')) return xeroResponse()
-  if (has(q, 'dext', 'receipt bank')) return dextResponse()
-
-  // Tools / software general
-  if (has(q, 'tool', 'software', 'app', 'platform', 'program', 'system', 'fathom', 'asana', 'slack', 'hubdoc', 'hiver', 'quickbook', 'microsoft', 'google workspace'))
+  // Tools / software general (specific tools are resolved from the org's own list)
+  if (has(q, 'tool', 'software', 'app', 'platform', 'program', 'system'))
     return toolsResponse(ctx, q)
 
   // Modules / training
@@ -205,7 +182,7 @@ export function processQuery(query: string, ctx: AiContext): string {
     return responsibilitiesResponse(ctx)
 
   // Team
-  if (has(q, 'team', 'pod', 'colleague', 'who is', 'who are', 'ridmal', 'mahesh', 'jobelle', 'legato', 'jemajo', 'philippines'))
+  if (has(q, 'team', 'pod', 'colleague', 'who is', 'who are'))
     return teamResponse()
 
   // Fallback

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { GraduationCap, ArrowLeft, Mail, CheckCircle2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
+import { APP_NAME } from '@/lib/brand'
 
 export default function ForgotPasswordPage() {
   const [email,   setEmail]   = useState('')
@@ -39,7 +40,7 @@ export default function ForgotPasswordPage() {
           <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center shadow-md">
             <GraduationCap className="w-5 h-5 text-white" />
           </div>
-          <span className="font-bold text-lg text-slate-900">TrainHub</span>
+          <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
         </div>
 
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
@@ -93,7 +94,7 @@ export default function ForgotPasswordPage() {
                       type="email"
                       required
                       autoFocus
-                      placeholder="you@gpbookkeeper.com.au"
+                      placeholder="you@company.com"
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-violet-600 focus:bg-white transition-all"

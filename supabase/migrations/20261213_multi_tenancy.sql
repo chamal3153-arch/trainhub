@@ -41,8 +41,11 @@ CREATE TABLE IF NOT EXISTS organizations (
 );
 
 -- Default organization that owns all pre-existing (single-tenant) data.
+-- On a fresh install this is just a placeholder tenant; the admin renames it
+-- and sets its branding from Settings → Branding. (ON CONFLICT DO NOTHING means
+-- existing installations keep whatever name they already have.)
 INSERT INTO organizations (id, name, slug, subscription_status, plan, trial_ends_at)
-VALUES ('00000000-0000-0000-0000-000000000001', 'GP Bookkeeper', 'gp-bookkeeper', 'active', 'standard', NULL)
+VALUES ('00000000-0000-0000-0000-000000000001', 'My Organization', 'default', 'active', 'standard', NULL)
 ON CONFLICT (id) DO NOTHING;
 
 -- ----------------------------------------------------------------------------

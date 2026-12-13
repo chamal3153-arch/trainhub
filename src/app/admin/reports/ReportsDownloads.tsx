@@ -1,9 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { getInitials, cn } from '@/lib/utils'
 import { Download, FileText, Users, Loader2, AlertCircle } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 
 export interface LearnerModuleRow {
   title: string
@@ -57,16 +58,16 @@ async function pdfDeps() {
   return { jsPDF, autoTable }
 }
 
-function drawHeader(doc: any, title: string, subtitle: string) {
+function drawHeader(doc: any, title: string, subtitle: string, brand: string) {
   doc.setFillColor(...VIOLET)
   doc.rect(0, 0, doc.internal.pageSize.getWidth(), 26, 'F')
   doc.setTextColor(255, 255, 255)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(15)
-  doc.text('TrainHub', 14, 11)
+  doc.text(brand, 14, 11)
   doc.setFontSize(9)
   doc.setFont('helvetica', 'normal')
-  doc.text('GP Bookkeeper Training Platform', 14, 17)
+  doc.text('Training Platform', 14, 17)
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(11)
   doc.text(title, doc.internal.pageSize.getWidth() - 14, 11, { align: 'right' })
@@ -76,14 +77,14 @@ function drawHeader(doc: any, title: string, subtitle: string) {
   doc.setTextColor(...SLATE)
 }
 
-function drawFooter(doc: any) {
+function drawFooter(doc: any, brand: string) {
   const pages = doc.getNumberOfPages()
   for (let i = 1; i <= pages; i++) {
     doc.setPage(i)
     doc.setFontSize(7.5)
     doc.setTextColor(148, 163, 184)
     doc.text(
-      `Generated ${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })} · TrainHub`,
+      `Generated ${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })} · ${brand}`,
       14, doc.internal.pageSize.getHeight() - 8
     )
     doc.text(`Page ${i} of ${pages}`, doc.internal.pageSize.getWidth() - 14, doc.internal.pageSize.getHeight() - 8, { align: 'right' })
@@ -155,6 +156,14 @@ async function fetchFreshLearners(): Promise<LearnerReport[]> {
 export default function ReportsDownloads({ learners: initialLearners }: { learners: LearnerReport[] }) {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [brand, setBrand] = useState(APP_NAME)
+
+  useEffect(() => {
+    createClient().from('organizations').select('name').maybeSingle()
+      .then(({ data }) => { if (data?.name) setBrand(data.name) })
+  }, [])
+
+  const brandSlug = (brand || APP_NAME).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'report'
 
   async function downloadLearnerPdf(initial: LearnerReport) {
     setBusy(initial.email)
@@ -166,7 +175,7 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
       const { jsPDF, autoTable } = await pdfDeps()
       const doc = new jsPDF()
 
-      drawHeader(doc, 'Learner Progress Report', fmtDate(new Date().toISOString()))
+      drawHeader(doc, 'Learner Progress Report', fmtDate(new Date().toISOString()), brand)
 
       // Learner identity
       doc.setFontSize(16)
@@ -224,8 +233,8 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
         })
       }
 
-      drawFooter(doc)
-      doc.save(`trainhub-report-${l.name.toLowerCase().replace(/\s+/g, '-')}.pdf`)
+      drawFooter(doc, brand)
+      doc.save(`${brandSlug}-report-${l.name.toLowerCase().replace(/\s+/g, '-')}.pdf`)
     } catch (e: any) {
       setError(e?.message ?? 'Failed to generate PDF')
     } finally {
@@ -242,7 +251,7 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
       const { jsPDF, autoTable } = await pdfDeps()
       const doc = new jsPDF('landscape')
 
-      drawHeader(doc, 'Team Progress Summary', fmtDate(new Date().toISOString()))
+      drawHeader(doc, 'Team Progress Summary', fmtDate(new Date().toISOString()), brand)
 
       const avg = learners.length > 0
         ? Math.round(learners.reduce((s, l) => s + l.overallPct, 0) / learners.length) : 0
@@ -290,8 +299,8 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
         },
       })
 
-      drawFooter(doc)
-      doc.save('trainhub-team-summary.pdf')
+      drawFooter(doc, brand)
+      doc.save(`${brandSlug}-team-summary.pdf`)
     } catch (e: any) {
       setError(e?.message ?? 'Failed to generate PDF')
     } finally {

@@ -7,14 +7,14 @@ export default async function SopsLayout({ children }: { children: React.ReactNo
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  let userName = 'User', userRole = 'Bookkeeper'
+  let userName = 'User', userRole = 'Member'
   const completionRate = 0
 
   if (user) {
     try {
       const profileRes = await supabase.from('profiles').select('full_name, role').eq('id', user.id).single()
       userName = profileRes.data?.full_name ?? 'User'
-      userRole = profileRes.data?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+      userRole = profileRes.data?.role === 'admin' ? 'Administrator' : 'Member'
     } catch {}
   }
 

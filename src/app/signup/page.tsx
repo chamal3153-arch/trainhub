@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Eye, EyeOff, AlertCircle, GraduationCap, Building2 } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 
 export default function SignupPage() {
   const router = useRouter()
@@ -56,7 +57,7 @@ export default function SignupPage() {
             <div className="w-9 h-9 rounded-xl bg-violet-600 flex items-center justify-center shadow-lg shadow-violet-900/50">
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
-            <span className="text-white font-bold text-lg tracking-tight">TrainHub</span>
+            <span className="text-white font-bold text-lg tracking-tight">{APP_NAME}</span>
           </div>
           <div className="flex-1 flex flex-col justify-center">
             <h1 className="text-[42px] font-extrabold text-white leading-[1.15] tracking-tight">
@@ -80,7 +81,7 @@ export default function SignupPage() {
             <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center">
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-lg text-slate-900">TrainHub</span>
+            <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
           </div>
 
           <div className="mb-7">
@@ -94,7 +95,7 @@ export default function SignupPage() {
                 <Building2 className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   required value={companyName} onChange={e => setCompanyName(e.target.value)}
-                  placeholder="Acme Bookkeeping"
+                  placeholder="Acme Inc."
                   className="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-violet-600 focus:bg-white transition-all"
                 />
               </div>

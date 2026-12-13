@@ -1,11 +1,14 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
+import { brandCssVars, isValidHex } from '@/lib/brand-theme'
+import { APP_NAME, DEFAULT_BRAND_COLOR } from '@/lib/brand'
 import {
   User, Bell, Shield, Settings2, Camera,
   CheckCircle2, AlertCircle, Eye, EyeOff,
-  ChevronRight, Mail, Lock, Globe, Sun, Moon, Laptop,
+  ChevronRight, Mail, Lock, Globe, Sun, Moon, Laptop, Palette,
 } from 'lucide-react'
 
 interface Props {
@@ -16,7 +19,7 @@ interface Props {
   initialTab?: Tab
 }
 
-type Tab   = 'profile' | 'notifications' | 'security' | 'account'
+type Tab   = 'profile' | 'notifications' | 'security' | 'account' | 'branding'
 type Theme = 'light' | 'dark'
 
 // ── All IANA timezones grouped by region ────────────────────────────────────
@@ -138,7 +141,10 @@ function applyTheme(t: Theme) {
 
 // ── Root component ─────────────────────────────────────────────────────────────
 export function SettingsClient({ userId, userName, userEmail, userRole, initialTab }: Props) {
-  const [activeTab, setActiveTab] = useState<Tab>(initialTab ?? 'profile')
+  const isAdmin = userRole === 'Administrator'
+  const [activeTab, setActiveTab] = useState<Tab>(
+    initialTab && (initialTab !== 'branding' || isAdmin) ? initialTab : 'profile'
+  )
 
   return (
     <div className="flex h-full bg-[#f8f8f8]">
@@ -150,6 +156,9 @@ export function SettingsClient({ userId, userName, userEmail, userRole, initialT
           <NavItem icon={Bell}      label="Notifications" tab="notifications" active={activeTab} onClick={() => setActiveTab('notifications')} />
           <NavItem icon={Shield}    label="Security"      tab="security"      active={activeTab} onClick={() => setActiveTab('security')} />
           <NavItem icon={Settings2} label="Account"       tab="account"       active={activeTab} onClick={() => setActiveTab('account')} />
+          {isAdmin && (
+            <NavItem icon={Palette} label="Branding"      tab="branding"      active={activeTab} onClick={() => setActiveTab('branding')} />
+          )}
         </nav>
       </div>
 
@@ -159,6 +168,7 @@ export function SettingsClient({ userId, userName, userEmail, userRole, initialT
         {activeTab === 'notifications' && <NotificationsSection />}
         {activeTab === 'security'      && <SecuritySection      userEmail={userEmail} />}
         {activeTab === 'account'       && <AccountSection       userEmail={userEmail} userRole={userRole} />}
+        {activeTab === 'branding' && isAdmin && <BrandingSection />}
       </div>
     </div>
   )
@@ -245,7 +255,7 @@ function ProfileSection({ userId, userName, userEmail, userRole }: Props) {
   return (
     <div className="max-w-2xl">
       <h1 className="text-2xl font-bold text-slate-900 mb-1">Profile</h1>
-      <p className="text-slate-500 text-sm mb-7">Manage how you appear across TrainHub.</p>
+      <p className="text-slate-500 text-sm mb-7">Manage how you appear across {APP_NAME}.</p>
 
       <SectionCard title="Profile photo" description="This will be displayed across the platform.">
         <div className="flex items-center gap-5">
@@ -349,7 +359,7 @@ function NotificationsSection() {
         <ToggleRow label="Weekly digest"      description="A weekly summary of your overall progress"    checked={prefs.emailDigest}      onChange={() => toggle('emailDigest')} last />
       </SectionCard>
 
-      <SectionCard title="In-app notifications" description="Control what you see inside TrainHub.">
+      <SectionCard title="In-app notifications" description={`Control what you see inside ${APP_NAME}.`}>
         <ToggleRow label="Progress milestones" description="Celebrate when you complete topics or subjects" checked={prefs.inAppProgress} onChange={() => toggle('inAppProgress')} />
         <ToggleRow label="Team updates"        description="When teammates complete training modules"      checked={prefs.inAppMessages} onChange={() => toggle('inAppMessages')} last />
       </SectionCard>
@@ -497,7 +507,7 @@ function AccountSection({ userEmail, userRole }: { userEmail: string; userRole: 
         </div>
       </SectionCard>
 
-      <SectionCard title="Preferences" description="Customize your TrainHub experience.">
+      <SectionCard title="Preferences" description={`Customize your ${APP_NAME} experience.`}>
         <Field label="Timezone">
           <div className="relative">
             <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none z-10" />
@@ -550,6 +560,152 @@ function AccountSection({ userEmail, userRole }: { userEmail: string; userRole: 
       <div className="flex justify-end mt-2">
         <SaveButton onClick={handleSave} saving={false} />
       </div>
+    </div>
+  )
+}
+
+// ── Branding section (admin only) ─────────────────────────────────────────────
+const COLOR_PRESETS = [
+  '#7C3AED', '#4F46E5', '#2563EB', '#0891B2', '#059669',
+  '#CA8A04', '#EA580C', '#DC2626', '#DB2777', '#0F172A',
+]
+
+function BrandingSection() {
+  const router = useRouter()
+  const [orgId,   setOrgId]   = useState<string | null>(null)
+  const [name,    setName]    = useState('')
+  const [color,   setColor]   = useState<string>(DEFAULT_BRAND_COLOR)
+  const [logoUrl, setLogoUrl] = useState<string | null>(null)
+  const [loaded,    setLoaded]    = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [saving,    setSaving]    = useState(false)
+  const [saved,     setSaved]     = useState(false)
+  const [error,     setError]     = useState('')
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    createClient()
+      .from('organizations')
+      .select('id, name, brand_color, logo_url')
+      .maybeSingle()
+      .then(({ data }) => {
+        if (data) {
+          setOrgId(data.id)
+          setName(data.name ?? '')
+          setColor(isValidHex(data.brand_color) ? data.brand_color : DEFAULT_BRAND_COLOR)
+          setLogoUrl(data.logo_url ?? null)
+        }
+        setLoaded(true)
+      })
+  }, [])
+
+  async function handleLogoUpload(file: File) {
+    if (!orgId) return
+    if (!file.type.startsWith('image/')) { setError('Please choose an image file'); return }
+    if (file.size > 2 * 1024 * 1024)     { setError('Image must be under 2MB'); return }
+    setUploading(true); setError('')
+    const supabase = createClient()
+    const ext = (file.name.split('.').pop() || 'png').toLowerCase()
+    const path = `${orgId}/logo.${ext}`
+    const { error: upErr } = await supabase.storage.from('branding').upload(path, file, { upsert: true })
+    if (upErr) { setError(upErr.message); setUploading(false); return }
+    const { data: { publicUrl } } = supabase.storage.from('branding').getPublicUrl(path)
+    setLogoUrl(publicUrl + '?t=' + Date.now())
+    setUploading(false)
+  }
+
+  async function handleSave() {
+    if (!orgId) return
+    if (!name.trim())      { setError('Company name is required'); return }
+    if (!isValidHex(color)) { setError('Pick a valid colour'); return }
+    setSaving(true); setError('')
+    const supabase = createClient()
+    const { error: err } = await supabase
+      .from('organizations')
+      .update({ name: name.trim(), brand_color: color.toUpperCase(), logo_url: logoUrl })
+      .eq('id', orgId)
+    setSaving(false)
+    if (err) { setError(err.message); return }
+    setSaved(true)
+    // Reload so the new name, logo and accent colour apply across the app shell.
+    setTimeout(() => { router.refresh(); window.location.reload() }, 650)
+  }
+
+  const previewCss = isValidHex(color) ? brandCssVars(color) : ''
+
+  return (
+    <div className="max-w-2xl">
+      {/* Live preview: recolours this page while editing. */}
+      {previewCss && <style dangerouslySetInnerHTML={{ __html: previewCss }} />}
+
+      <h1 className="text-2xl font-bold text-slate-900 mb-1">Branding</h1>
+      <p className="text-slate-500 text-sm mb-7">
+        Customize how {APP_NAME} looks for your team — your company name, logo and accent colour.
+      </p>
+
+      {!loaded ? (
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-400">Loading…</div>
+      ) : (
+      <>
+        <SectionCard title="Company name" description="Shown in the sidebar, emails and reports.">
+          <input
+            type="text" value={name} onChange={e => { setName(e.target.value); setError('') }}
+            placeholder="e.g. Acme Inc."
+            className="w-full h-10 px-3 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 transition" />
+        </SectionCard>
+
+        <SectionCard title="Logo" description="Square image works best. PNG or SVG, max 2MB.">
+          <div className="flex items-center gap-5">
+            <div className="w-16 h-16 rounded-xl bg-[#1E1B4B] flex items-center justify-center overflow-hidden shrink-0">
+              {logoUrl
+                ? <img src={logoUrl} alt="Logo" className="w-full h-full object-contain" />
+                : <span className="text-white/40 text-xs">No logo</span>}
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={() => fileRef.current?.click()} disabled={uploading}
+                className="px-4 py-2 text-xs font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-xl transition disabled:opacity-50">
+                {uploading ? 'Uploading…' : logoUrl ? 'Replace logo' : 'Upload logo'}
+              </button>
+              {logoUrl && (
+                <button onClick={() => setLogoUrl(null)} disabled={uploading}
+                  className="px-4 py-2 text-xs font-semibold text-slate-500 hover:text-red-600 transition disabled:opacity-50">
+                  Remove
+                </button>
+              )}
+            </div>
+            <input ref={fileRef} type="file" accept="image/*" className="hidden"
+              onChange={e => { const f = e.target.files?.[0]; if (f) handleLogoUpload(f); e.target.value = '' }} />
+          </div>
+        </SectionCard>
+
+        <SectionCard title="Accent colour" description="Used for buttons, highlights and the active navigation.">
+          <div className="flex flex-wrap gap-2.5 mb-4">
+            {COLOR_PRESETS.map(c => (
+              <button key={c} onClick={() => { setColor(c); setError('') }}
+                aria-label={c}
+                className={`w-9 h-9 rounded-full transition ring-offset-2 ${color.toUpperCase() === c ? 'ring-2 ring-slate-800' : 'hover:scale-110'}`}
+                style={{ backgroundColor: c }}>
+                {color.toUpperCase() === c && <CheckCircle2 className="w-4 h-4 text-white mx-auto" />}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <input type="color" value={isValidHex(color) ? color : DEFAULT_BRAND_COLOR}
+              onChange={e => { setColor(e.target.value.toUpperCase()); setError('') }}
+              className="w-10 h-10 rounded-lg border border-slate-200 cursor-pointer bg-white p-0.5" />
+            <input type="text" value={color} onChange={e => { setColor(e.target.value); setError('') }}
+              className="w-32 h-10 px-3 text-sm font-mono border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 transition"
+              placeholder="#7C3AED" maxLength={7} />
+            <span className="text-xs text-slate-400">Live preview is applied to this page.</span>
+          </div>
+        </SectionCard>
+
+        <Feedback error={error} saved={saved} savedMsg="Branding saved — applying…" />
+        <div className="flex justify-end mt-2">
+          <SaveButton onClick={handleSave} saving={saving} />
+        </div>
+      </>
+      )}
     </div>
   )
 }

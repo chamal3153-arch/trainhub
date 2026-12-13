@@ -1,4 +1,5 @@
 import { BookOpen, CheckCircle2, ExternalLink, Terminal, Database, Key } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 
 const steps = [
   {
@@ -47,7 +48,7 @@ export default function SetupPage() {
           <div className="w-14 h-14 bg-violet-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
             <BookOpen className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">TrainHub Setup</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{APP_NAME} Setup</h1>
           <p className="text-slate-500 text-sm mt-2">
             Connect your Supabase database to get started.
           </p>

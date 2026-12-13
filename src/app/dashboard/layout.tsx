@@ -9,7 +9,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const { data: { user } } = await supabase.auth.getUser()
 
   let userName       = 'User'
-  let userRole       = 'Bookkeeper'
+  let userRole       = 'Member'
   let completionRate = 0
 
   if (user) {
@@ -21,7 +21,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       ])
 
       userName = profileRes.data?.full_name ?? 'User'
-      userRole = profileRes.data?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+      userRole = profileRes.data?.role === 'admin' ? 'Administrator' : 'Member'
 
       const allStepIds: string[] = (assignmentsRes.data ?? []).flatMap((a: any) =>
         (a.subjects as any)?.topics?.flatMap((t: any) =>

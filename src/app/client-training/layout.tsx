@@ -7,7 +7,7 @@ export default async function ClientTrainingLayout({ children }: { children: Rea
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  let userName = 'User', userRole = 'Bookkeeper', completionRate = 0
+  let userName = 'User', userRole = 'Member', completionRate = 0
 
   if (user) {
     try {
@@ -17,7 +17,7 @@ export default async function ClientTrainingLayout({ children }: { children: Rea
         supabase.from('step_progress').select('step_id').eq('user_id', user.id),
       ])
       userName    = profileRes.data?.full_name ?? 'User'
-      userRole    = profileRes.data?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+      userRole    = profileRes.data?.role === 'admin' ? 'Administrator' : 'Member'
       const allIds: string[] = (assignRes.data ?? []).flatMap((a: any) =>
         (a.subjects as any)?.topics?.flatMap((t: any) => t.steps?.map((s: any) => s.id) ?? []) ?? []
       )

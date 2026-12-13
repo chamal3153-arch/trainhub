@@ -63,7 +63,7 @@ export default async function TrainingSubjectPage({ params }: PageParams) {
   const completionRate = percent
 
   const userName = profile?.full_name ?? 'User'
-  const userRole = profile?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+  const userRole = profile?.role === 'admin' ? 'Administrator' : 'Member'
 
   function topicHasQuiz(t: any): boolean {
     return (t.ai_quiz?.questions?.length ?? 0) > 0

@@ -1,4 +1,5 @@
 // Plain HTML email templates — safe for Cloudflare Workers edge runtime
+import { APP_NAME } from '@/lib/brand'
 
 const base = (content: string) => `
 <!DOCTYPE html>
@@ -27,10 +28,10 @@ const base = (content: string) => `
 <body>
 <div class="wrap">
   <div class="header">
-    <div class="header-logo">Train<span>Hub</span></div>
+    <div class="header-logo">${APP_NAME}</div>
   </div>
   <div class="body">${content}</div>
-  <div class="footer"><p>GP Bookkeeper Training Platform &middot; This is an automated message.</p></div>
+  <div class="footer"><p>${APP_NAME} &middot; This is an automated message.</p></div>
 </div>
 </body>
 </html>
@@ -48,7 +49,7 @@ export function inviteEmail({
   return base(`
     <h1>You've been invited 👋</h1>
     <p>Hi ${fullName || 'there'},</p>
-    <p>${invitedByName ? `<strong>${invitedByName}</strong> has invited you` : "You've been invited"} to join <strong>TrainHub</strong> — the GP Bookkeeper training platform.</p>
+    <p>${invitedByName ? `<strong>${invitedByName}</strong> has invited you` : "You've been invited"} to join <strong>${APP_NAME}</strong> — your team's training platform.</p>
     <p>Click the button below to set up your account and get started:</p>
     <a class="btn" href="${inviteUrl}">Accept Invitation</a>
     <hr class="divider" />
@@ -116,7 +117,7 @@ export function nudgeEmail({
       <div class="card-value">${subjectEmoji} ${subjectTitle}</div>
     </div>
     ${dueLine}
-    <p>Log in to TrainHub to view and complete your training:</p>
+    <p>Log in to ${APP_NAME} to view and complete your training:</p>
     <a class="btn" href="${appUrl}/dashboard">Go to Training</a>
     <hr class="divider" />
     <p style="font-size:13px; color:#94a3b8;">You received this because an admin assigned this module to you.</p>
@@ -126,7 +127,7 @@ export function nudgeEmail({
 export function newMemberEmail({ userName, userEmail, appUrl }: { userName: string; userEmail: string; appUrl: string }) {
   return base(`
     <h1>New team member joined 🎉</h1>
-    <p>Someone just accepted their invite and signed up to TrainHub:</p>
+    <p>Someone just accepted their invite and signed up to ${APP_NAME}:</p>
     <div class="card">
       <div class="card-label">New Member</div>
       <div class="card-value">${userName}</div>
@@ -134,15 +135,15 @@ export function newMemberEmail({ userName, userEmail, appUrl }: { userName: stri
     </div>
     <a class="btn" href="${appUrl}/admin/users">View in Admin Panel</a>
     <hr class="divider" />
-    <p style="font-size:13px;color:#94a3b8;">You received this because you are an admin on TrainHub.</p>
+    <p style="font-size:13px;color:#94a3b8;">You received this because you are an admin on ${APP_NAME}.</p>
   `)
 }
 
 export function welcomeEmail({ fullName, appUrl }: { fullName: string; appUrl: string }) {
   return base(`
-    <h1>Welcome to TrainHub! 🎉</h1>
+    <h1>Welcome to ${APP_NAME}! 🎉</h1>
     <p>Hi ${fullName || 'there'},</p>
-    <p>Your account is all set up. TrainHub is where you'll find all your GP Bookkeeper training materials, SOPs, and module assignments.</p>
+    <p>Your account is all set up. ${APP_NAME} is where you'll find all your training materials, SOPs, and module assignments.</p>
     <a class="btn" href="${appUrl}/dashboard">Start Training</a>
     <hr class="divider" />
     <p style="font-size:13px; color:#94a3b8;">If you have any questions, reach out to your trainer or admin.</p>

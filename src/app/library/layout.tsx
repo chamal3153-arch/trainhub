@@ -6,7 +6,7 @@ import { UserClientWrapper } from '@/components/shared/UserClientWrapper'
 export default async function LibraryLayout({ children }: { children: React.ReactNode }) {
   const user = await getUser()
 
-  let userName = 'User', userRole = 'Bookkeeper', completionRate = 0
+  let userName = 'User', userRole = 'Member', completionRate = 0
 
   if (user) {
     // Both cached — if dashboard or another layout already called these,
@@ -16,7 +16,7 @@ export default async function LibraryLayout({ children }: { children: React.Reac
       getCompletionRate(user.id),
     ])
     userName       = profile?.full_name ?? 'User'
-    userRole       = profile?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+    userRole       = profile?.role === 'admin' ? 'Administrator' : 'Member'
     completionRate = rate
   }
 

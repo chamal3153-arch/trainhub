@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { X, SquarePen, Clock, Send, Sparkles, RotateCcw, Square } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { processQuery, type AiContext } from '@/lib/ai-engine'
+import { APP_NAME } from '@/lib/brand'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -104,7 +105,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
 
       setAiCtx({
         userName:       profileRes.data?.full_name ?? userName,
-        userRole:       profileRes.data?.role === 'admin' ? 'Administrator' : 'Bookkeeper',
+        userRole:       profileRes.data?.role === 'admin' ? 'Administrator' : 'Member',
         completionRate: rate,
         modules,
         tools: toolsRes.data ?? [],
@@ -153,7 +154,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
     abortRef.current = abort
 
     try {
-      const ctx = aiCtx ?? { userName, completionRate, userRole: 'Bookkeeper', modules: [], tools: [] }
+      const ctx = aiCtx ?? { userName, completionRate, userRole: 'Member', modules: [], tools: [] }
       const userContext = `Name: ${ctx.userName}, Role: ${ctx.userRole}, Overall completion: ${ctx.completionRate}%, Modules: ${ctx.modules.map(m => `${m.title} (${m.percent}%)`).join(', ') || 'none'}`
 
       // Fetch knowledge base files client-side
@@ -182,7 +183,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
       } catch { /* knowledge base optional */ }
 
       // Call Anthropic directly from browser — no serverless function, no timeout
-      const systemPrompt = `You are a helpful AI assistant built into TrainHub, a training platform for GP Bookkeeper (~30 bookkeepers). Be concise (1-3 short paragraphs). Use the knowledge base documents below if relevant.${knowledgeSection}\n\nUser context: ${userContext}`
+      const systemPrompt = `You are a helpful AI assistant built into ${APP_NAME}, a training platform for teams. Be concise (1-3 short paragraphs). Ground your answers in the organization's own knowledge base documents below when relevant.${knowledgeSection}\n\nUser context: ${userContext}`
 
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
@@ -339,7 +340,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
                   </div>
                   <p className="text-xl font-bold text-slate-900 mb-1">Hey there! 👋</p>
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
-                    I&apos;m your friendly AI teammate, powered by your actual TrainHub data.
+                    I&apos;m your friendly AI teammate, powered by your actual {APP_NAME} data.
                     Ask me about your progress, tools, training modules, or responsibilities.
                   </p>
                   <div className="space-y-2">

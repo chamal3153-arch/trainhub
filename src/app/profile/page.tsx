@@ -81,7 +81,7 @@ export default async function ProfilePage() {
     .map((e: any, i: number) => ({ ...e, rank: i + 1 }))
 
   const userName = profile?.full_name ?? 'User'
-  const userRole = profile?.role === 'admin' ? 'Administrator' : 'Bookkeeper'
+  const userRole = profile?.role === 'admin' ? 'Administrator' : 'Member'
 
   return (
     <UserClientWrapper userName={userName} userRole={userRole} completionRate={completionRate}>

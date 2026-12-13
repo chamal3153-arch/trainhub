@@ -518,7 +518,7 @@ function ClientDetailInner({ params }: Params) {
 
           <div className="mt-3 space-y-2">
             {[
-              { label: 'POD', value: pod, onChange: (v: string) => setPod(v), onBlur: () => saveClientField('pod', pod), placeholder: 'e.g. Jobelle', isSelect: false },
+              { label: 'POD', value: pod, onChange: (v: string) => setPod(v), onBlur: () => saveClientField('pod', pod), placeholder: 'e.g. Team A', isSelect: false },
             ].map(f => (
               <div key={f.label}>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">{f.label}</p>
