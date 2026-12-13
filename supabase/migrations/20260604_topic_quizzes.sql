@@ -17,5 +17,7 @@ CREATE TABLE IF NOT EXISTS topic_quiz_completions (
 
 ALTER TABLE topic_quiz_completions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "tqc_own"        ON topic_quiz_completions;
+DROP POLICY IF EXISTS "tqc_admin_read" ON topic_quiz_completions;
 CREATE POLICY "tqc_own"         ON topic_quiz_completions FOR ALL     USING (auth.uid() = user_id);
 CREATE POLICY "tqc_admin_read"  ON topic_quiz_completions FOR SELECT  USING (is_admin());

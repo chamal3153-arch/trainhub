@@ -38,9 +38,10 @@ echo "# migrations"
 for m in $(ls "$REPO"/supabase/migrations/*.sql | sort); do
   base=$(basename "$m")
   [ "$base" = "20261213_multi_tenancy.sql" ] && continue
-  # Branding migration depends on multi_tenancy and on Supabase's `storage`
-  # schema (absent in vanilla Postgres); it's irrelevant to tenant-RLS isolation.
+  # Branding/avatars migrations depend on Supabase's `storage` schema (absent
+  # in vanilla Postgres) and are irrelevant to tenant-RLS isolation.
   [ "$base" = "20261214_branding.sql" ] && continue
+  [ "$base" = "20261215_avatars_bucket.sql" ] && continue
   # tolerate objects that overlap with schema.sql; fail on anything else
   if ! $PSQL -qf "$m" 2>"$WORK/err"; then
     grep -qiE 'already exists' "$WORK/err" || { echo "ERROR in $base:"; cat "$WORK/err"; exit 1; }
