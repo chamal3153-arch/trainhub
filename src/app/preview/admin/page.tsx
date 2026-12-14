@@ -78,9 +78,9 @@ export default function PreviewAdminDashboard() {
       </CollapsibleSidebar>
 
       {/* Main */}
-      <main className="flex-1 overflow-auto min-w-0 p-8">
+      <main className="flex-1 overflow-auto min-w-0 px-4 pb-8 pt-16 sm:px-6 md:p-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 md:mb-8">
           <div>
             <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">Good morning, Alex 👋</h1>
             <p className="text-slate-400 text-sm mt-0.5">Here's what's happening with your training platform.</p>
@@ -93,7 +93,7 @@ export default function PreviewAdminDashboard() {
         </div>
 
         {/* Stats */}
-        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
           {stats.map((s, i) => (
             <Link key={s.label} href={s.href}>
               <div className="bg-white rounded-2xl border border-slate-100 p-5 hover:shadow-md hover:border-slate-200 transition-all group cursor-pointer animate-fade-up" style={{ animationDelay: `${i * 0.05}s` }}>

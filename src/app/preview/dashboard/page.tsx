@@ -107,7 +107,7 @@ export default function PreviewDashboard() {
       </CollapsibleSidebar>
 
       {/* Main */}
-      <main className="flex-1 overflow-auto p-8 max-w-5xl">
+      <main className="flex-1 overflow-auto min-w-0 px-4 pb-8 pt-16 sm:px-6 md:p-8 max-w-5xl">
         {/* Hero banner */}
         <div className="relative bg-[#1E1B4B] rounded-2xl overflow-hidden mb-8 p-6 md:p-8">
           <div className="absolute inset-0 overflow-hidden">

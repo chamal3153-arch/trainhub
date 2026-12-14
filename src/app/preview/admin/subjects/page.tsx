@@ -65,8 +65,8 @@ export default function PreviewSubjectsPage() {
       </CollapsibleSidebar>
 
       {/* Main */}
-      <main className="flex-1 overflow-auto min-w-0 p-8">
-        <div className="flex items-center justify-between mb-8">
+      <main className="flex-1 overflow-auto min-w-0 px-4 pb-8 pt-16 sm:px-6 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6 md:mb-8">
           <div>
             <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">Training Library</h1>
             <p className="text-slate-400 text-sm mt-0.5">{subjects.length} modules in your library</p>

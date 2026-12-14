@@ -242,9 +242,33 @@ html.dark .prose-reader hr            { border-color: var(--border-soft); }
 }
 
 /* Collapsible sidebar (CollapsibleSidebar.tsx) */
-.sb { transition: width 200ms ease; overflow-x: hidden; }
-.sb[data-collapsed="true"] { width: 68px !important; }
-.sb[data-collapsed="true"] .sb-hide { display: none !important; }
-.sb[data-collapsed="true"] .sb-item { justify-content: center; padding-left: 0; padding-right: 0; }
-.sb[data-collapsed="true"] .sb-head { justify-content: center; padding-left: 0; padding-right: 0; }
-.sb[data-collapsed="true"] .sb-badge { position: absolute; top: 2px; right: 8px; }
+.sb { transition: width 200ms ease, transform 220ms ease; overflow-x: hidden; }
+@media (min-width: 768px) {
+  .sb[data-collapsed="true"] { width: 68px !important; }
+  .sb[data-collapsed="true"] .sb-hide { display: none !important; }
+  .sb[data-collapsed="true"] .sb-item { justify-content: center; padding-left: 0; padding-right: 0; }
+  .sb[data-collapsed="true"] .sb-head { justify-content: center; padding-left: 0; padding-right: 0; }
+  .sb[data-collapsed="true"] .sb-badge { position: absolute; top: 2px; right: 8px; }
+}
+/* Phones: the sidebar becomes a slide-out drawer */
+@media (max-width: 767.98px) {
+  .sb {
+    position: fixed !important;
+    top: 0; left: 0; bottom: 0;
+    z-index: 50;
+    width: min(280px, 85vw) !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.35);
+  }
+  .sb[data-open="true"] { transform: translateX(0); }
+  .sb .sb-item, .sb a { min-height: 44px; }
+}
+
+/* Small screens: let wide tables scroll sideways instead of squashing */
+@media (max-width: 767.98px) {
+  main table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+  input, select, textarea { font-size: 16px !important; } /* stops iOS zooming into fields */
+}

@@ -149,7 +149,7 @@ export default function QuizPage({ params }: PageParams) {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
           <div className={cn(
-            'rounded-2xl border-2 p-8 text-center',
+            'rounded-2xl border-2 p-6 sm:p-8 text-center',
             passed ? 'bg-white border-emerald-300' : 'bg-white border-red-200'
           )}>
             <div className={cn(
@@ -165,7 +165,7 @@ export default function QuizPage({ params }: PageParams) {
               {passed ? 'You passed the quiz!' : `You need ${quiz.passing_score}% to pass. Keep studying and try again!`}
             </p>
 
-            <div className="flex items-center justify-center gap-8 mb-6 py-4 bg-slate-50 rounded-xl">
+            <div className="flex items-center justify-center gap-6 sm:gap-8 mb-6 py-4 bg-slate-50 rounded-xl">
               <div className="text-center">
                 <p className="text-4xl font-bold" style={{ color: passed ? '#059669' : '#DC2626' }}>{score}%</p>
                 <p className="text-xs text-slate-500 mt-0.5">Your Score</p>
@@ -231,7 +231,7 @@ export default function QuizPage({ params }: PageParams) {
         <Progress value={progressPct} className="mb-6" />
 
         {/* Question card */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-semibold text-violet-700 uppercase tracking-wide mb-3">
             Question {currentIdx + 1}
           </p>
@@ -284,7 +284,7 @@ export default function QuizPage({ params }: PageParams) {
             </div>
           )}
 
-          <div className="flex justify-end mt-6 gap-2">
+          <div className="flex justify-end mt-6 gap-2 [&>button]:w-full sm:[&>button]:w-auto [&>button]:min-h-[44px] sm:[&>button]:min-h-0">
             {answerState === 'unanswered' ? (
               <Button onClick={handleConfirm} disabled={!selectedOption}>
                 Confirm Answer

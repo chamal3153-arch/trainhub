@@ -157,59 +157,33 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
       const ctx = aiCtx ?? { userName, completionRate, userRole: 'Member', modules: [], tools: [] }
       const userContext = `Name: ${ctx.userName}, Role: ${ctx.userRole}, Overall completion: ${ctx.completionRate}%, Modules: ${ctx.modules.map(m => `${m.title} (${m.percent}%)`).join(', ') || 'none'}`
 
-      // Fetch knowledge base files client-side
-      let knowledgeSection = ''
-      try {
-        const supabase = createClient()
-        const { data: kbFiles } = await supabase
-          .from('knowledge_files')
-          .select('name, content')
-          .order('created_at', { ascending: true })
-        if (kbFiles?.length) {
-          const query = trimmed.toLowerCase()
-          const relevant = kbFiles
-            .map(f => ({ f, score: (f.name + ' ' + f.content).toLowerCase().split(/\s+/).filter(w => w.length > 2 && query.includes(w)).length }))
-            .sort((a, b) => b.score - a.score)
-            .slice(0, 2)
-            .map(x => x.f)
-          if (relevant.length) {
-            knowledgeSection = '\n\n---\n## Company Knowledge Base\n'
-            for (const f of relevant) {
-              knowledgeSection += `### ${f.name}\n${f.content.slice(0, 2000)}\n\n`
-            }
-            knowledgeSection += '---'
-          }
-        }
-      } catch { /* knowledge base optional */ }
-
-      // Call Anthropic directly from browser — no serverless function, no timeout
-      const systemPrompt = `You are a helpful AI assistant built into ${APP_NAME}, a training platform for teams. Be concise (1-3 short paragraphs). Ground your answers in the organization's own knowledge base documents below when relevant.${knowledgeSection}\n\nUser context: ${userContext}`
-
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
+      // The server route picks the relevant knowledge base files (scoped to the
+      // user's organization) and calls Claude with a key that never reaches the browser.
+      const res = await fetch('/api/ai-chat', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': process.env.NEXT_PUBLIC_ANTHROPIC_API_KEY ?? '',
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
-          max_tokens: 1024,
-          system: systemPrompt,
           messages: updatedMessages.map(m => ({ role: m.role, content: m.content })),
+          userContext,
         }),
         signal: abort.signal,
       })
 
-      if (!res.ok) throw new Error('AI request failed')
-      const data = await res.json()
-      const accumulated = (data.content ?? []).filter((b: any) => b.type === 'text').map((b: any) => b.text).join('')
-      {
-        setMessages(prev => prev.map(m =>
-          m.id === assistantId ? { ...m, content: accumulated } : m
-        ))
+      if (!res.ok) {
+        let msg = 'Sorry, I had trouble connecting. Please try again.'
+        try {
+          const body = await res.json()
+          if (res.status === 503 && body?.error) msg = 'The AI assistant isn\'t switched on yet. An admin needs to add the AI key on the server.'
+          else if (res.status === 401) msg = 'Please sign in again to use the AI assistant.'
+        } catch {}
+        setMessages(prev => prev.map(m => m.id === assistantId ? { ...m, content: msg } : m))
+        return
       }
+
+      const accumulated = await res.text()
+      setMessages(prev => prev.map(m =>
+        m.id === assistantId ? { ...m, content: accumulated } : m
+      ))
     } catch (err: any) {
       if (err?.name !== 'AbortError') {
         console.error('[AI Panel] fetch error:', err)
@@ -273,7 +247,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
       <div className="fixed inset-0 z-40 bg-black/10" onClick={onClose} />
 
       {/* Panel */}
-      <div className="fixed right-0 top-0 h-full w-[420px] z-50 flex flex-col bg-white shadow-2xl border-l border-slate-200 animate-in slide-in-from-right-2 duration-200">
+      <div className="fixed right-0 top-0 h-full w-full sm:w-[420px] z-50 flex flex-col bg-white shadow-2xl border-l border-slate-200 animate-in slide-in-from-right-2 duration-200">
 
         {/* ── Header ── */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">

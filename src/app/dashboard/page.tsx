@@ -133,7 +133,7 @@ export default async function UserDashboard() {
     <div className="min-h-full bg-[#f8f9fc]">
 
       {/* ── Hero header ── */}
-      <div className="bg-white border-b border-slate-100 px-8 py-7">
+      <div className="bg-white border-b border-slate-100 px-4 sm:px-6 md:px-8 py-7">
         <div className="max-w-5xl mx-auto flex items-start justify-between gap-6">
           <div>
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
@@ -158,7 +158,7 @@ export default async function UserDashboard() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-8 py-7">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-7">
         <div className="flex gap-7 items-start">
 
           {/* ── Left: main content ── */}

@@ -43,7 +43,7 @@ Copy these from **Project Settings → API** and set them wherever the app runs
 | `SUPABASE_SERVICE_ROLE_KEY` | Settings → API → service_role key (**secret**) | ✅ |
 | `RESEND_API_KEY` | Resend dashboard | for emails |
 | `RESEND_FROM` | e.g. `MyLearning <onboarding@resend.dev>` | for emails |
-| `ANTHROPIC_API_KEY` / `NEXT_PUBLIC_ANTHROPIC_API_KEY` | Anthropic console | for AI chat |
+| `ANTHROPIC_API_KEY` (server secret only, never `NEXT_PUBLIC_`) | Anthropic console | for AI chat and quiz generation |
 | `STRIPE_SECRET_KEY` | Stripe dashboard | for billing |
 | `STRIPE_PRICE_ID` | Stripe → your $29.99/mo price | for billing |
 | `STRIPE_WEBHOOK_SECRET` | Stripe → webhook signing secret | for billing |

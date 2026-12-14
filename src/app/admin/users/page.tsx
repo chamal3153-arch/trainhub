@@ -127,7 +127,7 @@ export default function UsersPage() {
   const regularUsers = filtered.filter(u => u.role === 'user')
 
   return (
-    <div className="p-8 max-w-5xl mx-auto">
+    <div className="p-4 sm:p-6 md:p-8 max-w-5xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Users</h1>
@@ -195,7 +195,7 @@ export default function UsersPage() {
 
           <form onSubmit={handleInvite} className="space-y-4">
             {/* Role picker */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button type="button" onClick={() => setInviteRole('user')}
                 className={`p-4 rounded-xl border-2 text-left transition-all ${inviteRole === 'user' ? 'border-violet-600 bg-violet-50' : 'border-slate-200 hover:border-slate-300'}`}>
                 <div className="text-2xl mb-1.5">👤</div>

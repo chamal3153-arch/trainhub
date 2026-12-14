@@ -101,7 +101,7 @@ function LoginPageInner() {
       </div>
 
       {/* ── Right: form ── */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-white relative">
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-white relative">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-600 via-violet-500 to-violet-600" />
 
         <div className="w-full max-w-[400px]">

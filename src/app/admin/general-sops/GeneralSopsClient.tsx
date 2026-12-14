@@ -48,10 +48,10 @@ export default function GeneralSopsClient({ topics }: Props) {
   const html = selectedStep?.content?.type === 'html' ? selectedStep.content.html : null
 
   return (
-    <div className="flex h-full overflow-hidden">
+    <div className="flex flex-col md:flex-row h-full overflow-hidden">
 
       {/* ── Left sidebar: category tree ── */}
-      <div className="w-72 shrink-0 border-r border-slate-200 bg-white flex flex-col overflow-y-auto">
+      <div className="w-full md:w-72 max-h-[40vh] md:max-h-none shrink-0 border-b md:border-b-0 md:border-r border-slate-200 bg-white flex flex-col overflow-y-auto">
         <div className="px-4 py-4 border-b border-slate-100">
           <h1 className="text-base font-bold text-slate-800">General SOPs</h1>
           <p className="text-xs text-slate-400 mt-0.5">{topics.reduce((n, t) => n + t.steps.length, 0)} procedures</p>
@@ -110,10 +110,10 @@ export default function GeneralSopsClient({ topics }: Props) {
             <p className="text-slate-400 text-sm">Select a procedure from the left</p>
           </div>
         ) : (
-          <div className="max-w-3xl mx-auto px-8 py-8">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               {/* Header */}
-              <div className="px-8 pt-7 pb-5 border-b border-slate-100">
+              <div className="px-4 sm:px-6 md:px-8 pt-7 pb-5 border-b border-slate-100">
                 <div className="flex items-center gap-2 text-xs text-teal-600 font-medium mb-2">
                   <FolderOpen className="w-3.5 h-3.5" />
                   {topics.find(t => t.steps.some(s => s.id === selectedStep.id))?.title}
@@ -122,7 +122,7 @@ export default function GeneralSopsClient({ topics }: Props) {
               </div>
 
               {/* Content */}
-              <div className="px-8 py-7">
+              <div className="px-4 sm:px-6 md:px-8 py-7">
                 {html ? (
                   <div
                     className="sop-content prose prose-slate max-w-none text-sm leading-relaxed"

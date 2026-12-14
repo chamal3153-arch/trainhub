@@ -80,7 +80,7 @@ export default function QuizBankClient({ subjects: initial }: Props) {
       const token = session?.access_token
       if (!token) { setGenError('Not authenticated'); return }
 
-      const res = await fetch('/api/admin/generate-quiz', {
+      const res = await fetch('/api/quiz/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ topicId, force }),
@@ -111,10 +111,10 @@ export default function QuizBankClient({ subjects: initial }: Props) {
   }
 
   return (
-    <div className="flex h-full">
+    <div className="flex flex-col md:flex-row h-full">
 
       {/* ── Left panel: topic list ───────────────────────────────────────────── */}
-      <div className="w-80 shrink-0 border-r border-slate-100 bg-slate-50/50 flex flex-col h-full overflow-hidden">
+      <div className="w-full md:w-80 max-h-[40vh] md:max-h-none shrink-0 border-b md:border-b-0 md:border-r border-slate-100 bg-slate-50/50 flex flex-col md:h-full overflow-hidden">
 
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-100 bg-white">
@@ -242,7 +242,7 @@ export default function QuizBankClient({ subjects: initial }: Props) {
       {/* ── Right panel: question preview ───────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto">
         {!selectedTopic ? (
-          <div className="flex flex-col items-center justify-center h-full text-center px-8">
+          <div className="flex flex-col items-center justify-center h-full text-center px-4 sm:px-6 md:px-8">
             <div className="w-14 h-14 rounded-2xl bg-violet-50 flex items-center justify-center mb-4">
               <HelpCircle className="w-7 h-7 text-violet-300" />
             </div>
@@ -252,7 +252,7 @@ export default function QuizBankClient({ subjects: initial }: Props) {
             </p>
           </div>
         ) : (
-          <div className="max-w-2xl mx-auto px-8 py-8">
+          <div className="max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8">
 
             {/* Topic header */}
             <div className="flex items-start justify-between gap-4 mb-6">
@@ -307,7 +307,7 @@ export default function QuizBankClient({ subjects: initial }: Props) {
 
             {/* Generating spinner */}
             {generating === selectedTopic.id && (
-              <div className="bg-violet-50 border border-violet-100 rounded-2xl p-8 flex flex-col items-center text-center">
+              <div className="bg-violet-50 border border-violet-100 rounded-2xl p-4 sm:p-6 md:p-8 flex flex-col items-center text-center">
                 <Sparkles className="w-8 h-8 text-violet-400 animate-pulse mb-3" />
                 <p className="text-sm font-semibold text-violet-700">Generating questions with AI…</p>
                 <p className="text-xs text-violet-500 mt-1">Reading topic content and crafting 5 questions</p>

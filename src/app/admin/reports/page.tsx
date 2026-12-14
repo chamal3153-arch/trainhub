@@ -144,7 +144,7 @@ export default async function ReportsPage() {
 
   // ── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="px-8 py-8 max-w-6xl mx-auto min-h-full" style={{ backgroundColor: '#f8f8f8' }}>
+    <div className="px-4 sm:px-6 md:px-8 py-8 max-w-6xl mx-auto min-h-full" style={{ backgroundColor: '#f8f8f8' }}>
 
       {/* ── Header ─────────────────────────────────────────────────────── */}
       <div className="mb-8">

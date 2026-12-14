@@ -130,7 +130,7 @@ export default function KnowledgeBasePage() {
   const totalChars = files.reduce((s, f) => s + f.char_count, 0)
 
   return (
-    <div className="p-8 max-w-4xl mx-auto">
+    <div className="p-4 sm:p-6 md:p-8 max-w-4xl mx-auto">
 
       {/* Header */}
       <div className="flex items-start justify-between mb-6">

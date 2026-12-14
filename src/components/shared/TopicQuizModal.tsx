@@ -152,23 +152,23 @@ export default function TopicQuizModal({
 
   // ── Backdrop ─────────────────────────────────────────────────────────────
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-0 sm:p-4">
+      <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full max-w-xl max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto flex flex-col pb-[env(safe-area-inset-bottom)]">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-100 shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-violet-100 flex items-center justify-center">
               <Brain className="w-4 h-4 text-violet-700" />
             </div>
             <div>
               <p className="text-xs text-slate-400 font-medium">Knowledge Check</p>
-              <p className="text-sm font-semibold text-slate-800 truncate max-w-[280px]">{topicTitle}</p>
+              <p className="text-sm font-semibold text-slate-800 truncate max-w-[200px] sm:max-w-[280px]">{topicTitle}</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            className="p-2.5 sm:p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -200,7 +200,7 @@ export default function TopicQuizModal({
 
         {/* ── Quiz phase ────────────────────────────────────────────────── */}
         {phase === 'quiz' && q && (
-          <div className="flex-1 flex flex-col p-6 gap-5">
+          <div className="flex-1 flex flex-col p-4 sm:p-6 gap-5">
             {/* Progress */}
             <div className="flex items-center gap-3">
               <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -278,7 +278,7 @@ export default function TopicQuizModal({
             )}
 
             {/* Actions */}
-            <div className="flex items-center justify-between pt-1">
+            <div className="flex items-center justify-between gap-3 pt-1 [&_button]:min-h-[44px] sm:[&_button]:min-h-0">
               {!confirmed ? (
                 <>
                   <span className="text-xs text-slate-400">Select an answer above</span>
@@ -305,7 +305,7 @@ export default function TopicQuizModal({
 
         {/* ── Results phase ─────────────────────────────────────────────── */}
         {phase === 'results' && (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 gap-5 text-center">
+          <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-8 gap-5 text-center">
             <div className={cn(
               'w-16 h-16 rounded-2xl flex items-center justify-center text-3xl',
               passed ? 'bg-emerald-100' : 'bg-amber-100'
@@ -344,7 +344,7 @@ export default function TopicQuizModal({
             </div>
 
             {/* CTA buttons */}
-            <div className="flex items-center gap-3 mt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-2 [&_button]:min-h-[44px] sm:[&_button]:min-h-0">
               {!passed && (
                 <Button variant="outline" size="sm" onClick={handleRetake}>
                   <RotateCcw className="w-3.5 h-3.5" /> Retake quiz

@@ -88,7 +88,7 @@ export default function ResetPasswordPage() {
           <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 md:p-8">
 
           {done ? (
             /* ── Success ── */

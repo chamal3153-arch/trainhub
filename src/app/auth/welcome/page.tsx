@@ -60,7 +60,7 @@ export default function WelcomePage() {
           <span className="font-bold text-xl text-slate-900">{APP_NAME}</span>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 md:p-8">
           <div className="text-center mb-7">
             <h1 className="text-2xl font-bold text-slate-900 mb-2">You're invited!</h1>
             <p className="text-slate-500 text-sm leading-relaxed">

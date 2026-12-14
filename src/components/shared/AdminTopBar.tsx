@@ -61,7 +61,7 @@ export function AdminTopBar({ userName, userEmail }: Props) {
 
   return (
     <>
-      <header className="h-14 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 z-20">
+      <header className="h-14 bg-white border-b border-slate-200 flex items-center justify-between pl-16 pr-3 md:px-6 shrink-0 z-20">
         {/* Left: page title area (empty — pages render their own headings) */}
         <div />
 
@@ -78,8 +78,8 @@ export function AdminTopBar({ userName, userEmail }: Props) {
             }`}
           >
             <Sparkles className={`w-4 h-4 ${aiOpen ? 'text-white' : ''}`} />
-            <span>AI Assistant</span>
-            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${aiOpen ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-500'}`}>
+            <span className="hidden sm:inline">AI Assistant</span>
+            <span className={`hidden sm:inline text-[10px] font-bold px-1.5 py-0.5 rounded ${aiOpen ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-500'}`}>
               ⌘K
             </span>
           </button>

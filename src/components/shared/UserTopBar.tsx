@@ -199,7 +199,7 @@ export function UserTopBar({ userName, userRole, completionRate }: UserTopBarPro
   return (
     <>
       {/* ── Top bar ── */}
-      <header className="h-14 bg-white border-b border-slate-200 flex items-center gap-3 px-4 shrink-0 z-20">
+      <header className="h-14 bg-white border-b border-slate-200 flex items-center gap-2 md:gap-3 pl-16 pr-3 md:px-4 shrink-0 z-20">
 
         {/* ── Search bar ── */}
         <div ref={searchRef} className="flex-1 max-w-xl relative">

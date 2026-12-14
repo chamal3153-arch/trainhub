@@ -57,6 +57,11 @@ export default function ClientTrackerPage({ params }: Params) {
   const [showDel,     setShowDel]     = useState(false)
   const [deleting,    setDeleting]    = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(true)
+
+  // Phones start with the list closed so the content gets the full width
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false)
+  }, [])
   const [currentIdx,  setCurrentIdx]  = useState(0)
   const timers = useRef<Record<string, ReturnType<typeof setTimeout>>>({})
 
@@ -198,10 +203,16 @@ export default function ClientTrackerPage({ params }: Params) {
     <>
       <div className="flex h-screen bg-white overflow-hidden">
 
-        {/* ── Left Sidebar ─────────────────────────────────────────────────── */}
+        {/* Phone backdrop behind the list */}
+        {sidebarOpen && (
+          <div className="md:hidden fixed inset-0 z-30 bg-slate-900/40" onClick={() => setSidebarOpen(false)} aria-hidden="true" />
+        )}
+
+        {/* ── Left Sidebar: a drawer on phones, a column on larger screens ── */}
         <div className={cn(
           'flex flex-col border-r border-slate-100 bg-slate-50 shrink-0 transition-all duration-300 overflow-hidden',
-          sidebarOpen ? 'w-64' : 'w-0'
+          'fixed inset-y-0 left-0 z-40 w-[85vw] max-w-xs shadow-xl md:static md:z-auto md:shadow-none md:max-w-none',
+          sidebarOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:translate-x-0 md:w-0'
         )}>
           {/* Header */}
           <div className="px-4 py-4 border-b border-slate-100 shrink-0">
@@ -257,7 +268,7 @@ export default function ClientTrackerPage({ params }: Params) {
                       return (
                         <button
                           key={sub.id}
-                          onClick={() => setCurrentIdx(idx)}
+                          onClick={() => { setCurrentIdx(idx); if (window.innerWidth < 768) setSidebarOpen(false) }}
                           className={cn(
                             'w-full text-left px-4 py-2.5 flex items-center gap-2.5 transition-all border-r-2 group',
                             active
@@ -309,7 +320,7 @@ export default function ClientTrackerPage({ params }: Params) {
           )}
 
           {/* Top bar */}
-          <div className="flex items-center gap-3 px-6 h-14 border-b border-slate-100 bg-white shrink-0">
+          <div className="flex items-center gap-2 md:gap-3 px-3 md:px-6 h-14 border-b border-slate-100 bg-white shrink-0">
             <button
               onClick={() => setSidebarOpen(v => !v)}
               className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors shrink-0"
@@ -333,7 +344,7 @@ export default function ClientTrackerPage({ params }: Params) {
           {/* Content */}
           {current ? (
             <div className="flex-1 overflow-y-auto bg-white">
-              <div className="max-w-2xl mx-auto px-8 py-8">
+              <div className="max-w-2xl mx-auto px-4 py-6 sm:px-8 sm:py-8">
 
                 {/* Step indicator + title */}
                 <div className="mb-6">
@@ -430,7 +441,7 @@ export default function ClientTrackerPage({ params }: Params) {
                 </div>
 
                 {/* Navigation */}
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 [&_button]:h-11 md:[&_button]:h-9">
                   <button
                     onClick={() => setCurrentIdx(i => Math.max(0, i - 1))}
                     disabled={safeIdx === 0}

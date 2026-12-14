@@ -78,7 +78,7 @@ export default function PreviewQuiz() {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="w-full max-w-md">
-          <div className={`rounded-2xl border-2 p-8 text-center bg-white ${passed ? 'border-emerald-300' : 'border-red-200'}`}>
+          <div className={`rounded-2xl border-2 p-6 sm:p-8 text-center bg-white ${passed ? 'border-emerald-300' : 'border-red-200'}`}>
             <div className={`w-20 h-20 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 ${passed ? 'bg-emerald-50' : 'bg-red-50'}`}>
               {passed ? '🏆' : '😔'}
             </div>
@@ -141,7 +141,7 @@ export default function PreviewQuiz() {
           <div className="h-full bg-violet-600 rounded-full transition-all" style={{ width: `${progress}%` }} />
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
           <p className="text-xs font-semibold text-violet-700 uppercase tracking-wide mb-3">Question {idx + 1}</p>
           <h2 className="text-lg font-bold text-slate-900 mb-6">{q.text}</h2>
 
@@ -180,15 +180,15 @@ export default function PreviewQuiz() {
             </div>
           )}
 
-          <div className="flex justify-end mt-6 gap-2">
+          <div className="flex justify-stretch sm:justify-end mt-6 gap-2 [&>button]:flex-1 sm:[&>button]:flex-none [&>button]:justify-center">
             {!revealed ? (
               <button onClick={confirm} disabled={!selected}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition-all shadow-sm">
+                className="flex items-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition-all shadow-sm">
                 Confirm Answer
               </button>
             ) : (
               <button onClick={next}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold transition-all shadow-sm">
+                className="flex items-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold transition-all shadow-sm">
                 {idx < questions.length - 1 ? <>Next Question <ArrowRight className="w-4 h-4" /></> : 'See Results'}
               </button>
             )}

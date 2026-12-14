@@ -476,10 +476,10 @@ function ClientDetailInner({ params }: Params) {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-50">
+    <div className="flex flex-col md:flex-row h-screen overflow-hidden bg-slate-50">
 
       {/* ── Left sidebar ──────────────────────────────────────────────────── */}
-      <div className="w-64 shrink-0 bg-white border-r border-slate-100 flex flex-col overflow-hidden">
+      <div className="w-full md:w-64 max-h-[40vh] md:max-h-none shrink-0 bg-white border-b md:border-b-0 md:border-r border-slate-100 flex flex-col overflow-hidden">
 
         {/* Back */}
         <div className="px-4 pt-4 pb-3 shrink-0">
@@ -622,7 +622,7 @@ function ClientDetailInner({ params }: Params) {
       <div className="flex-1 flex flex-col overflow-hidden">
 
         {/* Header + tab bar */}
-        <div className="bg-white border-b border-slate-100 px-8 pt-5 pb-0 shrink-0">
+        <div className="bg-white border-b border-slate-100 px-4 sm:px-6 md:px-8 pt-5 pb-0 shrink-0">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-2xl bg-violet-100 flex items-center justify-center shrink-0">
               <Building2 className="w-5 h-5 text-violet-600" />
@@ -679,10 +679,10 @@ function ClientDetailInner({ params }: Params) {
 
           {/* ── Overview panel ──────────────────────────────────────────── */}
           {(activePanel === 'overview') && (
-            <div className="max-w-3xl mx-auto px-8 py-8">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8">
 
               {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
                 {[
                   { label: 'Total Tasks',      value: tasks.length },
                   { label: 'Total Subtasks',   value: totalSubtasks },
@@ -759,7 +759,7 @@ function ClientDetailInner({ params }: Params) {
 
           {/* ── Subtask detail panel ─────────────────────────────────────── */}
           {activePanel === 'subtask' && selEntry && (
-            <div className="max-w-3xl mx-auto px-8 py-8">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8">
               <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-4">
                 <button onClick={() => { setActivePanel('overview'); setSelectedSubId(null) }} className="hover:text-violet-600 transition-colors">{clientName || 'Client'}</button>
                 <ChevronRight className="w-3 h-3" />
@@ -824,7 +824,7 @@ function ClientDetailInner({ params }: Params) {
 
           {/* ── Tools panel ─────────────────────────────────────────────── */}
           {activePanel === 'tools' && (
-            <div className="max-w-2xl mx-auto px-8 py-8">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8">
               <div className="mb-6">
                 <h2 className="text-lg font-bold text-slate-900">Access Checklist</h2>
                 <p className="text-sm text-slate-400 mt-1">Tools the trainee needs access to for this client</p>
@@ -859,7 +859,7 @@ function ClientDetailInner({ params }: Params) {
 
           {/* ── Assignments panel ────────────────────────────────────────── */}
           {activePanel === 'assignments' && (
-            <div className="max-w-2xl mx-auto px-8 py-8">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8">
               <div className="flex items-start justify-between mb-6">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">Trainees</h2>
@@ -921,7 +921,7 @@ function ClientDetailInner({ params }: Params) {
 
           {/* ── User Access panel ────────────────────────────────────────── */}
           {activePanel === 'access' && (
-            <div className="max-w-2xl mx-auto px-8 py-8">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8">
               <div className="mb-6">
                 <h2 className="text-lg font-bold text-slate-900">User Access</h2>
                 <p className="text-sm text-slate-400 mt-1">Control who can see <span className="font-semibold text-slate-600">{clientName}</span>'s training content</p>
@@ -1016,7 +1016,7 @@ CREATE POLICY "admin_manage" ON client_blocked_users
 
           {/* ── Discussion panel ─────────────────────────────────────────── */}
           {activePanel === 'comments' && (
-            <div className="max-w-2xl mx-auto px-8 py-8">
+            <div className="max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8">
               <div className="mb-6">
                 <h2 className="text-lg font-bold text-slate-900">Discussion</h2>
                 <p className="text-sm text-slate-400 mt-1">

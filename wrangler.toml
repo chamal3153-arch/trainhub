@@ -16,6 +16,5 @@ RESEND_FROM = "TrainHub <onboarding@resend.dev>"
 
 # Secrets — set via: wrangler secret put ANTHROPIC_API_KEY (etc.)
 # ANTHROPIC_API_KEY
-# NEXT_PUBLIC_ANTHROPIC_API_KEY
 # SUPABASE_SERVICE_ROLE_KEY
 # RESEND_API_KEY

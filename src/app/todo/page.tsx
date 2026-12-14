@@ -22,7 +22,7 @@ export default async function TodoPage() {
   return (
     <div className="min-h-full bg-[#f8f9fc]">
       {/* Header */}
-      <div className="bg-white border-b border-slate-100 px-8 py-7">
+      <div className="bg-white border-b border-slate-100 px-4 sm:px-6 md:px-8 py-7">
         <div className="max-w-2xl mx-auto">
           <div className="flex items-center gap-3 mb-1">
             <CheckSquare className="w-6 h-6 text-violet-600" />
@@ -40,7 +40,7 @@ export default async function TodoPage() {
       </div>
 
       {/* Content */}
-      <div className="max-w-2xl mx-auto px-8 py-7">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-7">
         <NudgeTodoSection initialNudges={nudges} />
       </div>
     </div>

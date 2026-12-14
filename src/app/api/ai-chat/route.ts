@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
 
     if (kbFiles?.length) {
       // Extract the latest user query for word matching
-      const lastUserMsg = [...messages].reverse().find((m: any) => m.role === 'user')?.content ?? ''
+      const lastUserMsg = [...(Array.isArray(messages) ? messages : [])].reverse().find((m: any) => m.role === 'user')?.content ?? ''
       const relevant = selectRelevantFiles(kbFiles, lastUserMsg)
 
       console.log(`KB: ${kbFiles.length} total files, ${relevant.length} matched for query: "${lastUserMsg.slice(0, 60)}"`)
@@ -118,7 +118,15 @@ export async function POST(req: NextRequest) {
     + (userContext ? `\n\nContext about the current user: ${userContext}` : '')
 
   // Trim history to last N messages
-  const trimmedMessages = messages.slice(-MAX_HISTORY_MESSAGES)
+  // Claude needs the conversation to start with a user turn and to have no empty turns
+  const trimmedMessages = (Array.isArray(messages) ? messages : [])
+    .filter((m: any) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .map((m: any) => ({ role: m.role, content: String(m.content).slice(0, 8000) }))
+    .slice(-MAX_HISTORY_MESSAGES)
+  while (trimmedMessages.length && trimmedMessages[0].role !== 'user') trimmedMessages.shift()
+  if (!trimmedMessages.length) {
+    return new Response(JSON.stringify({ error: 'No message to answer.' }), { status: 400, headers: { 'Content-Type': 'application/json' } })
+  }
 
   // Raw fetch to Anthropic API — avoids SDK bundling issues on Netlify
   const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {

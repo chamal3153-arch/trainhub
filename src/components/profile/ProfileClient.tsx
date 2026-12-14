@@ -87,10 +87,10 @@ export function ProfileClient({ modules, leaderboard, quizScores }: Props) {
   return (
     // h-full fills the <main> element which is flex-1 in UserClientWrapper
     // Each column gets its own overflow-y-auto so they scroll independently
-    <div className="flex h-full bg-[#f8f8f8]">
+    <div className="flex flex-col lg:flex-row h-full overflow-y-auto lg:overflow-hidden bg-[#f8f8f8]">
 
       {/* ── Left: module list + completed (scrollable) ── */}
-      <div className="flex-1 min-w-0 overflow-y-auto px-8 py-7">
+      <div className="flex-1 min-w-0 lg:overflow-y-auto px-4 sm:px-6 md:px-8 py-7">
         <h1 className="text-2xl font-bold text-slate-900 mb-6">My Progress</h1>
 
         {/* Assigned / in-progress modules */}
@@ -251,7 +251,7 @@ export function ProfileClient({ modules, leaderboard, quizScores }: Props) {
       </div>
 
       {/* ── Right: leaderboard panel (independent scroll) ── */}
-      <div className="w-72 shrink-0 border-l border-slate-200 bg-white overflow-y-auto py-7 px-5">
+      <div className="w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-200 bg-white lg:overflow-y-auto py-7 px-5">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-5">

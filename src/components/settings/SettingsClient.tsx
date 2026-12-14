@@ -495,7 +495,7 @@ function AccountSection({ userEmail, userRole }: { userEmail: string; userRole: 
       <p className="text-slate-500 text-sm mb-7">Manage your account preferences and settings.</p>
 
       <SectionCard title="Account overview">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mb-1">Email</p>
             <p className="text-sm font-semibold text-slate-700 truncate">{userEmail}</p>

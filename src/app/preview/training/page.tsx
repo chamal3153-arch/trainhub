@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, BookOpen, Menu, X, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -60,14 +60,33 @@ export default function PreviewTraining() {
   const completedCount = steps.filter(s => completedIds.has(s.id)).length
   const percent = Math.round((completedCount / steps.length) * 100)
 
+  // Phones start with the step list closed so the lesson gets the full width
+  useEffect(() => {
+    if (window.innerWidth < 768) setSidebarOpen(false)
+  }, [])
+
+  function pickStep(i: number) {
+    setCurrentIdx(i)
+    if (window.innerWidth < 768) setSidebarOpen(false)
+  }
+
   function markDone() {
     setCompletedIds(new Set([...completedIds, current.id]))
   }
 
   return (
     <div className="flex h-screen bg-white overflow-hidden">
-      {/* Step sidebar */}
-      <div className={cn('flex flex-col border-r border-slate-100 bg-slate-50 shrink-0 transition-all duration-300 overflow-hidden', sidebarOpen ? 'w-64' : 'w-0')}>
+      {/* Phone backdrop behind the step list */}
+      {sidebarOpen && (
+        <div className="md:hidden fixed inset-0 z-30 bg-slate-900/40" onClick={() => setSidebarOpen(false)} aria-hidden="true" />
+      )}
+
+      {/* Step sidebar: a drawer on phones, a column on larger screens */}
+      <div className={cn(
+        'flex flex-col border-r border-slate-100 bg-slate-50 shrink-0 overflow-hidden transition-all duration-300',
+        'fixed inset-y-0 left-0 z-40 w-[85vw] max-w-xs shadow-xl md:static md:z-auto md:shadow-none md:max-w-none',
+        sidebarOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:translate-x-0 md:w-0',
+      )}>
         <div className="px-4 py-4 border-b border-slate-100 shrink-0">
           <Link href="/preview/dashboard" className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-violet-700 mb-3 transition-colors group">
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" /> Back to module
@@ -87,7 +106,7 @@ export default function PreviewTraining() {
             const done = completedIds.has(step.id)
             const active = i === currentIdx
             return (
-              <button key={step.id} onClick={() => setCurrentIdx(i)}
+              <button key={step.id} onClick={() => pickStep(i)}
                 className={cn('flex items-center gap-3 w-full px-4 py-3 text-left transition-all border-r-2', active ? 'bg-violet-50 border-violet-600' : 'border-transparent hover:bg-white hover:border-slate-200')}>
                 {done
                   ? <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -102,8 +121,8 @@ export default function PreviewTraining() {
       {/* Main content */}
       <div className="flex-1 flex flex-col overflow-hidden min-w-0">
         {/* Top bar */}
-        <div className="flex items-center gap-3 px-6 h-14 border-b border-slate-100 bg-white shrink-0">
-          <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors">
+        <div className="flex items-center gap-3 px-3 md:px-6 h-14 border-b border-slate-100 bg-white shrink-0">
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} aria-label={sidebarOpen ? 'Hide steps' : 'Show steps'} className="p-2.5 md:p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors">
             {sidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
           <div className="flex-1 min-w-0">
@@ -117,7 +136,7 @@ export default function PreviewTraining() {
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto">
-          <div className="max-w-2xl mx-auto px-8 py-10">
+          <div className="max-w-2xl mx-auto px-4 py-6 sm:px-8 md:py-10">
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-xs font-semibold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-full">Step {currentIdx + 1}</span>
@@ -127,10 +146,10 @@ export default function PreviewTraining() {
                   </span>
                 )}
               </div>
-              <h1 className="text-2xl font-bold text-slate-900 leading-tight">{current.title}</h1>
+              <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">{current.title}</h1>
             </div>
 
-            <div className={cn('rounded-2xl border p-6 mb-8 transition-all prose-reader', isDone ? 'border-emerald-100 bg-emerald-50/30' : 'border-slate-100 bg-white')}>
+            <div className={cn('rounded-2xl border p-4 sm:p-6 mb-8 transition-all prose-reader', isDone ? 'border-emerald-100 bg-emerald-50/30' : 'border-slate-100 bg-white')}>
               <div dangerouslySetInnerHTML={{ __html: content
                 .replace(/^## (.+)$/gm, '<h2>$1</h2>')
                 .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -142,27 +161,27 @@ export default function PreviewTraining() {
               }} />
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-100">
               <button
                 onClick={() => setCurrentIdx(Math.max(0, currentIdx - 1))}
                 disabled={currentIdx === 0}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
+                className="flex items-center gap-2 px-4 py-3 md:py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
                 <ArrowLeft className="w-3.5 h-3.5" /> Previous
               </button>
               <div className="flex items-center gap-2">
                 {!isDone && (
-                  <button onClick={markDone} className="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                  <button onClick={markDone} className="flex items-center gap-2 px-4 py-3 md:py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
                     <Check className="w-3.5 h-3.5" /> Mark done
                   </button>
                 )}
                 {currentIdx < steps.length - 1 ? (
                   <button onClick={() => { markDone(); setCurrentIdx(currentIdx + 1) }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold transition-all shadow-sm">
+                    className="flex items-center gap-2 px-4 py-3 md:py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold transition-all shadow-sm">
                     Next <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 ) : (
                   <Link href="/preview/dashboard">
-                    <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all shadow-sm">
+                    <button className="flex items-center gap-2 px-4 py-3 md:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition-all shadow-sm">
                       <CheckCircle2 className="w-3.5 h-3.5" /> Finish
                     </button>
                   </Link>

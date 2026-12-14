@@ -417,10 +417,10 @@ function SubjectEditorInner() {
   // ── Render ───────────────────────────────────────────────────────────────────
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex flex-col md:flex-row h-screen overflow-hidden">
 
       {/* ── Left sidebar ──────────────────────────────────────────────────── */}
-      <div className="w-72 shrink-0 bg-white border-r border-slate-100 flex flex-col overflow-hidden">
+      <div className="w-full md:w-72 max-h-[40vh] md:max-h-none shrink-0 bg-white border-b md:border-b-0 md:border-r border-slate-100 flex flex-col overflow-hidden">
 
         {/* Back nav */}
         <div className="px-4 pt-4 pb-2 shrink-0">
@@ -723,7 +723,7 @@ function SubjectEditorInner() {
       {/* ── Right main area ────────────────────────────────────────────────── */}
       <div className="flex-1 overflow-y-auto" style={{ backgroundColor: '#f8f8f8' }}>
         {selectedStep ? (
-          <div className="max-w-3xl mx-auto px-8 py-8">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8">
 
             {/* Step title row */}
             <div className="flex items-center gap-2 mb-6">
@@ -784,7 +784,7 @@ function SubjectEditorInner() {
           </div>
         ) : (
           /* Empty state */
-          <div className="flex flex-col items-center justify-center h-full text-center px-8">
+          <div className="flex flex-col items-center justify-center h-full text-center px-4 sm:px-6 md:px-8">
             <div className="w-20 h-20 rounded-3xl flex items-center justify-center mb-5 bg-violet-50 border border-violet-100">
               <BookOpen className="w-9 h-9 text-violet-400" />
             </div>

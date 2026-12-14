@@ -96,7 +96,7 @@ function ToolsClient({ tools, loading }: { tools: ToolWithModules[]; loading: bo
   }, [filtered])
 
   return (
-    <div className="px-8 py-7 min-h-full bg-[#f8f8f8]">
+    <div className="px-4 sm:px-6 md:px-8 py-7 min-h-full bg-[#f8f8f8]">
 
       {/* Header */}
       <div className="mb-6">

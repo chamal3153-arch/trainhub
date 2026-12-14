@@ -36,6 +36,17 @@ export default function TopicPage({ params }: PageParams) {
   const [loading,        setLoading]        = useState(true)
   const [userId,         setUserId]         = useState('')
   const [sidebarOpen,    setSidebarOpen]    = useState(true)
+  const [notesOpen,      setNotesOpen]      = useState(false)
+
+  // Phones start with the step list closed so the lesson gets the full width
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false)
+  }, [])
+
+  function pickStep(i: number) {
+    setCurrentStepIdx(i)
+    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false)
+  }
   const [isAdmin,        setIsAdminState]   = useState(false)
 
   // Admin inline content editing
@@ -333,10 +344,16 @@ export default function TopicPage({ params }: PageParams) {
   return (
     <>
       <div className="flex h-screen bg-white overflow-hidden">
-        {/* ── Step sidebar ── */}
+        {/* Phone backdrop behind the step list */}
+        {sidebarOpen && (
+          <div className="md:hidden fixed inset-0 z-30 bg-slate-900/40" onClick={() => setSidebarOpen(false)} aria-hidden="true" />
+        )}
+
+        {/* ── Step sidebar: a drawer on phones, a column on larger screens ── */}
         <div className={cn(
           'flex flex-col border-r border-slate-100 bg-slate-50 shrink-0 transition-all duration-300 overflow-hidden',
-          sidebarOpen ? 'w-64' : 'w-0'
+          'fixed inset-y-0 left-0 z-40 w-[85vw] max-w-xs shadow-xl md:static md:z-auto md:shadow-none md:max-w-none',
+          sidebarOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:translate-x-0 md:w-0'
         )}>
           {/* Sidebar header */}
           <div className="px-4 py-4 border-b border-slate-100 shrink-0">
@@ -363,7 +380,7 @@ export default function TopicPage({ params }: PageParams) {
               return (
                 <button
                   key={step.id}
-                  onClick={() => setCurrentStepIdx(i)}
+                  onClick={() => pickStep(i)}
                   className={cn(
                     'flex items-center gap-3 w-full px-4 py-3 text-left transition-all group border-r-2',
                     active ? 'bg-violet-50 border-violet-500' : 'border-transparent hover:bg-white hover:border-slate-200'
@@ -405,17 +422,25 @@ export default function TopicPage({ params }: PageParams) {
         {/* ── Main content area ── */}
         <div className="flex-1 flex flex-col overflow-hidden min-w-0">
           {/* Top bar */}
-          <div className="flex items-center gap-3 px-6 h-14 border-b border-slate-100 bg-white shrink-0">
+          <div className="flex items-center gap-2 md:gap-3 px-3 md:px-6 h-14 border-b border-slate-100 bg-white shrink-0">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+              aria-label={sidebarOpen ? 'Hide steps' : 'Show steps'}
+              className="p-2.5 md:p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
             >
               {sidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
             <div className="flex-1 min-w-0">
               <p className="text-xs text-slate-400 truncate">{subjectTitle} · {topicTitle}</p>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full">
+            <button
+              onClick={() => setNotesOpen(v => !v)}
+              aria-label="My notes"
+              className={cn('lg:hidden p-2.5 rounded-lg transition-colors', notesOpen ? 'bg-amber-100 text-amber-700' : 'text-slate-400 hover:bg-slate-100')}
+            >
+              <StickyNote className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full shrink-0">
               <BookOpen className="w-3 h-3" />
               {currentStepIdx + 1} / {steps.length}
             </div>
@@ -427,7 +452,7 @@ export default function TopicPage({ params }: PageParams) {
 
               {/* ── Main scrollable content ── */}
               <div ref={contentScrollRef} className="flex-1 overflow-y-auto min-w-0">
-                <div className="max-w-2xl mx-auto px-8 py-10">
+                <div className="max-w-2xl mx-auto px-4 py-6 sm:px-8 md:py-10">
 
                   {/* Step header */}
                   <div className="mb-8">
@@ -441,7 +466,7 @@ export default function TopicPage({ params }: PageParams) {
                         </span>
                       )}
                     </div>
-                    <h1 className="text-2xl font-bold text-slate-900 leading-tight">{currentStep.title}</h1>
+                    <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-tight">{currentStep.title}</h1>
                   </div>
 
                   {/* Attachments */}
@@ -637,7 +662,7 @@ export default function TopicPage({ params }: PageParams) {
                 })()}
 
                   {/* Navigation */}
-                  <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-100 [&_button]:min-h-[44px] md:[&_button]:min-h-0">
                     <Button
                       variant="outline"
                       size="sm"
@@ -690,8 +715,16 @@ export default function TopicPage({ params }: PageParams) {
                 </div>
               </div>
 
-              {/* ── Notes sidebar ── */}
-              <div className="w-72 shrink-0 border-l border-slate-100 flex flex-col bg-amber-50/20">
+              {/* ── Notes: a side column on large screens, a bottom sheet on phones ── */}
+              {notesOpen && (
+                <div className="lg:hidden fixed inset-0 z-30 bg-slate-900/30" onClick={() => setNotesOpen(false)} aria-hidden="true" />
+              )}
+              <div className={cn(
+                'flex-col bg-amber-50/20',
+                'fixed inset-x-0 bottom-0 z-40 h-[55vh] rounded-t-2xl border-t border-amber-100 bg-white shadow-2xl',
+                'lg:static lg:z-auto lg:h-auto lg:w-72 lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:border-slate-100 lg:bg-amber-50/20 lg:shadow-none lg:flex',
+                notesOpen ? 'flex' : 'hidden'
+              )}>
                 <div className="flex items-center gap-2 px-4 py-3.5 border-b border-amber-100 bg-amber-50/60 shrink-0">
                   <StickyNote className="w-4 h-4 text-amber-500" />
                   <span className="text-sm font-semibold text-amber-800">My Notes</span>
@@ -707,6 +740,9 @@ export default function TopicPage({ params }: PageParams) {
                       </button>
                     )}
                   </span>
+                  <button onClick={() => setNotesOpen(false)} aria-label="Close notes" className="lg:hidden -mr-1 p-2 rounded-lg text-amber-700 hover:bg-amber-100">
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
                 <textarea
                   value={noteText}

@@ -74,7 +74,7 @@ function NewSubjectInner() {
   }
 
   return (
-    <div className="p-8 max-w-2xl mx-auto">
+    <div className="p-4 sm:p-6 md:p-8 max-w-2xl mx-auto">
       <Link href={backHref} className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-700 mb-6">
         <ArrowLeft className="w-4 h-4" />
         {isClientTraining ? 'Back to Client Training' : 'Back to Library'}
@@ -159,7 +159,7 @@ function NewSubjectInner() {
         {/* Visibility */}
         <div className="space-y-2">
           <Label>Who can see this module?</Label>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setVisibility('everyone')}

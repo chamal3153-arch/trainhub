@@ -2,7 +2,7 @@
 
 export default function DashboardError({ error, reset }: { error: Error; reset: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 p-8">
+    <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 p-4 sm:p-6 md:p-8">
       <p className="text-slate-500 text-sm">Something went wrong loading your dashboard.</p>
       <button onClick={reset} className="px-4 py-2 bg-violet-700 text-white text-sm rounded-xl hover:bg-violet-800">
         Try again
