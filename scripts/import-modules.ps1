@@ -5,7 +5,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 $BASE     = "https://yqefhohpfdcfripuswpw.supabase.co"
-$SVC_KEY  = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZWZob2hwZmRjZnJpcHVzd3B3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTQyMDUzMSwiZXhwIjoyMDk0OTk2NTMxfQ.eahjefv_ciK5jELC0x4iNrQhd6SqJngCStLVAXjSJGQ"
+$SVC_KEY  = $env:SUPABASE_SERVICE_ROLE_KEY
 $ADMIN_ID = "ba75f37f-e8ce-4c70-b9b6-8e2c09c4c81f"
 
 $H = @{

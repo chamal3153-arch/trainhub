@@ -134,9 +134,9 @@ export default async function UserDashboard() {
 
       {/* ── Hero header ── */}
       <div className="bg-white border-b border-slate-100 px-4 sm:px-6 md:px-8 py-7">
-        <div className="max-w-5xl mx-auto flex items-start justify-between gap-6">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:items-start justify-between gap-4 md:gap-6">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               <Greeting firstName={firstName} />
             </h1>
             <p className="text-slate-500 mt-1.5 text-sm">
@@ -149,7 +149,7 @@ export default async function UserDashboard() {
           </div>
 
           {modules.length > 0 && (
-            <div className="flex items-center gap-4 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4 shrink-0">
               <StatPill icon={<BookOpen className="w-3.5 h-3.5" />} value={modules.length} label="Modules" color="violet" />
               <StatPill icon={<Zap className="w-3.5 h-3.5" />} value={inProgress.length} label="In progress" color="orange" />
               <StatPill icon={<CheckCircle2 className="w-3.5 h-3.5" />} value={done.length} label="Completed" color="emerald" />
@@ -159,7 +159,7 @@ export default async function UserDashboard() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-7">
-        <div className="flex gap-7 items-start">
+        <div className="flex flex-col lg:flex-row gap-7 lg:items-start">
 
           {/* ── Left: main content ── */}
           <div className="flex-1 min-w-0 space-y-7">
@@ -214,7 +214,7 @@ export default async function UserDashboard() {
           </div>
 
           {/* ── Right: sidebar widgets ── */}
-          <div className="w-60 shrink-0 space-y-4">
+          <div className="w-full lg:w-60 shrink-0 space-y-4">
 
             {/* Overall progress ring */}
             {modules.length > 0 && (
