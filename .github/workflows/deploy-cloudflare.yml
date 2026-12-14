@@ -1,8 +1,8 @@
 name: Deploy to Cloudflare Workers
 
+# Cloudflare Workers Builds (connected in the Cloudflare dashboard) now builds
+# and deploys on every push to main. This workflow is a manual fallback only.
 on:
-  push:
-    branches: [main, claude/affectionate-cannon-e8euit]
   workflow_dispatch:
 
 jobs:
