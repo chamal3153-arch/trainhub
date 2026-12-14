@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { LayoutDashboard as NavDashboard, BookOpen as NavLibrary, Users as NavUsers, ClipboardCheck as NavAssign, BarChart3 as NavReports, TrendingUp as NavProgress, ArrowLeft as NavBack } from 'lucide-react'
+import { CollapsibleSidebar } from '@/components/shared/CollapsibleSidebar'
 import { BookOpen, CheckCircle2, Clock, ArrowRight, Award, LayoutDashboard, User, LogOut } from 'lucide-react'
 
 const inProgress = [
@@ -64,43 +66,45 @@ export default function PreviewDashboard() {
   return (
     <div className="flex min-h-screen bg-slate-50">
       {/* Sidebar */}
-      <aside className="w-[220px] min-h-screen bg-[#1E1B4B] flex flex-col shrink-0 select-none">
-        <div className="px-5 h-16 flex items-center border-b border-white/[0.07]">
+      <CollapsibleSidebar className="w-[220px] min-h-screen bg-[#1E1B4B] flex flex-col shrink-0 select-none">
+        <div className="sb-head px-5 h-16 flex items-center border-b border-white/[0.07]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-md">
               <BookOpen className="w-4 h-4 text-white" />
             </div>
-            <div>
+            <div className="sb-hide">
               <p className="text-white font-semibold text-sm leading-none">MyLearning</p>
               <p className="text-violet-500 text-[10px] mt-0.5 leading-none">Learner Portal</p>
             </div>
           </div>
         </div>
         <div className="px-4 pt-5 pb-2">
-          <p className="text-[10px] font-semibold text-violet-500/60 uppercase tracking-widest">Menu</p>
+          <p className="sb-hide text-[10px] font-semibold text-violet-500/60 uppercase tracking-widest">Menu</p>
         </div>
         <nav className="flex-1 px-2 space-y-0.5">
           {[
-            { label: 'My Training', href: '/preview/dashboard', active: true  },
-            { label: 'My Progress', href: '#',                  active: false },
+            { label: 'My Training', icon: NavDashboard, href: '/preview/dashboard', active: true  },
+            { label: 'My Progress', icon: NavProgress, href: '#',                  active: false },
           ].map(item => (
-            <Link key={item.label} href={item.href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${item.active ? 'bg-violet-700 text-white shadow-md shadow-violet-900/50' : 'text-violet-300/80 hover:bg-white/[0.07] hover:text-white'}`}>
-              <span className="flex-1 tracking-tight">{item.label}</span>
-              {item.active && <div className="w-1.5 h-1.5 rounded-full bg-white/70" />}
+            <Link key={item.label} href={item.href} title={item.label}
+              className={`sb-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${item.active ? 'bg-violet-700 text-white shadow-md shadow-violet-900/50' : 'text-violet-300/80 hover:bg-white/[0.07] hover:text-white'}`}>
+              <item.icon className="w-4 h-4 shrink-0" />
+              <span className="sb-hide flex-1 tracking-tight">{item.label}</span>
+              {item.active && <div className="sb-hide w-1.5 h-1.5 rounded-full bg-white/70" />}
             </Link>
           ))}
         </nav>
         <div className="p-3 border-t border-white/[0.07]">
-          <div className="flex items-center gap-2.5 px-3 py-2.5 mb-1 rounded-lg bg-white/[0.04]">
+          <div className="sb-item flex items-center gap-2.5 px-3 py-2.5 mb-1 rounded-lg bg-white/[0.04]">
             <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">T</div>
-            <p className="text-xs font-semibold text-white truncate flex-1">Tharushi Atukorala</p>
+            <p className="sb-hide text-xs font-semibold text-white truncate flex-1">Tharushi Atukorala</p>
           </div>
-          <Link href="/login" className="flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
-            ← Back to Login
+          <Link href="/login" title="Back to Login" className="sb-item flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
+            <NavBack className="w-4 h-4 shrink-0" />
+            <span className="sb-hide">Back to Login</span>
           </Link>
         </div>
-      </aside>
+      </CollapsibleSidebar>
 
       {/* Main */}
       <main className="flex-1 overflow-auto p-8 max-w-5xl">

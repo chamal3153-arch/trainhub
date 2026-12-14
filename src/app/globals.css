@@ -240,3 +240,11 @@ html.dark .prose-reader hr            { border-color: var(--border-soft); }
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
+/* Collapsible sidebar (CollapsibleSidebar.tsx) */
+.sb { transition: width 200ms ease; overflow-x: hidden; }
+.sb[data-collapsed="true"] { width: 68px !important; }
+.sb[data-collapsed="true"] .sb-hide { display: none !important; }
+.sb[data-collapsed="true"] .sb-item { justify-content: center; padding-left: 0; padding-right: 0; }
+.sb[data-collapsed="true"] .sb-head { justify-content: center; padding-left: 0; padding-right: 0; }
+.sb[data-collapsed="true"] .sb-badge { position: absolute; top: 2px; right: 8px; }

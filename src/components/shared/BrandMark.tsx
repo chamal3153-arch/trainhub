@@ -42,7 +42,7 @@ export function BrandMark({ subtitle }: { subtitle?: string }) {
           <GraduationCap className="w-4 h-4 text-white" />
         </div>
       )}
-      <div className="min-w-0">
+      <div className="sb-hide min-w-0">
         <p className="text-white font-semibold text-sm leading-none truncate">{name}</p>
         {subtitle && <p className="text-violet-500 text-[10px] mt-0.5 leading-none">{subtitle}</p>}
       </div>
