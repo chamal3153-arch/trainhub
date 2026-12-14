@@ -261,9 +261,8 @@ html.dark .prose-reader hr            { border-color: var(--border-soft); }
     min-height: 0 !important;
     overflow-y: auto;
     transform: translateX(-100%);
-    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.35);
   }
-  .sb[data-open="true"] { transform: translateX(0); }
+  .sb[data-open="true"] { transform: translateX(0); box-shadow: 0 10px 40px rgba(15, 23, 42, 0.35); }
   .sb .sb-item, .sb a { min-height: 44px; }
 }
 
