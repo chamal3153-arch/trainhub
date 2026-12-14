@@ -3,7 +3,7 @@
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Eye, EyeOff, AlertCircle, GraduationCap } from 'lucide-react'
+import { Eye, EyeOff, AlertCircle, GraduationCap, PlayCircle } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 
 function GoogleLogo() {
@@ -198,6 +198,21 @@ function LoginPageInner() {
           <p className="text-center text-xs text-slate-400 mt-2">
             Joining an existing team? Use the invite link your administrator sent you.
           </p>
+
+          {/* Demo with sample data, no sign-in needed */}
+          <div className="mt-6 pt-5 border-t border-slate-100">
+            <a
+              href="/preview/admin"
+              className="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-xl border-2 border-violet-200 bg-violet-50 text-violet-700 text-sm font-semibold hover:bg-violet-100 hover:border-violet-300 transition-colors"
+            >
+              <PlayCircle className="w-4 h-4" />
+              View demo
+            </a>
+            <p className="text-center text-xs text-slate-400 mt-2">
+              Explore with sample data, no sign-in needed.{' '}
+              <a href="/preview/dashboard" className="text-violet-600 hover:text-violet-800 font-medium">Learner demo</a>
+            </p>
+          </div>
         </div>
       </div>
     </div>
