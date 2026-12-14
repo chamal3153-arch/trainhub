@@ -58,6 +58,7 @@ export async function POST(req: NextRequest) {
 
     const { email, fullName, role = 'user' } = await req.json()
     if (!email) return NextResponse.json({ error: 'Email required' }, { status: 400 })
+    if (role !== 'admin' && role !== 'user') return NextResponse.json({ error: 'Invalid role' }, { status: 400 })
 
     const origin = req.headers.get('x-forwarded-host')
       ? `https://${req.headers.get('x-forwarded-host')}`
@@ -70,7 +71,9 @@ export async function POST(req: NextRequest) {
       type: 'invite',
       email,
       options: {
-        data: { full_name: fullName, org_id: orgId, role },
+        // role + org_id are set on the profile below with the service role;
+        // user_metadata is user-editable, so the signup trigger ignores it.
+        data: { full_name: fullName },
         redirectTo: `${origin}/auth/accept`,
       },
     })

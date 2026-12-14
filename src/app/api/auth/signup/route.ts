@@ -38,12 +38,14 @@ export async function POST(req: NextRequest) {
   }
 
   // 2. Create the first user as that org's admin. The handle_new_user trigger
-  //    reads org_id + role from user_metadata to build the profile.
+  //    reads org_id + role from app_metadata (service-role only, so a public
+  //    signup can't claim them) to build the profile.
   const { error: userErr } = await supabase.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
-    user_metadata: { full_name: fullName, role: 'admin', org_id: org.id },
+    user_metadata: { full_name: fullName },
+    app_metadata: { role: 'admin', org_id: org.id },
   })
 
   if (userErr) {

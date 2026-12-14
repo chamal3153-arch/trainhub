@@ -189,9 +189,14 @@ function LoginPageInner() {
             </button>
           </form>
 
-          <p className="text-center text-xs text-slate-400 mt-6">
-            No account?{' '}
-            <span className="text-slate-500 font-medium">Check your email for an invite from your administrator.</span>
+          <p className="text-center text-sm text-slate-500 mt-6">
+            New here?{' '}
+            <a href="/signup" className="text-violet-600 hover:text-violet-800 font-semibold transition-colors">
+              Create an account
+            </a>
+          </p>
+          <p className="text-center text-xs text-slate-400 mt-2">
+            Joining an existing team? Use the invite link your administrator sent you.
           </p>
         </div>
       </div>
