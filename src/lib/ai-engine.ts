@@ -121,7 +121,9 @@ function responsibilitiesResponse(ctx: AiContext): string {
     msg += '\n\n'
   }
 
-  msg += `Your team also uses tools like ${ctx.tools.slice(0, 3).map(t => t.name).join(', ')} — check the Software & Tools page for the full list.`
+  if (ctx.tools.length > 0) {
+    msg += `Your team also uses tools like ${ctx.tools.slice(0, 3).map(t => t.name).join(', ')}. The Tools page has the full list.`
+  }
   return msg.trim()
 }
 
