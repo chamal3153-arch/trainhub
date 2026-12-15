@@ -7,6 +7,10 @@ CREATE TABLE IF NOT EXISTS auth.users (
   id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email              TEXT UNIQUE,
   raw_user_meta_data JSONB DEFAULT '{}'::jsonb,
+  -- Supabase sets raw_app_meta_data server-side; only the service role can
+  -- write it. The signup trigger reads role/org_id from here (never from the
+  -- user-editable raw_user_meta_data) — see 20261216_secure_signup_metadata.
+  raw_app_meta_data  JSONB DEFAULT '{}'::jsonb,
   created_at         TIMESTAMPTZ DEFAULT NOW()
 );
 

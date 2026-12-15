@@ -37,7 +37,6 @@ echo "# schema.sql";   $PSQL -qf "$REPO/supabase/schema.sql" >/dev/null
 echo "# migrations"
 for m in $(ls "$REPO"/supabase/migrations/*.sql | sort); do
   base=$(basename "$m")
-  [ "$base" = "20261213_multi_tenancy.sql" ] && continue
   # Branding/avatars migrations depend on Supabase's `storage` schema (absent
   # in vanilla Postgres) and are irrelevant to tenant-RLS isolation.
   [ "$base" = "20261214_branding.sql" ] && continue
@@ -48,5 +47,8 @@ for m in $(ls "$REPO"/supabase/migrations/*.sql | sort); do
     $PSQL -qf "$m" >/dev/null 2>&1 || true
   fi
 done
-echo "# multi_tenancy migration"; $PSQL -qf "$REPO/supabase/migrations/20261213_multi_tenancy.sql" >/dev/null
+# Migrations run in natural filename order above — the same order full_setup.sql
+# and a real Supabase project apply them — so 20261213_multi_tenancy.sql (which
+# defines set_org_id/current_org_id/is_admin) lands before later migrations that
+# reference those functions (e.g. 20261216_secure_signup_metadata.sql).
 echo "# isolation assertions";    $PSQL -f "$TESTS/isolation.sql" 2>&1 | grep -E 'PASS|FAIL|PASSED|ERROR' || true

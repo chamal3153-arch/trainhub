@@ -17,13 +17,18 @@ INSERT INTO organizations (id, name, slug, subscription_status) VALUES
 ON CONFLICT (id) DO NOTHING;
 
 -- Users created via auth.users -> handle_new_user trigger builds profiles.
-INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
+-- role/org_id live in raw_app_meta_data (service-role-only), exactly as the
+-- app's signup route sets them; full_name stays in raw_user_meta_data.
+INSERT INTO auth.users (id, email, raw_user_meta_data, raw_app_meta_data) VALUES
   ('a0000000-0000-0000-0000-000000000001', 'admin@acme.test',
-     '{"full_name":"Acme Admin","role":"admin","org_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"}'),
+     '{"full_name":"Acme Admin"}',
+     '{"role":"admin","org_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"}'),
   ('a0000000-0000-0000-0000-000000000002', 'user@acme.test',
-     '{"full_name":"Acme User","role":"user","org_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"}'),
+     '{"full_name":"Acme User"}',
+     '{"role":"user","org_id":"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"}'),
   ('b0000000-0000-0000-0000-000000000001', 'admin@beta.test',
-     '{"full_name":"Beta Admin","role":"admin","org_id":"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"}');
+     '{"full_name":"Beta Admin"}',
+     '{"role":"admin","org_id":"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"}');
 
 -- ===========================================================================
 -- Acme admin creates a subject (org_id auto-stamped by trigger).
