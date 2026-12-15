@@ -213,6 +213,12 @@ function LoginPageInner() {
               <a href="/preview/dashboard" className="text-violet-600 hover:text-violet-800 font-medium">Learner demo</a>
             </p>
           </div>
+
+          <p className="text-center text-xs text-slate-400 mt-6">
+            <a href="/terms" className="underline hover:text-slate-600">Terms</a>
+            {' · '}
+            <a href="/privacy" className="underline hover:text-slate-600">Privacy</a>
+          </p>
         </div>
       </div>
     </div>

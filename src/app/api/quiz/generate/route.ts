@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCaller, SB_URL, SVC } from '@/lib/supabase/admin'
+import { enforceAiRateLimit } from '@/lib/ai-rate-limit'
 
 // One route for AI quiz generation, used by the learner quiz modal and the
 // admin quiz bank. Anyone in the org gets the cached quiz (or a new one if the
@@ -109,6 +110,16 @@ export async function POST(req: NextRequest) {
 
     const apiKey = process.env.ANTHROPIC_API_KEY
     if (!apiKey) return NextResponse.json({ error: 'AI is not configured. Add ANTHROPIC_API_KEY on the server.' }, { status: 503 })
+
+    // Per-user hourly cap — only counted when we actually call the model (a
+    // cached quiz returned above never reaches here).
+    const rate = await enforceAiRateLimit(caller.userId, 'quiz', caller.orgId)
+    if (!rate.ok) {
+      return NextResponse.json(
+        { error: `You've reached the limit of ${rate.limit} quiz generations per hour. Please try again later.` },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfter) } },
+      )
+    }
 
     const style = VARIATION_STYLES[Math.floor(Math.random() * VARIATION_STYLES.length)]
 
