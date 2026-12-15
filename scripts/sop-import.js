@@ -6,8 +6,8 @@
 
 const https = require('https');
 
-const SB_BASE   = 'yqefhohpfdcfripuswpw.supabase.co';
-const SB_KEY    = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZWZob2hwZmRjZnJpcHVzd3B3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTQyMDUzMSwiZXhwIjoyMDk0OTk2NTMxfQ.eahjefv_ciK5jELC0x4iNrQhd6SqJngCStLVAXjSJGQ';
+const SB_BASE   = 'YOUR_PROJECT_REF.supabase.co';
+const SB_KEY    = (process.env.SUPABASE_SERVICE_ROLE_KEY || '');
 const ANT_KEY   = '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';
 const DELAY_MS  = 15000; // 15s between Claude calls — stays under 5 req/min
 

@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 
 const admin = createClient(
-  'https://yqefhohpfdcfripuswpw.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZWZob2hwZmRjZnJpcHVzd3B3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTQyMDUzMSwiZXhwIjoyMDk0OTk2NTMxfQ.eahjefv_ciK5jELC0x4iNrQhd6SqJngCStLVAXjSJGQ'
+  'https://YOUR_PROJECT_REF.supabase.co',
+  (process.env.SUPABASE_SERVICE_ROLE_KEY || '')
 )
 
 const { error } = await admin.rpc('exec_sql', {

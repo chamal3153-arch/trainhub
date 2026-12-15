@@ -15,7 +15,7 @@ const path   = require('path')
 const xlsx   = require('xlsx')
 require('dotenv').config({ path: path.join(__dirname, '../.env.local') })
 
-const SB_BASE = 'yqefhohpfdcfripuswpw.supabase.co'
+const SB_BASE = 'YOUR_PROJECT_REF.supabase.co'
 const SB_KEY  = process.env.SUPABASE_SERVICE_ROLE_KEY ?? ''
 const ADMIN   = 'ba75f37f-e8ce-4c70-b9b6-8e2c09c4c81f'
 

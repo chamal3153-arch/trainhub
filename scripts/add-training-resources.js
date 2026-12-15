@@ -6,7 +6,7 @@
 
 const https = require('https');
 
-const SB_BASE = process.env.SUPABASE_HOST ?? 'yqefhohpfdcfripuswpw.supabase.co';
+const SB_BASE = process.env.SUPABASE_HOST ?? 'YOUR_PROJECT_REF.supabase.co';
 const SB_KEY  = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
 
 function req(method, path, data) {

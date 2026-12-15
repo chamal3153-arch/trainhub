@@ -8,7 +8,7 @@ const https = require('https')
 const path  = require('path')
 require('dotenv').config({ path: path.join(__dirname, '../.env.local') })
 
-const SB_BASE = 'yqefhohpfdcfripuswpw.supabase.co'
+const SB_BASE = 'YOUR_PROJECT_REF.supabase.co'
 const SB_KEY  = process.env.SUPABASE_SERVICE_ROLE_KEY ?? ''
 if (!SB_KEY) { console.error('Missing SUPABASE_SERVICE_ROLE_KEY'); process.exit(1) }
 

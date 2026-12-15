@@ -5,8 +5,8 @@
 
 const https = require('https');
 
-const SB_BASE = 'yqefhohpfdcfripuswpw.supabase.co';
-const SB_KEY  = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxZWZob2hwZmRjZnJpcHVzd3B3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3OTQyMDUzMSwiZXhwIjoyMDk0OTk2NTMxfQ.eahjefv_ciK5jELC0x4iNrQhd6SqJngCStLVAXjSJGQ';
+const SB_BASE = 'YOUR_PROJECT_REF.supabase.co';
+const SB_KEY  = (process.env.SUPABASE_SERVICE_ROLE_KEY || '');
 
 function sbPatch(id, body) {
   return new Promise((res, rej) => {

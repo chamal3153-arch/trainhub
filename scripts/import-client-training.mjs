@@ -6,7 +6,7 @@ import { createRequire } from 'module'
 const require = createRequire(import.meta.url)
 const xlsx = require('xlsx')
 
-const SB_URL = 'https://yqefhohpfdcfripuswpw.supabase.co'
+const SB_URL = 'https://YOUR_PROJECT_REF.supabase.co'
 const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY
 
 if (!SVC) {

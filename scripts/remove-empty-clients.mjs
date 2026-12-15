@@ -1,7 +1,7 @@
 // Remove client training subjects that have no Loom/YouTube video content
 // Run: SUPABASE_SERVICE_ROLE_KEY=... node scripts/remove-empty-clients.mjs
 
-const SB_URL = 'https://yqefhohpfdcfripuswpw.supabase.co'
+const SB_URL = 'https://YOUR_PROJECT_REF.supabase.co'
 const SVC    = process.env.SUPABASE_SERVICE_ROLE_KEY
 
 if (!SVC) { console.error('Set SUPABASE_SERVICE_ROLE_KEY'); process.exit(1) }
