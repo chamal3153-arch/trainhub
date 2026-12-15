@@ -175,7 +175,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
           const body = await res.json()
           // No AI key on the server yet: answer from the built-in assistant,
           // which knows the learner's own modules, progress and tools.
-          if (res.status === 503 && body?.error) msg = processQuery(trimmed, ctx) + '\n\n_Full AI answers from your company documents switch on once an admin adds the AI key._'
+          if (res.status === 503 && body?.error) msg = processQuery(trimmed, ctx) + '\n\nFull AI answers from your company documents switch on once an admin adds the AI key.'
           else if (res.status === 401) msg = 'Please sign in again to use the AI assistant.'
         } catch {}
         setMessages(prev => prev.map(m => m.id === assistantId ? { ...m, content: msg } : m))
