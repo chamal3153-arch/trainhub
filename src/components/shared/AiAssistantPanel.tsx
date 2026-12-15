@@ -173,7 +173,9 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
         let msg = 'Sorry, I had trouble connecting. Please try again.'
         try {
           const body = await res.json()
-          if (res.status === 503 && body?.error) msg = 'The AI assistant isn\'t switched on yet. An admin needs to add the AI key on the server.'
+          // No AI key on the server yet: answer from the built-in assistant,
+          // which knows the learner's own modules, progress and tools.
+          if (res.status === 503 && body?.error) msg = processQuery(trimmed, ctx) + '\n\n_Full AI answers from your company documents switch on once an admin adds the AI key._'
           else if (res.status === 401) msg = 'Please sign in again to use the AI assistant.'
         } catch {}
         setMessages(prev => prev.map(m => m.id === assistantId ? { ...m, content: msg } : m))
