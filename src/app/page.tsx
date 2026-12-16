@@ -18,7 +18,7 @@ const FEATURES = [
   { icon: ClipboardCheck, title: 'Quizzes & progress',       body: 'Check understanding with quizzes and watch completion and scores update live across your whole team.' },
   { icon: Sparkles,       title: 'Built-in AI assistant',    body: 'Your team can ask questions and get answers grounded in your own documents, and you can auto-generate quizzes from any lesson.' },
   { icon: Palette,        title: 'Your brand, not ours',     body: 'Set your company name, logo and accent colour. The whole platform takes on your look — no mention of anyone else.' },
-  { icon: BarChart3,      title: 'One place for everything',  body: 'Policies, SOPs, tools and training live together, so your team always knows where to look.' },
+  { icon: BarChart3,      title: 'One place for everything',  body: 'Policies, SOPs, documents and training live together, so your team always knows where to look.' },
 ]
 
 const STEPS = [
