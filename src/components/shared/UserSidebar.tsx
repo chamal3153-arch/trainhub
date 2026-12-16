@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
 import {
-  LayoutDashboard, BookOpen, Building2, Wrench,
+  LayoutDashboard, BookOpen, Building2,
   TrendingUp, LogOut, GraduationCap, FolderOpen,
 } from 'lucide-react'
 
@@ -14,7 +14,6 @@ const learnItems = [
   { href: '/library',          label: 'Library',         icon: BookOpen },
   { href: '/client-training',  label: 'Client Training', icon: Building2 },
   { href: '/library#sops',     label: 'Client SOPs',     icon: FolderOpen },
-  { href: '/tools',            label: 'Tools',           icon: Wrench },
 ]
 
 const accountItems = [

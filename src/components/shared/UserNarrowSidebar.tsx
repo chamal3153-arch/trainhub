@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { cn } from '@/lib/utils'
-import { LayoutDashboard, BookOpen, TrendingUp, Wrench, Settings, Building2, FileText, LogOut, CheckSquare } from 'lucide-react'
+import { LayoutDashboard, BookOpen, TrendingUp, Settings, Building2, FileText, LogOut, CheckSquare } from 'lucide-react'
 import { BrandMark } from './BrandMark'
 import { CollapsibleSidebar } from './CollapsibleSidebar'
 
@@ -17,7 +17,6 @@ const mainItems = [
 ]
 
 const toolItems = [
-  { href: '/tools',    icon: Wrench,     label: 'Tools',       exact: false },
   { href: '/profile',  icon: TrendingUp, label: 'My Progress', exact: false },
   { href: '/settings', icon: Settings,   label: 'Settings',    exact: false },
 ]

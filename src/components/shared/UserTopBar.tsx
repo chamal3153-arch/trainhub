@@ -101,11 +101,6 @@ export function UserTopBar({ userName, userRole, completionRate }: UserTopBarPro
       }
     }
 
-    const { data: tools } = await supabase.from('tools').select('id, name, category')
-    for (const tool of tools ?? []) {
-      results.push({ id: tool.id, type: 'tool', title: tool.name, subtitle: tool.category, href: `/tools` })
-    }
-
     setIndex(results)
   }, [index.length, supabase])
 

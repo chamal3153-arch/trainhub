@@ -129,19 +129,6 @@ export function CommandPalette({ open, onClose }: Props) {
       }
     }
 
-    const { data: tools } = await supabase
-      .from('tools')
-      .select('id, name, category')
-    for (const tool of tools ?? []) {
-      results.push({
-        id:       tool.id,
-        type:     'tool',
-        title:    tool.name,
-        subtitle: tool.category,
-        href:     `/tools`,
-      })
-    }
-
     setIndex(results)
     setLoading(false)
   }
