@@ -129,6 +129,9 @@ export default async function UserDashboard() {
     weekStarts.push(d)
   }
 
+  // Modules to show under "Up next": everything still to do except the one in "Jump back in"
+  const upNext = allTodo.filter(m => m.subject.id !== jumpBackMod?.subject.id)
+
   return (
     <div className="min-h-full bg-[#f8f9fc]">
 
@@ -173,16 +176,15 @@ export default async function UserDashboard() {
             )}
 
             {/* Up next / To do grid */}
-            {allTodo.length > 0 && (
+            {upNext.length > 0 && (
               <section>
                 <SectionLabel
                   icon={<TrendingUp className="w-3.5 h-3.5 text-violet-600" />}
                   text={jumpBackMod ? 'Up next' : 'Your training'}
-                  count={allTodo.length}
+                  count={upNext.length}
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {allTodo
-                    .filter(m => m.subject.id !== jumpBackMod?.subject.id)
+                  {upNext
                     .map(m => <ModuleCard key={m.subject.id} m={m} locked={lockedSubjectIds.has(m.subject.id)} />)}
                 </div>
               </section>

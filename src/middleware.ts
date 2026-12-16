@@ -35,6 +35,11 @@ export async function middleware(req: NextRequest) {
   // Not signed in, or on an exempt page: let page-level auth handle it.
   if (!user || isExempt(path)) return res
 
+  // Until Stripe is set up nobody can pay, so an ended trial must not lock the
+  // team out. The gate only switches on once both Stripe settings exist.
+  const billingOn = Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_PRICE_ID)
+  if (!billingOn) return res
+
   // Enforce the billing gate. Fail OPEN on any query error so a transient
   // glitch never locks out a paying customer — RLS still protects the data.
   const { data: org } = await supabase

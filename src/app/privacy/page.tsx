@@ -29,7 +29,8 @@ export default function PrivacyPage() {
         <li>Cloudflare, for hosting.</li>
         <li>Resend, for email.</li>
         <li>Stripe, for payments.</li>
-        <li>Anthropic, to answer questions to the AI assistant.</li>
+        <li>DeepSeek, to answer questions to the AI assistant and write quizzes. Questions and the relevant training documents are sent to it for that purpose.</li>
+        <li>Anthropic, to read uploaded PDF documents.</li>
       </ul>
 
       <h2>Keeping and deleting your information</h2>

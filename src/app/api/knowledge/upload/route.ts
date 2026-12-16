@@ -70,7 +70,7 @@ async function docxToText(file: File): Promise<string> {
 
 async function pdfToText(file: File): Promise<string> {
   const key = process.env.ANTHROPIC_API_KEY
-  if (!key) throw new Error('PDF upload needs the AI key on the server. Paste the text instead for now.')
+  if (!key) throw new Error('PDF reading isn\'t available yet. Save the PDF as a Word file (.docx) and upload that, or paste the text.')
 
   const bytes = new Uint8Array(await file.arrayBuffer())
   let bin = ''

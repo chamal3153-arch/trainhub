@@ -78,17 +78,20 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { setCtxLoading(false); return }
 
-      const [profileRes, assignmentsRes, stepProgressRes, toolsRes] = await Promise.all([
+      const [profileRes, subjectsRes, stepProgressRes, toolsRes] = await Promise.all([
         supabase.from('profiles').select('full_name, role').eq('id', user.id).single(),
-        supabase.from('assignments').select('subjects(id, title, emoji, cover_color, topics(steps(id)))').eq('user_id', user.id),
+        // Same core learning path the dashboard shows (assignments are only nudges)
+        supabase.from('subjects').select('id, title, emoji, cover_color, order_index, is_client_training, topics(steps(id))').order('order_index'),
         supabase.from('step_progress').select('step_id').eq('user_id', user.id),
         supabase.from('tools').select('name, emoji, category, description, website_url').order('name'),
       ])
 
       const completedIds = new Set((stepProgressRes.data ?? []).map((p: any) => p.step_id))
 
-      const modules = (assignmentsRes.data ?? []).map((a: any) => {
-        const s         = a.subjects as any
+      const coreSubjects = (subjectsRes.data ?? []).filter(
+        (s: any) => !s.is_client_training && s.order_index < 1000 && s.title !== 'General SOPs'
+      )
+      const modules = coreSubjects.map((s: any) => {
         const allSteps: string[] = s?.topics?.flatMap((t: any) => t.steps?.map((st: any) => st.id) ?? []) ?? []
         const completed = allSteps.filter(id => completedIds.has(id)).length
         const total     = allSteps.length
@@ -158,7 +161,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
       const userContext = `Name: ${ctx.userName}, Role: ${ctx.userRole}, Overall completion: ${ctx.completionRate}%, Modules: ${ctx.modules.map(m => `${m.title} (${m.percent}%)`).join(', ') || 'none'}`
 
       // The server route picks the relevant knowledge base files (scoped to the
-      // user's organization) and calls Claude with a key that never reaches the browser.
+      // user's organization) and calls the AI provider with a key that never reaches the browser.
       const res = await fetch('/api/ai-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

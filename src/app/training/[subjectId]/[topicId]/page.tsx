@@ -282,7 +282,10 @@ export default function TopicPage({ params }: PageParams) {
     const step = steps[currentStepIdx]
     if (!step || completedIds.has(step.id)) return completedIds
     setMarking(true)
-    await supabase.from('step_progress').upsert({ user_id: userId, step_id: step.id })
+    await supabase.from('step_progress').upsert(
+      { user_id: userId, step_id: step.id },
+      { onConflict: 'user_id,step_id', ignoreDuplicates: true },
+    )
     const next = new Set([...completedIds, step.id])
     setCompletedIds(next)
     setMarking(false)

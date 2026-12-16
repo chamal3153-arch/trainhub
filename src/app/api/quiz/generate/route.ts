@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCaller, SB_URL, SVC } from '@/lib/supabase/admin'
+import { aiComplete, aiConfigured, AiProviderError } from '@/lib/ai'
 
 // One route for AI quiz generation, used by the learner quiz modal and the
 // admin quiz bank. Anyone in the org gets the cached quiz (or a new one if the
@@ -107,32 +108,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'This unit has no content to build questions from yet' }, { status: 400 })
     }
 
-    const apiKey = process.env.ANTHROPIC_API_KEY
-    if (!apiKey) return NextResponse.json({ error: 'AI is not configured. Add ANTHROPIC_API_KEY on the server.' }, { status: 503 })
+    if (!aiConfigured()) {
+      return NextResponse.json({ error: 'Automatic quiz writing is not switched on yet.' }, { status: 503 })
+    }
 
     const style = VARIATION_STYLES[Math.floor(Math.random() * VARIATION_STYLES.length)]
 
-    const claudeRes = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5',
-        max_tokens: 2048,
-        messages: [{ role: 'user', content: buildPrompt(topic.title, contentText, style) }],
-      }),
-    })
-
-    if (!claudeRes.ok) {
-      console.error('Quiz generation AI error:', claudeRes.status, (await claudeRes.text()).slice(0, 300))
-      return NextResponse.json({ error: `AI error: ${claudeRes.status}` }, { status: 502 })
+    let responseText: string
+    try {
+      responseText = await aiComplete({
+        messages:  [{ role: 'user', content: buildPrompt(topic.title, contentText, style) }],
+        maxTokens: 2048,
+        json:      true,
+      })
+    } catch (e: any) {
+      const status = e instanceof AiProviderError ? e.status : 0
+      return NextResponse.json({ error: `AI error: ${status || 'unavailable'}` }, { status: 502 })
     }
 
-    const claudeData   = await claudeRes.json()
-    const responseText = (claudeData.content ?? []).find((b: any) => b.type === 'text')?.text ?? ''
     const jsonStr      = responseText.match(/\{[\s\S]*\}/)?.[0]
     if (!jsonStr) return NextResponse.json({ error: 'AI returned a non-JSON response' }, { status: 500 })
 

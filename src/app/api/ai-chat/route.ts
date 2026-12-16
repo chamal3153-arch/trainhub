@@ -3,6 +3,7 @@ export const maxDuration = 30
 import { NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { APP_NAME } from '@/lib/brand'
+import { aiComplete, aiConfigured, AiProviderError } from '@/lib/ai'
 
 const BASE_PROMPT = `You are a helpful, friendly AI assistant built into ${APP_NAME}, a training platform for teams. Your role is to help team members quickly find information, understand their training materials, and get answers about their responsibilities and company policies.
 
@@ -71,9 +72,9 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!aiConfigured()) {
     return new Response(
-      JSON.stringify({ error: 'AI assistant is not configured. Please add ANTHROPIC_API_KEY to your environment.' }),
+      JSON.stringify({ error: 'The AI assistant is not switched on yet.' }),
       { status: 503, headers: { 'Content-Type': 'application/json' } }
     )
   }
@@ -118,7 +119,7 @@ export async function POST(req: NextRequest) {
     + (userContext ? `\n\nContext about the current user: ${userContext}` : '')
 
   // Trim history to last N messages
-  // Claude needs the conversation to start with a user turn and to have no empty turns
+  // The model needs the conversation to start with a user turn and to have no empty turns
   const trimmedMessages = (Array.isArray(messages) ? messages : [])
     .filter((m: any) => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
     .map((m: any) => ({ role: m.role, content: String(m.content).slice(0, 8000) }))
@@ -128,36 +129,16 @@ export async function POST(req: NextRequest) {
     return new Response(JSON.stringify({ error: 'No message to answer.' }), { status: 400, headers: { 'Content-Type': 'application/json' } })
   }
 
-  // Raw fetch to Anthropic API — avoids SDK bundling issues on Netlify
-  const anthropicRes = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': process.env.ANTHROPIC_API_KEY!,
-      'anthropic-version': '2023-06-01',
-    },
-    body: JSON.stringify({
-      model: 'claude-haiku-4-5',
-      max_tokens: 1024,
-      system: fullSystem,
-      messages: trimmedMessages,
-    }),
-  })
-
-  if (!anthropicRes.ok) {
-    const err = await anthropicRes.text()
-    console.error('Anthropic error:', anthropicRes.status, err)
+  let text: string
+  try {
+    text = await aiComplete({ system: fullSystem, messages: trimmedMessages, maxTokens: 1024 })
+  } catch (e: any) {
+    const status = e instanceof AiProviderError ? e.status : 0
     return new Response(
-      JSON.stringify({ error: `AI error: ${anthropicRes.status}` }),
+      JSON.stringify({ error: `AI error: ${status || 'unavailable'}` }),
       { status: 502, headers: { 'Content-Type': 'application/json' } }
     )
   }
-
-  const data = await anthropicRes.json()
-  const text = (data.content ?? [])
-    .filter((b: any) => b.type === 'text')
-    .map((b: any) => b.text)
-    .join('')
 
   return new Response(text, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
