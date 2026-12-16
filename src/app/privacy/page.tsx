@@ -1,101 +1,43 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
 import { APP_NAME } from '@/lib/brand'
+import { LegalPage, LEGAL_CONTACT } from '@/components/legal/LegalPage'
 
-export const metadata = { title: `Privacy Policy — ${APP_NAME}` }
-
-// NOTE: This is a standard SaaS privacy template. Replace the [bracketed]
-// placeholders with your real details and have a lawyer review it before you
-// rely on it — it is a starting point, not legal advice.
-const COMPANY = '[Company Legal Name]'
-const CONTACT = '[privacy@yourdomain.com]'
-const EFFECTIVE = 'December 15, 2026'
+export const metadata: Metadata = { title: `Privacy policy · ${APP_NAME}` }
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-slate-50 py-16 px-4">
-      <article className="mx-auto max-w-3xl bg-white rounded-2xl border border-slate-200 shadow-sm p-8 sm:p-12 text-slate-700 leading-relaxed">
-        <Link href="/login" className="text-sm text-violet-600 hover:underline">← Back</Link>
-        <h1 className="text-3xl font-bold text-slate-900 mt-4 mb-2">Privacy Policy</h1>
-        <p className="text-sm text-slate-400 mb-8">Effective {EFFECTIVE}</p>
+    <LegalPage title="Privacy policy">
+      <p>This policy explains what {APP_NAME} collects when you use it, why, and who helps us run it.</p>
 
-        <p className="mb-6">
-          This Privacy Policy explains how {COMPANY} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects,
-          uses and protects personal information when you use {APP_NAME} (the &ldquo;Service&rdquo;).
-        </p>
+      <h2>What we collect</h2>
+      <ul>
+        <li>Your name and email address. If you sign in with Google, we also receive your Google profile name and picture.</li>
+        <li>The organization you belong to and your role in it.</li>
+        <li>Your training progress, quiz answers and scores, and what you type into the app, including questions to the AI assistant.</li>
+        <li>Your organization&apos;s subscription status. Card details are handled by Stripe and never stored by us.</li>
+      </ul>
 
-        <Section n="1" title="Information we collect">
-          <ul className="list-disc pl-6 space-y-1">
-            <li><strong>Account data</strong> — name, email and role when you or your administrator create an account.</li>
-            <li><strong>Organization content</strong> — the training material, documents and progress records your organization adds to the Service.</li>
-            <li><strong>Usage data</strong> — basic logs needed to operate and secure the Service (for example sign-in events and feature usage).</li>
-            <li><strong>Payment data</strong> — handled by our payment processor (Stripe); we do not store full card numbers.</li>
-          </ul>
-        </Section>
+      <h2>How we use it</h2>
+      <p>We use this information to run your account, show your training and results to you and to your organization&apos;s administrators, send the emails the service needs (such as invites and reminders), and answer your questions to the AI assistant. We don&apos;t sell your information or use it for advertising.</p>
 
-        <Section n="2" title="How we use information">
-          We use personal information to provide and secure the Service, authenticate users, process
-          subscriptions, provide support, send service-related email, and improve the product. AI
-          features process your organization&rsquo;s content only to generate answers and quizzes for
-          that same organization.
-        </Section>
+      <h2>Google sign-in</h2>
+      <p>When you sign in with Google, we use only your name, email address and profile picture, and only to sign you in and show who you are. Our use of information received from Google APIs follows the Google API Services User Data Policy, including its Limited Use requirements.</p>
 
-        <Section n="3" title="How we share information">
-          We share personal information only with service providers that help us run the Service
-          (such as hosting, database, email and payment providers), and only as needed. We do not sell
-          personal information. We may disclose information if required by law.
-        </Section>
+      <h2>Services that process data for us</h2>
+      <ul>
+        <li>Supabase, for the database and sign-in.</li>
+        <li>Cloudflare, for hosting.</li>
+        <li>Resend, for email.</li>
+        <li>Stripe, for payments.</li>
+        <li>DeepSeek, to answer questions to the AI assistant and write quizzes. Questions and the relevant training documents are sent to it for that purpose.</li>
+        <li>Anthropic, to read uploaded PDF documents.</li>
+      </ul>
 
-        <Section n="4" title="Sub-processors">
-          We rely on reputable providers including our cloud host, database and authentication
-          provider (Supabase), email provider (Resend), payment processor (Stripe) and AI provider
-          (Anthropic). Each processes data only to provide its part of the Service.
-        </Section>
+      <h2>Keeping and deleting your information</h2>
+      <p>We keep your information while your account is active. To have it deleted, ask your organization&apos;s administrator or email us.</p>
 
-        <Section n="5" title="Data retention">
-          We keep personal information for as long as your account is active and as needed to provide
-          the Service. After an account or organization is closed we delete or anonymize personal
-          information within a reasonable period, except where we must retain it to comply with law.
-        </Section>
-
-        <Section n="6" title="Security">
-          We use technical and organizational measures to protect data, including encryption in
-          transit, row-level isolation between organizations, and least-privilege access. No system is
-          perfectly secure, but we work to protect your information.
-        </Section>
-
-        <Section n="7" title="Your rights">
-          Depending on where you live, you may have rights to access, correct, export or delete your
-          personal information. To exercise them, contact us at {CONTACT} or ask your organization
-          administrator, who controls your organization&rsquo;s data.
-        </Section>
-
-        <Section n="8" title="International transfers">
-          Your information may be processed in countries other than your own. Where required, we use
-          appropriate safeguards for such transfers.
-        </Section>
-
-        <Section n="9" title="Changes">
-          We may update this Policy from time to time. We will post the updated version here and change
-          the effective date above.
-        </Section>
-
-        <Section n="10" title="Contact">
-          Questions about privacy? Contact us at {CONTACT}.
-        </Section>
-
-        <p className="mt-10 text-sm text-slate-400">
-          See also our <Link href="/terms" className="text-violet-600 hover:underline">Terms of Service</Link>.
-        </p>
-      </article>
-    </main>
-  )
-}
-
-function Section({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
-  return (
-    <section className="mb-6">
-      <h2 className="text-lg font-bold text-slate-900 mb-2">{n}. {title}</h2>
-      <div>{children}</div>
-    </section>
+      <h2>Contact</h2>
+      <p>Questions about this policy: <a className="text-violet-600" href={`mailto:${LEGAL_CONTACT}`}>{LEGAL_CONTACT}</a></p>
+    </LegalPage>
   )
 }

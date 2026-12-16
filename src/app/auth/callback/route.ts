@@ -48,12 +48,16 @@ export async function GET(request: NextRequest) {
     }
 
     // 1. Look up profile by user ID
-    const profiles1: any[] = await sbAdmin(`profiles?id=eq.${user.id}&select=id,role,org_id`) ?? []
+    const res1 = await sbAdmin(`profiles?id=eq.${user.id}&select=id,role,org_id`)
+    let lookupOk = Array.isArray(res1)
+    const profiles1: any[] = res1 ?? []
     let profile: { id: string; role: string; org_id: string } | null = profiles1[0] ?? null
 
     // 2. If not found by ID, look up by email (handles Google re-auth creating a new UUID)
     if (!profile && user.email) {
-      const profiles2: any[] = await sbAdmin(`profiles?email=eq.${encodeURIComponent(user.email)}&select=id,role,org_id`) ?? []
+      const res2 = await sbAdmin(`profiles?email=eq.${encodeURIComponent(user.email)}&select=id,role,org_id`)
+      lookupOk = lookupOk && Array.isArray(res2)
+      const profiles2: any[] = res2 ?? []
       const byEmail = profiles2[0] ?? null
       if (byEmail) {
         await sbAdmin(`profiles?id=eq.${byEmail.id}`, {
@@ -66,6 +70,17 @@ export async function GET(request: NextRequest) {
 
     if (!profile) {
       await supabase.auth.signOut()
+      // Signing in with Google creates an auth account even when nobody invited
+      // this email. Remove that empty account, so the person can still sign up
+      // or be invited later with the same address.
+      // Only when both lookups really ran, so a database hiccup never deletes
+      // a real member.
+      if (lookupOk) {
+        await fetch(`${SB_URL}/auth/v1/admin/users/${user.id}`, {
+          method: 'DELETE',
+          headers: { apikey: SVC, Authorization: `Bearer ${SVC}` },
+        }).catch(() => {})
+      }
       return NextResponse.redirect(new URL('/login?error=not_invited', origin))
     }
 

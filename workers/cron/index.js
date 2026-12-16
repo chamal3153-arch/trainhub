@@ -1,6 +1,6 @@
 export default {
   async scheduled(event, env, ctx) {
-    const res = await fetch('https://trainhub.gpbookkeeper.workers.dev/api/cron/send-reminders', {
+    const res = await fetch('https://trainhub.chamal-3153.workers.dev/api/cron/send-reminders', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -37,10 +37,8 @@ echo "# schema.sql";   $PSQL -qf "$REPO/supabase/schema.sql" >/dev/null
 echo "# migrations"
 for m in $(ls "$REPO"/supabase/migrations/*.sql | sort); do
   base=$(basename "$m")
-  # Branding/avatars migrations depend on Supabase's `storage` schema (absent
-  # in vanilla Postgres) and are irrelevant to tenant-RLS isolation.
-  [ "$base" = "20261214_branding.sql" ] && continue
-  [ "$base" = "20261215_avatars_bucket.sql" ] && continue
+  # The branding/avatars migrations use Supabase's `storage` schema; _auth_shim.sql
+  # provides a minimal stand-in so the full production migration set runs here.
   # tolerate objects that overlap with schema.sql; fail on anything else
   if ! $PSQL -qf "$m" 2>"$WORK/err"; then
     grep -qiE 'already exists' "$WORK/err" || { echo "ERROR in $base:"; cat "$WORK/err"; exit 1; }

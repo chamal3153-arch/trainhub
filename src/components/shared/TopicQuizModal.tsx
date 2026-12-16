@@ -123,7 +123,7 @@ export default function TopicQuizModal({
           topic_id: topicId,
           score,
           passed,
-        })
+        }, { onConflict: 'user_id,topic_id' })
       } catch { /* non-critical — don't block UI */ }
       setSaving(false)
       setPhase('results')

@@ -15,16 +15,16 @@ const recentModules = [
   { id: '2', emoji: '📋', title: 'HR Onboarding Essentials',   color: '#059669', date: '5 days ago' },
   { id: '3', emoji: '🎯', title: 'Quality Control Standards',  color: '#DB2777', date: '1 week ago' },
   { id: '4', emoji: '🚀', title: 'Leadership Fundamentals',    color: '#D97706', date: '2 weeks ago' },
-  { id: '5', emoji: '💡', title: 'Workplace Compliance 2024',  color: '#7C3AED', date: '3 weeks ago' },
+  { id: '5', emoji: '💡', title: 'Workplace Compliance',       color: '#7C3AED', date: '3 weeks ago' },
 ]
 
 const recentAttempts = [
-  { id: '1', name: 'Chamal Abeytunga',     quiz: 'Safety Quiz',        score: 92, passed: true  },
-  { id: '2', name: 'Tharushi Atukorala',   quiz: 'HR Onboarding Quiz', score: 68, passed: false },
-  { id: '3', name: 'Kalani Fernando',      quiz: 'Quality Standards',  score: 85, passed: true  },
-  { id: '4', name: 'Catherine Rose Alforque', quiz: 'Compliance Quiz', score: 95, passed: true  },
-  { id: '5', name: 'Abdullah Fazeel',      quiz: 'Safety Quiz',        score: 72, passed: true  },
-  { id: '6', name: 'Tania Weerasinghe',    quiz: 'HR Onboarding Quiz', score: 55, passed: false },
+  { id: '1', name: 'Jordan Lee',          quiz: 'Safety Quiz',        score: 92, passed: true  },
+  { id: '2', name: 'Priya Shah',          quiz: 'HR Onboarding Quiz', score: 68, passed: false },
+  { id: '3', name: 'Sam Carter',          quiz: 'Quality Standards',  score: 85, passed: true  },
+  { id: '4', name: 'Maria Lopez',             quiz: 'Compliance Quiz', score: 95, passed: true  },
+  { id: '5', name: 'Ben Okafor',          quiz: 'Safety Quiz',        score: 72, passed: true  },
+  { id: '6', name: 'Emma Wilson',         quiz: 'HR Onboarding Quiz', score: 55, passed: false },
 ]
 
 export default function PreviewAdminDashboard() {
@@ -64,7 +64,7 @@ export default function PreviewAdminDashboard() {
         </nav>
         <div className="p-3 border-t border-white/[0.07]">
           <div className="sb-item flex items-center gap-2.5 px-3 py-2.5 mb-1 rounded-lg bg-white/[0.04]">
-            <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">R</div>
+            <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">A</div>
             <div className="sb-hide flex-1 min-w-0">
               <p className="text-xs font-semibold text-white truncate">Alex Morgan</p>
               <p className="text-[10px] text-violet-400/60 truncate">Operations · Team Lead</p>

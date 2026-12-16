@@ -132,7 +132,7 @@ export default function UsersPage() {
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Users</h1>
           <p className="text-slate-500 text-sm mt-1">
-            {users.filter(u => u.role === 'user').length} members · {users.filter(u => u.role === 'admin').length} admins
+            {(() => { const m = users.filter(u => u.role === 'user').length; const a = users.filter(u => u.role === 'admin').length; return `${m} member${m === 1 ? '' : 's'} · ${a} admin${a === 1 ? '' : 's'}` })()}
           </p>
         </div>
         <button

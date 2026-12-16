@@ -121,7 +121,9 @@ function responsibilitiesResponse(ctx: AiContext): string {
     msg += '\n\n'
   }
 
-  msg += `Your team also uses tools like ${ctx.tools.slice(0, 3).map(t => t.name).join(', ')} — check the Software & Tools page for the full list.`
+  if (ctx.tools.length > 0) {
+    msg += `Your team also uses tools like ${ctx.tools.slice(0, 3).map(t => t.name).join(', ')}. The Tools page has the full list.`
+  }
   return msg.trim()
 }
 
@@ -140,7 +142,7 @@ function greetingResponse(ctx: AiContext): string {
     msg += ` You have ${inProg.length} module${inProg.length > 1 ? 's' : ''} in progress — keep it up!`
   }
 
-  msg += `\n\nHere are some things you can ask me:\n• "What tools do we use?"\n• "Show my training progress"\n• "What modules do I have?"\n• "Tell me about Xero"`
+  msg += `\n\nHere are some things you can ask me:\n• "What tools do we use?"\n• "Show my training progress"\n• "What modules do I have?"\n• "What should I work on next?"`
   return msg
 }
 

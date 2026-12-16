@@ -35,7 +35,7 @@ export default async function BillingPage({
 
   const isAdmin = profile?.role === 'admin'
   const org = orgRow as (OrgBilling & { name: string; stripe_customer_id: string | null }) | null
-  const access = hasAccess(org)
+  const access = hasAccess(org) || !billingConfigured()
   const onTrial = org ? trialActive(org) : false
   const daysLeft = trialDaysLeft(org)
   const subscribed = org?.subscription_status === 'active'
@@ -47,6 +47,13 @@ export default async function BillingPage({
       icon: <CheckCircle2 className="w-5 h-5" />,
       title: 'Your subscription is active',
       sub: 'Thanks for being a subscriber. Manage your plan or payment method anytime.',
+      cls: 'bg-emerald-50 text-emerald-800 border-emerald-100',
+    }
+  } else if (!billingConfigured()) {
+    banner = {
+      icon: <CheckCircle2 className="w-5 h-5" />,
+      title: 'You have full access',
+      sub: 'Online payment is not switched on yet, so your team can keep using everything for now.',
       cls: 'bg-emerald-50 text-emerald-800 border-emerald-100',
     }
   } else if (onTrial) {

@@ -56,7 +56,10 @@ export async function POST(req: NextRequest) {
     const callerId = caller.id
     const orgId = caller.orgId
 
-    const { email, fullName, role = 'user' } = await req.json()
+    const body = await req.json()
+    const email: string = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
+    const fullName: string | undefined = typeof body?.fullName === 'string' && body.fullName.trim() ? body.fullName.trim() : undefined
+    const role = body?.role ?? 'user'
     if (!email) return NextResponse.json({ error: 'Email required' }, { status: 400 })
     if (role !== 'admin' && role !== 'user') return NextResponse.json({ error: 'Invalid role' }, { status: 400 })
 
@@ -84,6 +87,20 @@ export async function POST(req: NextRequest) {
 
     const userId: string = (linkData as any).user?.id
     if (!userId) return NextResponse.json({ error: 'Could not determine user id' }, { status: 500 })
+
+    // Someone with a pending invite to ANOTHER organization must not be pulled
+    // into this one: the profile upsert below would overwrite their org_id.
+    const profRes = await fetch(
+      `${SB_URL}/rest/v1/profiles?select=org_id&or=(id.eq.${userId},email.eq.${encodeURIComponent(`"${email}"`)})`,
+      { headers: { apikey: SVC, Authorization: `Bearer ${SVC}` } }
+    )
+    const existingProfiles: any[] = profRes.ok ? await profRes.json() : []
+    if (existingProfiles.some(p => p?.org_id && p.org_id !== orgId)) {
+      return NextResponse.json(
+        { error: 'This email already belongs to another organization on this platform.' },
+        { status: 409 }
+      )
+    }
 
     // The link we share is a short, permanent code (/i/<code>). The Supabase
     // token generated above expires in 24h, so it is not shared — a fresh one

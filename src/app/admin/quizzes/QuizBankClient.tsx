@@ -158,6 +158,13 @@ export default function QuizBankClient({ subjects: initial }: Props) {
               </button>
             )}
           </div>
+          {/* Bulk generate runs with no topic selected, so show its error here */}
+          {genError && generating === null && !selectedTopic && (
+            <p className="mt-2 text-xs text-red-600 flex items-start gap-1.5">
+              <XCircle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+              <span>{genError}</span>
+            </p>
+          )}
         </div>
 
         {/* Subject accordion */}

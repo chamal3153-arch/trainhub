@@ -39,7 +39,7 @@ export default function BillingActions({ canManage, configured }: Props) {
   if (!configured) {
     return (
       <p className="text-sm text-slate-500">
-        Billing isn&rsquo;t connected yet. Once Stripe keys are configured, the subscribe button appears here.
+        Online payment is coming soon. Your team keeps full access until it&rsquo;s ready.
       </p>
     )
   }
