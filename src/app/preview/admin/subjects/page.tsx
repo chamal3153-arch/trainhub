@@ -8,7 +8,7 @@ const subjects = [
   { id: '2', emoji: '📋', title: 'HR Onboarding Essentials',     description: 'Everything new employees need to know on day one.',          color: '#059669', topics: 4, steps: 12, quiz: true  },
   { id: '3', emoji: '🎯', title: 'Quality Control Standards',    description: 'MAS Holdings quality frameworks and inspection processes.',   color: '#DB2777', topics: 6, steps: 22, quiz: true  },
   { id: '4', emoji: '🚀', title: 'Leadership Fundamentals',      description: 'Building effective team leadership at every level.',          color: '#D97706', topics: 3, steps: 9,  quiz: true  },
-  { id: '5', emoji: '💡', title: 'Workplace Compliance 2024',    description: 'Legal compliance requirements and company policy updates.',   color: '#7C3AED', topics: 4, steps: 14, quiz: true  },
+  { id: '5', emoji: '💡', title: 'Workplace Compliance',         description: 'Legal compliance requirements and company policy updates.',   color: '#7C3AED', topics: 4, steps: 14, quiz: true  },
   { id: '6', emoji: '📊', title: 'Production Planning Basics',   description: 'Introduction to production scheduling and planning tools.',  color: '#0284C7', topics: 3, steps: 10, quiz: false },
   { id: '7', emoji: '🌟', title: 'Customer Service Excellence',  description: 'Delivering outstanding service to internal and external customers.',color: '#9333EA', topics: 4, steps: 13, quiz: true  },
   { id: '8', emoji: '🔍', title: 'Fabric Inspection Techniques', description: 'Advanced fabric analysis and defect identification methods.', color: '#0891B2', topics: 5, steps: 16, quiz: false },
@@ -51,7 +51,7 @@ export default function PreviewSubjectsPage() {
         </nav>
         <div className="p-3 border-t border-white/[0.07]">
           <div className="sb-item flex items-center gap-2.5 px-3 py-2.5 mb-1 rounded-lg bg-white/[0.04]">
-            <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">R</div>
+            <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">A</div>
             <div className="sb-hide flex-1 min-w-0">
               <p className="text-xs font-semibold text-white truncate">Alex Morgan</p>
               <p className="text-[10px] text-violet-400/60 truncate">Operations · Team Lead</p>

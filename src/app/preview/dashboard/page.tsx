@@ -11,7 +11,7 @@ const inProgress = [
 ]
 const notStarted = [
   { id: '3', emoji: '🎯', title: 'Quality Control Standards', color: '#DB2777', completed: 0, total: 22, percent: 0, due: 'Jun 15' },
-  { id: '4', emoji: '💡', title: 'Workplace Compliance 2024', color: '#7C3AED', completed: 0, total: 14, percent: 0, due: null     },
+  { id: '4', emoji: '💡', title: 'Workplace Compliance', color: '#7C3AED', completed: 0, total: 14, percent: 0, due: null     },
 ]
 const completedModules = [
   { id: '5', emoji: '📊', title: 'Production Planning Basics', color: '#0284C7', completed: 10, total: 10, percent: 100, due: null },
@@ -96,8 +96,8 @@ export default function PreviewDashboard() {
         </nav>
         <div className="p-3 border-t border-white/[0.07]">
           <div className="sb-item flex items-center gap-2.5 px-3 py-2.5 mb-1 rounded-lg bg-white/[0.04]">
-            <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">T</div>
-            <p className="sb-hide text-xs font-semibold text-white truncate flex-1">Tharushi Atukorala</p>
+            <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">P</div>
+            <p className="sb-hide text-xs font-semibold text-white truncate flex-1">Priya Shah</p>
           </div>
           <Link href="/login" title="Back to Login" className="sb-item flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
             <NavBack className="w-4 h-4 shrink-0" />
@@ -117,7 +117,7 @@ export default function PreviewDashboard() {
           <div className="relative z-10 flex items-center justify-between gap-4">
             <div>
               <p className="text-violet-400 text-sm font-medium mb-1">Welcome back 👋</p>
-              <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Tharushi Atukorala</h1>
+              <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">Priya Shah</h1>
               <p className="text-violet-300/70 text-sm mt-2">You've completed 1 of 5 modules.</p>
             </div>
             <div className="shrink-0 text-center hidden sm:block">
