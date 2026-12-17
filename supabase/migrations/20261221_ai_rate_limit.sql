@@ -2,7 +2,7 @@
 -- AI USAGE / RATE LIMITING
 -- ----------------------------------------------------------------------------
 -- Every AI call (assistant chat, quiz generation) records one row here so the
--- API routes can cap calls per user per hour and protect the ANTHROPIC_API_KEY
+-- API routes can cap calls per user per hour and protect the AI provider
 -- bill from abuse or runaway loops. Written and read by the service role only
 -- (RLS enabled with no policies => anon/authenticated see nothing; the service
 -- role bypasses RLS). Idempotent / re-runnable.
