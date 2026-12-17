@@ -44,7 +44,10 @@ async function sb(path: string) {
     headers: { apikey: SVC, Authorization: `Bearer ${SVC}` },
     cache: 'no-store', // never let Next.js's fetch cache serve stale progress data
   })
-  return res.json()
+  const body = await res.json()
+  // A failed query returns an error object, not a list. Treat it as empty so
+  // one bad query can't crash the whole Reports page.
+  return Array.isArray(body) ? body : []
 }
 
 // PostgREST silently caps unfiltered responses at ~1000 rows. step_progress and
@@ -85,7 +88,7 @@ export async function getAllStepProgress(orgId: string): Promise<{ user_id: stri
 export async function getLearnerReports(orgId: string): Promise<LearnerReport[]> {
   const o = `org_id=eq.${orgId}`
   const [users, subjects, stepProgress, quizCompletions] = await Promise.all([
-    sb(`profiles?role=eq.user&${o}&select=id,full_name,email,pod&order=full_name`),
+    sb(`profiles?role=eq.user&${o}&select=id,full_name,email,pod:department&order=full_name`),
     sb(`subjects?${o}&select=id,title,emoji,order_index,is_client_training,topics(id,title,steps(id))&order=order_index`),
     sbAll(`step_progress?${o}&select=user_id,step_id,completed_at`),
     sbAll(`topic_quiz_completions?${o}&select=user_id,topic_id,score,passed,completed_at`),

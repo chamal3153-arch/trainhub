@@ -15,6 +15,7 @@ export default async function TodoPage() {
     .from('assignments')
     .select('id, created_at, subjects(id, title, emoji, cover_color)')
     .eq('user_id', user.id)
+    .is('completed_at', null)
     .order('created_at', { ascending: false })
 
   const nudges = ((data ?? []) as any[]).filter(n => n.subjects)

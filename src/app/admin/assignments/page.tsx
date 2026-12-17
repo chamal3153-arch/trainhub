@@ -25,6 +25,7 @@ export default function NudgePage() {
   const [dueDate, setDueDate] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
   const dropRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => { loadAll() }, [])
@@ -77,18 +78,39 @@ export default function NudgePage() {
     })
   }
 
+  // Runs the reminders and says plainly what happened: any that failed keep
+  // the form open; saved-but-not-emailed ones show a notice on the page.
+  async function runNudges(pairs: Array<[string, string]>, token: string): Promise<boolean> {
+    const results = await Promise.allSettled(pairs.map(([sid, uid]) => callNudge(sid, uid, token)))
+    let failed = 0, notEmailed = 0
+    for (const r of results) {
+      if (r.status !== 'fulfilled' || !r.value.ok) { failed++; continue }
+      const body = await r.value.json().catch(() => ({}))
+      if (!body?.emailSent) notEmailed++
+    }
+    if (failed > 0) {
+      setError(`${failed} of ${pairs.length} reminder${pairs.length > 1 ? 's' : ''} couldn't be saved. Please try again.`)
+      return false
+    }
+    setNotice(notEmailed > 0
+      ? `Saved ${pairs.length} reminder${pairs.length > 1 ? 's' : ''}, but ${notEmailed === pairs.length ? 'no email' : `${notEmailed} email${notEmailed > 1 ? 's' : ''}`} went out because email sending isn't set up yet. Let them know another way for now.`
+      : `Sent ${pairs.length} reminder${pairs.length > 1 ? 's' : ''}.`)
+    return true
+  }
+
   async function handleAssign(e: React.FormEvent) {
     e.preventDefault()
     if (!selSubjects.length || !selUser) return
     setSaving(true)
     setError('')
+    setNotice('')
 
     const { data: { session } } = await supabase.auth.getSession()
     const token = session?.access_token ?? ''
 
-    await Promise.allSettled(selSubjects.map(sid => callNudge(sid, selUser, token)))
-
+    const ok = await runNudges(selSubjects.map(sid => [sid, selUser] as [string, string]), token)
     await loadAll()
+    if (!ok) { setSaving(false); return }
     setShowModal(false)
     setSelSubjects([])
     setSelUser('')
@@ -101,6 +123,7 @@ export default function NudgePage() {
     if (!selSubjects.length) return
     setSaving(true)
     setError('')
+    setNotice('')
 
     const { data: { session } } = await supabase.auth.getSession()
     const token = session?.access_token ?? ''
@@ -110,9 +133,9 @@ export default function NudgePage() {
       for (const u of users) pairs.push([sid, u.id])
     }
 
-    await Promise.allSettled(pairs.map(([sid, uid]) => callNudge(sid, uid, token)))
-
+    const ok = await runNudges(pairs, token)
     await loadAll()
+    if (!ok) { setSaving(false); return }
     setShowModal(false)
     setSelSubjects([])
     setSelUser('')
@@ -138,6 +161,13 @@ export default function NudgePage() {
           Send Reminder
         </Button>
       </div>
+
+      {notice && (
+        <div className="mb-6 flex items-start justify-between gap-3 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-800">
+          <p>{notice}</p>
+          <button onClick={() => setNotice('')} className="shrink-0 text-violet-500 hover:text-violet-700" aria-label="Dismiss">✕</button>
+        </div>
+      )}
 
       {loading ? (
         <div className="flex justify-center py-12">

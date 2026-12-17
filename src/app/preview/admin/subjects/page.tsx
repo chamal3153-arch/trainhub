@@ -37,9 +37,9 @@ export default function PreviewSubjectsPage() {
           {[
             { label: 'Dashboard', icon: NavDashboard,        href: '/preview/admin',          active: false },
             { label: 'Training Library', icon: NavLibrary, href: '/preview/admin/subjects', active: true  },
-            { label: 'Users', icon: NavUsers,            href: '#', active: false },
-            { label: 'Assignments', icon: NavAssign,      href: '#', active: false },
-            { label: 'Reports', icon: NavReports,          href: '#', active: false },
+            { label: 'Users', icon: NavUsers,            href: '/signup', active: false },
+            { label: 'Assignments', icon: NavAssign,      href: '/signup', active: false },
+            { label: 'Reports', icon: NavReports,          href: '/signup', active: false },
           ].map(item => (
             <Link key={item.label} href={item.href} title={item.label}
               className={`sb-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${item.active ? 'bg-violet-700 text-white shadow-md shadow-violet-900/50' : 'text-violet-300/80 hover:bg-white/[0.07] hover:text-white'}`}>
@@ -71,7 +71,7 @@ export default function PreviewSubjectsPage() {
             <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">Training Library</h1>
             <p className="text-slate-400 text-sm mt-0.5">{subjects.length} modules in your library</p>
           </div>
-          <Link href="/preview/admin/subjects/new">
+          <Link href="/signup">
             <button className="flex items-center gap-2 bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-sm">
               <Plus className="w-4 h-4" /> New Module
             </button>
@@ -114,7 +114,7 @@ export default function PreviewSubjectsPage() {
             </Link>
           ))}
 
-          <Link href="/preview/admin/subjects/new">
+          <Link href="/signup">
             <div className="bg-white rounded-2xl border-2 border-dashed border-slate-200 hover:border-violet-400 hover:bg-violet-50/30 transition-all cursor-pointer group flex flex-col items-center justify-center py-12 px-6">
               <div className="w-12 h-12 rounded-xl bg-slate-100 group-hover:bg-violet-100 flex items-center justify-center mb-3 transition-colors">
                 <Plus className="w-5 h-5 text-slate-400 group-hover:text-violet-600 transition-colors" />

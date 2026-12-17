@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import { FileText, FolderOpen } from 'lucide-react'
 import GeneralSopsClient from './GeneralSopsClient'
 
@@ -19,10 +20,14 @@ export default async function GeneralSopsPage() {
     return (
       <div className="flex flex-col items-center justify-center h-full py-32 text-center">
         <FileText className="w-12 h-12 text-slate-200 mb-4" />
-        <p className="text-slate-500 font-semibold">No General SOPs found</p>
-        <p className="text-slate-400 text-sm mt-1">
-          Run <code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs">node scripts/upload-general-sops.mjs</code> to upload SOPs.
+        <p className="text-slate-500 font-semibold">No SOPs yet</p>
+        <p className="text-slate-400 text-sm mt-1 max-w-sm">
+          SOPs live in a module called &ldquo;General SOPs&rdquo;. Each topic you add to it shows here, and your team sees them under SOPs.
         </p>
+        <Link href="/admin/subjects/new?title=General%20SOPs"
+          className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-semibold hover:bg-violet-700 transition-colors">
+          Create the SOPs module
+        </Link>
       </div>
     )
   }

@@ -84,7 +84,7 @@ export default function PreviewDashboard() {
         <nav className="flex-1 px-2 space-y-0.5">
           {[
             { label: 'My Training', icon: NavDashboard, href: '/preview/dashboard', active: true  },
-            { label: 'My Progress', icon: NavProgress, href: '#',                  active: false },
+            { label: 'My Progress', icon: NavProgress, href: '/signup',                  active: false },
           ].map(item => (
             <Link key={item.label} href={item.href} title={item.label}
               className={`sb-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${item.active ? 'bg-violet-700 text-white shadow-md shadow-violet-900/50' : 'text-violet-300/80 hover:bg-white/[0.07] hover:text-white'}`}>
@@ -99,9 +99,9 @@ export default function PreviewDashboard() {
             <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white shrink-0">P</div>
             <p className="sb-hide text-xs font-semibold text-white truncate flex-1">Priya Shah</p>
           </div>
-          <Link href="/login" title="Back to Login" className="sb-item flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
+          <Link href="/signup" title="Start your free trial" className="sb-item flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
             <NavBack className="w-4 h-4 shrink-0" />
-            <span className="sb-hide">Back to Login</span>
+            <span className="sb-hide">Start free trial</span>
           </Link>
         </div>
       </CollapsibleSidebar>

@@ -143,7 +143,7 @@ function applyTheme(t: Theme) {
 export function SettingsClient({ userId, userName, userEmail, userRole, initialTab }: Props) {
   const isAdmin = userRole === 'Administrator'
   const [activeTab, setActiveTab] = useState<Tab>(
-    initialTab && (initialTab !== 'branding' || isAdmin) ? initialTab : 'profile'
+    initialTab && initialTab !== 'notifications' && (initialTab !== 'branding' || isAdmin) ? initialTab : 'profile'
   )
 
   return (
@@ -153,7 +153,8 @@ export function SettingsClient({ userId, userName, userEmail, userRole, initialT
         <p className="px-3 pb-3 text-[11px] font-bold text-slate-400 uppercase tracking-widest">Settings</p>
         <nav className="space-y-0.5">
           <NavItem icon={User}      label="Profile"       tab="profile"       active={activeTab} onClick={() => setActiveTab('profile')} />
-          <NavItem icon={Bell}      label="Notifications" tab="notifications" active={activeTab} onClick={() => setActiveTab('notifications')} />
+          {/* Notifications tab hidden: no email or in-app message reads these
+              choices yet, so the switches would do nothing. */}
           <NavItem icon={Shield}    label="Security"      tab="security"      active={activeTab} onClick={() => setActiveTab('security')} />
           <NavItem icon={Settings2} label="Account"       tab="account"       active={activeTab} onClick={() => setActiveTab('account')} />
           {isAdmin && (
@@ -505,24 +506,6 @@ function AccountSection({ userEmail, userRole }: { userEmail: string; userRole: 
             <p className="text-sm font-semibold text-slate-700">{userRole}</p>
           </div>
         </div>
-      </SectionCard>
-
-      <SectionCard title="Preferences" description={`Customize your ${APP_NAME} experience.`}>
-        <Field label="Timezone">
-          <div className="relative">
-            <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none z-10" />
-            <select value={timezone} onChange={e => setTimezone(e.target.value)}
-              className="w-full h-10 pl-9 pr-3 text-sm border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-400 transition appearance-none cursor-pointer">
-              {TIMEZONES.map(group => (
-                <optgroup key={group.group} label={group.group}>
-                  {group.zones.map(z => (
-                    <option key={z.value} value={z.value}>{z.label}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </div>
-        </Field>
       </SectionCard>
 
       <SectionCard title="Appearance" description="Switch between light and dark mode. Changes apply immediately.">

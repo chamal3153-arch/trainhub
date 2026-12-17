@@ -41,7 +41,10 @@ export async function POST(req: NextRequest) {
       // Duplicate is fine — still send the reminder email below
     }
 
-    // Fetch trainee email + name, and subject title for the notification email
+    // Fetch trainee email + name, and subject title for the notification email.
+    // emailSent tells the page whether the email really went, so it never
+    // says "sent" when only the record was saved.
+    let emailSent = false
     if (resend) {
       const [userRes, subjectRes] = await Promise.all([
         fetch(`${SB_URL}/rest/v1/profiles?select=full_name,email&id=eq.${user_id}&limit=1`, {
@@ -60,7 +63,7 @@ export async function POST(req: NextRequest) {
           ? `https://${req.headers.get('x-forwarded-host')}`
           : new URL(req.url).origin
 
-        await resend.emails.send({
+        const { error: mailErr } = await resend.emails.send({
           from: FROM,
           to: profile.email,
           subject: `New training reminder: ${subject.emoji ?? ''} ${subject.title}`,
@@ -73,10 +76,12 @@ export async function POST(req: NextRequest) {
             senderName,
           }),
         })
+        emailSent = !mailErr
+        if (mailErr) console.error('nudge email failed:', mailErr.message)
       }
     }
 
-    return NextResponse.json({ ok: true, id: assignment?.id })
+    return NextResponse.json({ ok: true, id: assignment?.id, emailSent })
   } catch (e: any) {
     return NextResponse.json({ error: `Exception: ${e?.message ?? String(e)}` }, { status: 500 })
   }

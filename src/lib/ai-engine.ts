@@ -60,7 +60,7 @@ function progressResponse(ctx: AiContext): string {
 
 function toolsResponse(ctx: AiContext, q: string): string {
   if (ctx.tools.length === 0) {
-    return 'No tools have been added to your account yet. Ask your administrator to add them.'
+    return "I don't have a list of your team's software yet. Your administrator can add software guides to the Knowledge Base."
   }
 
   // Check if asking about a specific tool
@@ -142,7 +142,7 @@ function greetingResponse(ctx: AiContext): string {
     msg += ` You have ${inProg.length} module${inProg.length > 1 ? 's' : ''} in progress — keep it up!`
   }
 
-  msg += `\n\nHere are some things you can ask me:\n• "What tools do we use?"\n• "Show my training progress"\n• "What modules do I have?"\n• "What should I work on next?"`
+  msg += `\n\nHere are some things you can ask me:\n• "Show my training progress"\n• "What modules do I have?"\n• "What should I work on next?"`
   return msg
 }
 
@@ -152,7 +152,6 @@ function fallbackResponse(query: string): string {
     `Here's what I **can** help you with:\n` +
     `• Your training progress & completion rate\n` +
     `• Your assigned modules & steps\n` +
-    `• Software & tools your team uses\n` +
     `• Your responsibilities in your role\n` +
     `• Your team structure\n\n` +
     `For policy questions like PTO, speak to your team lead or check your company's HR documentation.`

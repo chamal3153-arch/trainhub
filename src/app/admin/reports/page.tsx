@@ -77,7 +77,7 @@ export default async function ReportsPage() {
     stepProgress,
     learnerReports,
   ] = await Promise.all([
-    supabase.from('profiles').select('id, full_name, email, pod').eq('role', 'user').order('full_name'),
+    supabase.from('profiles').select('id, full_name, email').eq('role', 'user').order('full_name'),
     supabase.from('subjects').select('id, title, emoji, order_index, is_client_training, topics(id, title, steps(id))').order('order_index'),
     // Paginated — an unfiltered Supabase query silently caps at ~1000 rows,
     // which was quietly dropping the team's most recent step completions.

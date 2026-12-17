@@ -214,7 +214,7 @@ export default function KnowledgeBasePage() {
           </div>
           <input
             type="text"
-            placeholder="Document name (e.g. Xero Reconciliation SOP)"
+            placeholder="Document name (e.g. Opening Checklist SOP)"
             value={pasteName}
             onChange={e => setPasteName(e.target.value)}
             className="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 mb-3 outline-none focus:ring-2 focus:ring-violet-500"
@@ -315,7 +315,7 @@ export default function KnowledgeBasePage() {
           Every AI conversation automatically includes these documents as context. The AI reads your SOPs and guides
           to give accurate, company-specific answers — no hallucinations about your processes.
           <br /><br />
-          <strong>Best documents to add:</strong> SOPs, onboarding guides, tool guides (Xero, Dext, Fathom),
+          <strong>Best documents to add:</strong> SOPs, onboarding guides, guides for the software your team uses,
           client processes, team responsibilities, and any policies your team refers to regularly.
         </p>
       </div>

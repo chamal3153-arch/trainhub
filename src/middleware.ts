@@ -9,6 +9,16 @@ function isExempt(path: string): boolean {
   return EXEMPT.some(p => path === p || path.startsWith(p + '/'))
 }
 
+// Learner pages that only make sense when signed in. Without this, a signed-out
+// visitor (or someone who just signed out and pressed Back) sees an empty
+// portal shell named "User" instead of the sign-in page. Admin pages and
+// Settings already redirect in their own layouts.
+const SIGNED_IN_ONLY = ['/dashboard', '/library', '/client-training', '/sops', '/todo', '/training', '/profile', '/quiz']
+
+function needsSignIn(path: string): boolean {
+  return SIGNED_IN_ONLY.some(p => path === p || path.startsWith(p + '/'))
+}
+
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req })
 
@@ -31,6 +41,13 @@ export async function middleware(req: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
   const path = req.nextUrl.pathname
+
+  if (!user && needsSignIn(path)) {
+    const url = req.nextUrl.clone()
+    url.pathname = '/login'
+    url.search = ''
+    return NextResponse.redirect(url)
+  }
 
   // Not signed in, or on an exempt page: let page-level auth handle it.
   if (!user || isExempt(path)) return res

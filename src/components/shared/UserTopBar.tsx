@@ -212,7 +212,7 @@ export function UserTopBar({ userName, userRole, completionRate }: UserTopBarPro
               onChange={e => setQuery(e.target.value)}
               onFocus={onFocus}
               onKeyDown={onKeyDown}
-              placeholder="Search modules, steps, tools…"
+              placeholder="Search modules and steps…"
               className="flex-1 text-sm text-slate-800 placeholder:text-slate-400 bg-transparent focus:outline-none"
             />
             {query ? (
