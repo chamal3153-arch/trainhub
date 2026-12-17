@@ -153,6 +153,11 @@ export default function SignupPage() {
             Already have an account?{' '}
             <a href="/login" className="text-violet-600 hover:text-violet-800 font-medium transition-colors">Sign in</a>
           </p>
+          <p className="text-center text-[11px] text-slate-400 mt-3">
+            By creating an account you agree to our{' '}
+            <a href="/terms" className="underline hover:text-slate-600">Terms</a> and{' '}
+            <a href="/privacy" className="underline hover:text-slate-600">Privacy Policy</a>.
+          </p>
         </div>
       </div>
     </div>

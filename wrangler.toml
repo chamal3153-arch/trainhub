@@ -6,10 +6,25 @@ workers_dev = true
 # Keep variables added in the Cloudflare dashboard when a build deploys.
 keep_vars = true
 
+# Pull-request Previews. Workers Builds runs only `npx wrangler preview` for
+# branch builds (no separate build step), so build the OpenNext worker here
+# when it isn't there yet. Production builds it before deploying, so this
+# step is skipped there.
+[build]
+command = "[ -f .open-next/worker.js ] || npx opennextjs-cloudflare build"
+
 [assets]
 directory = ".open-next/assets"
 
 [vars]
+NEXT_PUBLIC_SUPABASE_URL = "https://sojgzxlxedyhbziyinla.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvamd6eGx4ZWR5aGJ6aXlpbmxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM4NTAsImV4cCI6MjExMjcyOTg1MH0.LiNghD-LKYfb63Q5Bq3cbmLfyP6RpshMU7elX_mYBv4"
+RESEND_FROM = "TrainHub <onboarding@resend.dev>"
+
+# Previews don't inherit [vars]. These are the same public (browser-safe)
+# values, so a Preview talks to the live Supabase project. Previews get no
+# secrets unless they are added to the Preview base config in the dashboard.
+[previews.vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://sojgzxlxedyhbziyinla.supabase.co"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvamd6eGx4ZWR5aGJ6aXlpbmxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM4NTAsImV4cCI6MjExMjcyOTg1MH0.LiNghD-LKYfb63Q5Bq3cbmLfyP6RpshMU7elX_mYBv4"
 RESEND_FROM = "TrainHub <onboarding@resend.dev>"

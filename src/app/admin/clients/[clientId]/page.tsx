@@ -13,6 +13,18 @@ import {
 import { resolveEmbedUrl } from '@/lib/resolveEmbedUrl'
 import { RichTextEditor } from '@/components/shared/RichTextEditor'
 
+// SQL-editor link for this deployment's own Supabase project, derived from the
+// configured URL — never a hardcoded project ref. (These setup cards only ever
+// show if a table is missing; they should point at the admin's own project.)
+const SUPABASE_SQL_EDITOR_URL = (() => {
+  try {
+    const ref = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').hostname.split('.')[0]
+    return ref ? `https://supabase.com/dashboard/project/${ref}/sql` : 'https://supabase.com/dashboard'
+  } catch {
+    return 'https://supabase.com/dashboard'
+  }
+})()
+
 // ── Types ──────────────────────────────────────────────────────────────────────
 
 type Subtask = {
@@ -953,7 +965,7 @@ function ClientDetailInner({ params }: Params) {
                   <p className="text-sm font-bold text-amber-800 mb-2">One-time database setup needed</p>
                   <p className="text-xs text-amber-700 mb-3">
                     Run the following SQL in your{' '}
-                    <a href="https://supabase.com/dashboard/project/yqefhohpfdcfripuswpw/sql" target="_blank" rel="noopener noreferrer" className="underline font-semibold">Supabase SQL Editor</a>:
+                    <a href={SUPABASE_SQL_EDITOR_URL} target="_blank" rel="noopener noreferrer" className="underline font-semibold">Supabase SQL Editor</a>:
                   </p>
                   <pre className="text-[11px] bg-white border border-amber-200 rounded-xl p-4 text-slate-700 overflow-x-auto leading-relaxed">{`CREATE TABLE IF NOT EXISTS client_blocked_users (
   client_id UUID REFERENCES clients(id) ON DELETE CASCADE NOT NULL,
@@ -1027,7 +1039,7 @@ CREATE POLICY "admin_manage" ON client_blocked_users
               {commentsSetupNeeded ? (
                 <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6">
                   <p className="text-sm font-bold text-amber-800 mb-2">One-time database setup needed</p>
-                  <p className="text-xs text-amber-700 mb-3">Run the following SQL in your <a href="https://supabase.com/dashboard/project/yqefhohpfdcfripuswpw/sql" target="_blank" rel="noopener noreferrer" className="underline font-semibold">Supabase SQL Editor</a>:</p>
+                  <p className="text-xs text-amber-700 mb-3">Run the following SQL in your <a href={SUPABASE_SQL_EDITOR_URL} target="_blank" rel="noopener noreferrer" className="underline font-semibold">Supabase SQL Editor</a>:</p>
                   <pre className="text-[11px] bg-white border border-amber-200 rounded-xl p-4 text-slate-700 overflow-x-auto leading-relaxed">{`CREATE TABLE IF NOT EXISTS client_comments (
   id         UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   client_id  UUID REFERENCES clients(id) ON DELETE CASCADE NOT NULL,

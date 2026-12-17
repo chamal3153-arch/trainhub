@@ -17,3 +17,21 @@ export const DEFAULT_BRAND_COLOR = '#7C3AED'
 
 /** Default "from" address for transactional email when RESEND_FROM is unset. */
 export const DEFAULT_EMAIL_FROM = `${APP_NAME} <onboarding@resend.dev>`
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Legal contact details shown on the Terms and Privacy pages.
+//
+// These drive the public legal/privacy contact. Set them in your environment
+// BEFORE you sell to anyone — never ship a personal email address as the public
+// legal contact on a product you resell. The defaults below are obvious
+// placeholders so an unconfigured deploy is easy to spot.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Public contact for legal/privacy enquiries. Set NEXT_PUBLIC_LEGAL_CONTACT. */
+export const LEGAL_CONTACT = process.env.NEXT_PUBLIC_LEGAL_CONTACT || 'privacy@example.com'
+
+/** Legal entity that operates the service. Defaults to the product name. */
+export const LEGAL_ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY || APP_NAME
+
+/** Governing-law jurisdiction for the Terms (e.g. "England and Wales"). */
+export const LEGAL_JURISDICTION = process.env.NEXT_PUBLIC_LEGAL_JURISDICTION || 'your local jurisdiction'

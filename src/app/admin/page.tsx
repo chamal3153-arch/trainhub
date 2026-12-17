@@ -2,7 +2,7 @@
 export const dynamic = 'force-dynamic'
 
 import { createClient } from '@/lib/supabase/server'
-import { BookOpen, Users, ClipboardCheck, Award, ArrowUpRight, Activity, TrendingUp, Plus, ChevronRight } from 'lucide-react'
+import { BookOpen, Users, ClipboardCheck, Award, ArrowUpRight, Activity, TrendingUp, Plus, ChevronRight, Sparkles, Palette } from 'lucide-react'
 import Link from 'next/link'
 import { Greeting } from '@/components/shared/Greeting'
 import { formatRelativeDate } from '@/lib/utils'
@@ -105,6 +105,34 @@ export default async function AdminDashboard() {
           </button>
         </Link>
       </div>
+
+      {/* ── First-run onboarding (only while the workspace is empty) ── */}
+      {(subjectsCount ?? 0) === 0 && (
+        <div className="mb-8 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-6">
+          <div className="flex items-center gap-2 mb-1">
+            <Sparkles className="w-4 h-4 text-violet-600" />
+            <h2 className="font-bold text-slate-900">Welcome{firstName ? `, ${firstName}` : ''} — let's set up your workspace</h2>
+          </div>
+          <p className="text-sm text-slate-500 mb-5">Three quick steps to get your team training.</p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Link href="/settings" className="group rounded-xl border border-slate-200 bg-white p-4 hover:border-violet-300 hover:shadow-sm transition-all">
+              <span className="w-9 h-9 rounded-lg bg-violet-100 flex items-center justify-center mb-3"><Palette className="w-4 h-4 text-violet-700" /></span>
+              <p className="text-sm font-semibold text-slate-800 group-hover:text-violet-700">1 · Brand it</p>
+              <p className="text-xs text-slate-500 mt-0.5">Add your company name, logo and accent colour.</p>
+            </Link>
+            <Link href="/admin/subjects/new" className="group rounded-xl border border-slate-200 bg-white p-4 hover:border-violet-300 hover:shadow-sm transition-all">
+              <span className="w-9 h-9 rounded-lg bg-violet-100 flex items-center justify-center mb-3"><BookOpen className="w-4 h-4 text-violet-700" /></span>
+              <p className="text-sm font-semibold text-slate-800 group-hover:text-violet-700">2 · Create your first module</p>
+              <p className="text-xs text-slate-500 mt-0.5">Build a course with lessons, videos and docs.</p>
+            </Link>
+            <Link href="/admin/users" className="group rounded-xl border border-slate-200 bg-white p-4 hover:border-violet-300 hover:shadow-sm transition-all">
+              <span className="w-9 h-9 rounded-lg bg-violet-100 flex items-center justify-center mb-3"><Users className="w-4 h-4 text-violet-700" /></span>
+              <p className="text-sm font-semibold text-slate-800 group-hover:text-violet-700">3 · Invite your team</p>
+              <p className="text-xs text-slate-500 mt-0.5">Send invites and assign their training.</p>
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* ── Stats grid ── */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-8">

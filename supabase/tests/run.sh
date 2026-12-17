@@ -37,16 +37,16 @@ echo "# schema.sql";   $PSQL -qf "$REPO/supabase/schema.sql" >/dev/null
 echo "# migrations"
 for m in $(ls "$REPO"/supabase/migrations/*.sql | sort); do
   base=$(basename "$m")
-  [ "$base" = "20261213_multi_tenancy.sql" ] && continue
-  # Branding/avatars migrations depend on Supabase's `storage` schema (absent
-  # in vanilla Postgres) and are irrelevant to tenant-RLS isolation.
-  [ "$base" = "20261214_branding.sql" ] && continue
-  [ "$base" = "20261215_avatars_bucket.sql" ] && continue
+  # The branding/avatars migrations use Supabase's `storage` schema; _auth_shim.sql
+  # provides a minimal stand-in so the full production migration set runs here.
   # tolerate objects that overlap with schema.sql; fail on anything else
   if ! $PSQL -qf "$m" 2>"$WORK/err"; then
     grep -qiE 'already exists' "$WORK/err" || { echo "ERROR in $base:"; cat "$WORK/err"; exit 1; }
     $PSQL -qf "$m" >/dev/null 2>&1 || true
   fi
 done
-echo "# multi_tenancy migration"; $PSQL -qf "$REPO/supabase/migrations/20261213_multi_tenancy.sql" >/dev/null
+# Migrations run in natural filename order above — the same order full_setup.sql
+# and a real Supabase project apply them — so 20261213_multi_tenancy.sql (which
+# defines set_org_id/current_org_id/is_admin) lands before later migrations that
+# reference those functions (e.g. 20261216_secure_signup_metadata.sql).
 echo "# isolation assertions";    $PSQL -f "$TESTS/isolation.sql" 2>&1 | grep -E 'PASS|FAIL|PASSED|ERROR' || true

@@ -24,7 +24,7 @@ interface Props {
 
 const SUGGESTED = [
   'Show my training progress',
-  'What tools does our team use?',
+  'Summarize my current module',
   'What are my responsibilities?',
 ]
 
@@ -78,12 +78,11 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { setCtxLoading(false); return }
 
-      const [profileRes, subjectsRes, stepProgressRes, toolsRes] = await Promise.all([
+      const [profileRes, subjectsRes, stepProgressRes] = await Promise.all([
         supabase.from('profiles').select('full_name, role').eq('id', user.id).single(),
         // Same core learning path the dashboard shows (assignments are only nudges)
         supabase.from('subjects').select('id, title, emoji, cover_color, order_index, is_client_training, topics(steps(id))').order('order_index'),
         supabase.from('step_progress').select('step_id').eq('user_id', user.id),
-        supabase.from('tools').select('name, emoji, category, description, website_url').order('name'),
       ])
 
       const completedIds = new Set((stepProgressRes.data ?? []).map((p: any) => p.step_id))
@@ -111,7 +110,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
         userRole:       profileRes.data?.role === 'admin' ? 'Administrator' : 'Member',
         completionRate: rate,
         modules,
-        tools: toolsRes.data ?? [],
+        tools: [],
       })
       setCtxLoading(false)
     }
@@ -320,7 +319,7 @@ export function AiAssistantPanel({ open, onClose, userName, completionRate }: Pr
                   <p className="text-xl font-bold text-slate-900 mb-1">Hey there! 👋</p>
                   <p className="text-sm text-slate-600 leading-relaxed mb-6">
                     I&apos;m your friendly AI teammate, powered by your actual {APP_NAME} data.
-                    Ask me about your progress, tools, training modules, or responsibilities.
+                    Ask me about your progress, training modules, or responsibilities.
                   </p>
                   <div className="space-y-2">
                     {SUGGESTED.map(q => (

@@ -1,7 +1,7 @@
-import { APP_NAME } from '@/lib/brand'
+import { APP_NAME, LEGAL_CONTACT } from '@/lib/brand'
 
-export const LEGAL_UPDATED = '14 December 2026'
-export const LEGAL_CONTACT = 'chamal.ckj@gmail.com'
+export const LEGAL_UPDATED = '16 December 2026'
+export { LEGAL_CONTACT }
 
 export function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (

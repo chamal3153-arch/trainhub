@@ -978,3 +978,178 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated, service_
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO authenticated, service_role;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT SELECT ON TABLES TO anon;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO authenticated, service_role;
+
+
+-- ============================================================================
+-- LOCK DOWN COLUMN PRIVILEGES AND CLOSE TENANT GAPS
+-- ----------------------------------------------------------------------------
+-- The broad "GRANT ... UPDATE ON ALL TABLES ... TO authenticated" above, with
+-- the ownership UPDATE policies, would otherwise let any learner set their own
+-- profiles.role = 'admin', and any admin set organizations.subscription_status
+-- = 'active' (skipping Stripe). Role changes go through /api/admin/set-role and
+-- billing through the Stripe webhook, both service-role, so the browser never
+-- needs to write those columns. Also adds the missing org isolation on
+-- client_comments. Mirrors 20261218_lock_down_privileges.sql.
+-- Run AFTER the grants above. Idempotent / re-runnable.
+-- ============================================================================
+
+-- profiles: users may only edit their own display fields.
+REVOKE INSERT, UPDATE ON public.profiles FROM authenticated, anon;
+GRANT UPDATE (full_name, avatar_url, department) ON public.profiles TO authenticated;
+
+-- organizations: admins may only edit branding. Billing/identity columns are
+-- written by the service role (signup, checkout, Stripe webhook) only.
+REVOKE INSERT, UPDATE, DELETE ON public.organizations FROM authenticated, anon;
+GRANT UPDATE (name, brand_color, logo_url) ON public.organizations TO authenticated;
+
+-- client_comments: scope to the organization like every other tenant table.
+ALTER TABLE public.client_comments ADD COLUMN IF NOT EXISTS org_id uuid REFERENCES public.organizations(id) ON DELETE CASCADE;
+UPDATE public.client_comments cc SET org_id = c.org_id
+  FROM public.clients c WHERE c.id = cc.client_id AND cc.org_id IS NULL;
+CREATE INDEX IF NOT EXISTS client_comments_org_id_idx ON public.client_comments(org_id);
+CREATE INDEX IF NOT EXISTS client_comments_client_id_idx ON public.client_comments(client_id);
+DROP TRIGGER IF EXISTS set_org_id_trg ON public.client_comments;
+CREATE TRIGGER set_org_id_trg BEFORE INSERT ON public.client_comments
+  FOR EACH ROW EXECUTE FUNCTION public.set_org_id();
+DROP POLICY IF EXISTS org_isolation ON public.client_comments;
+CREATE POLICY org_isolation ON public.client_comments AS RESTRICTIVE FOR ALL
+  USING (org_id = public.current_org_id())
+  WITH CHECK (org_id = public.current_org_id());
+
+-- is_admin had no fixed search_path (advisor warning 0011).
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'admin');
+$$;
+
+
+-- ============================================================================
+-- CLIENT BLOCKED USERS (per-client training access control)
+-- ----------------------------------------------------------------------------
+-- The admin "Access" tab hides a client's training from specific team members.
+-- The app reads/writes this table with the anon key (RLS) and inserts WITHOUT
+-- org_id, relying on the set_org_id() trigger to stamp it — the same
+-- multi-tenancy pattern every other tenant table uses. Without this table the
+-- admin UI falls back to a manual-SQL setup card, so it ships in the schema.
+--
+-- Run AFTER 20261213_multi_tenancy.sql (needs set_org_id / current_org_id /
+-- is_admin and the organizations table). Idempotent / re-runnable.
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS client_blocked_users (
+  client_id  UUID REFERENCES clients(id)       ON DELETE CASCADE NOT NULL,
+  user_id    UUID REFERENCES profiles(id)      ON DELETE CASCADE NOT NULL,
+  org_id     UUID REFERENCES organizations(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  PRIMARY KEY (client_id, user_id)
+);
+
+-- Backfill org_id from the parent client for any pre-existing rows, then
+-- enforce presence (fresh installs have none).
+UPDATE client_blocked_users b
+   SET org_id = c.org_id
+  FROM clients c
+ WHERE b.client_id = c.id AND b.org_id IS NULL;
+ALTER TABLE client_blocked_users ALTER COLUMN org_id SET NOT NULL;
+
+CREATE INDEX IF NOT EXISTS client_blocked_users_org_id_idx ON client_blocked_users(org_id);
+CREATE INDEX IF NOT EXISTS client_blocked_users_client_idx ON client_blocked_users(client_id);
+
+ALTER TABLE client_blocked_users ENABLE ROW LEVEL SECURITY;
+
+-- Auto-stamp org_id on insert (anon-key inserts send no org_id).
+DROP TRIGGER IF EXISTS set_org_id_trg ON client_blocked_users;
+CREATE TRIGGER set_org_id_trg BEFORE INSERT ON client_blocked_users
+  FOR EACH ROW EXECUTE FUNCTION set_org_id();
+
+-- Any signed-in member may read block entries (used to filter what learners
+-- see); only admins may change them.
+DROP POLICY IF EXISTS cbu_read ON client_blocked_users;
+CREATE POLICY cbu_read ON client_blocked_users
+  FOR SELECT TO authenticated USING (true);
+DROP POLICY IF EXISTS cbu_admin_insert ON client_blocked_users;
+CREATE POLICY cbu_admin_insert ON client_blocked_users
+  FOR INSERT TO authenticated WITH CHECK (is_admin());
+DROP POLICY IF EXISTS cbu_admin_update ON client_blocked_users;
+CREATE POLICY cbu_admin_update ON client_blocked_users
+  FOR UPDATE TO authenticated USING (is_admin()) WITH CHECK (is_admin());
+DROP POLICY IF EXISTS cbu_admin_delete ON client_blocked_users;
+CREATE POLICY cbu_admin_delete ON client_blocked_users
+  FOR DELETE TO authenticated USING (is_admin());
+
+-- Restrictive company boundary (AND-ed with the permissive policies above).
+DROP POLICY IF EXISTS org_isolation ON client_blocked_users;
+CREATE POLICY org_isolation ON client_blocked_users AS RESTRICTIVE FOR ALL
+  USING (org_id = current_org_id()) WITH CHECK (org_id = current_org_id());
+
+-- Table grants (newer Supabase projects grant nothing by default; RLS still
+-- decides rows). Mirrors 20261217_grant_api_roles.sql.
+GRANT SELECT, INSERT, UPDATE, DELETE ON client_blocked_users TO authenticated, service_role;
+
+
+-- ============================================================================
+-- PERFORMANCE: covering indexes for foreign keys
+-- ----------------------------------------------------------------------------
+-- Supabase's performance linter flagged foreign-key columns with no covering
+-- index (slow joins and slow ON DELETE CASCADE). These are plain B-tree
+-- indexes on each FK column. Safe and idempotent.
+-- ============================================================================
+
+CREATE INDEX IF NOT EXISTS assignments_assigned_by_idx ON assignments (assigned_by);
+CREATE INDEX IF NOT EXISTS assignments_user_id_idx ON assignments (user_id);
+CREATE INDEX IF NOT EXISTS client_access_progress_access_tool_id_idx ON client_access_progress (access_tool_id);
+CREATE INDEX IF NOT EXISTS client_access_tools_client_id_idx ON client_access_tools (client_id);
+CREATE INDEX IF NOT EXISTS client_blocked_users_user_id_idx ON client_blocked_users (user_id);
+CREATE INDEX IF NOT EXISTS client_comments_author_id_idx ON client_comments (author_id);
+CREATE INDEX IF NOT EXISTS client_subtask_progress_subtask_id_idx ON client_subtask_progress (subtask_id);
+CREATE INDEX IF NOT EXISTS client_subtasks_client_task_id_idx ON client_subtasks (client_task_id);
+CREATE INDEX IF NOT EXISTS client_tasks_client_id_idx ON client_tasks (client_id);
+CREATE INDEX IF NOT EXISTS client_training_assignments_trainee_id_idx ON client_training_assignments (trainee_id);
+CREATE INDEX IF NOT EXISTS client_training_assignments_trainer_id_idx ON client_training_assignments (trainer_id);
+CREATE INDEX IF NOT EXISTS clients_bookkeeper_id_idx ON clients (bookkeeper_id);
+CREATE INDEX IF NOT EXISTS clients_trainer_id_idx ON clients (trainer_id);
+CREATE INDEX IF NOT EXISTS knowledge_files_uploaded_by_idx ON knowledge_files (uploaded_by);
+CREATE INDEX IF NOT EXISTS quiz_attempt_answers_attempt_id_idx ON quiz_attempt_answers (attempt_id);
+CREATE INDEX IF NOT EXISTS quiz_attempt_answers_question_id_idx ON quiz_attempt_answers (question_id);
+CREATE INDEX IF NOT EXISTS quiz_attempt_answers_selected_option_id_idx ON quiz_attempt_answers (selected_option_id);
+CREATE INDEX IF NOT EXISTS quiz_attempts_quiz_id_idx ON quiz_attempts (quiz_id);
+CREATE INDEX IF NOT EXISTS quiz_attempts_user_id_idx ON quiz_attempts (user_id);
+CREATE INDEX IF NOT EXISTS quiz_options_question_id_idx ON quiz_options (question_id);
+CREATE INDEX IF NOT EXISTS quiz_questions_quiz_id_idx ON quiz_questions (quiz_id);
+CREATE INDEX IF NOT EXISTS step_notes_step_id_idx ON step_notes (step_id);
+CREATE INDEX IF NOT EXISTS step_progress_step_id_idx ON step_progress (step_id);
+CREATE INDEX IF NOT EXISTS steps_topic_id_idx ON steps (topic_id);
+CREATE INDEX IF NOT EXISTS subjects_created_by_idx ON subjects (created_by);
+CREATE INDEX IF NOT EXISTS topic_quiz_completions_topic_id_idx ON topic_quiz_completions (topic_id);
+CREATE INDEX IF NOT EXISTS topics_subject_id_idx ON topics (subject_id);
+
+
+-- ============================================================================
+-- AI USAGE / RATE LIMITING
+-- ----------------------------------------------------------------------------
+-- Every AI call (assistant chat, quiz generation) records one row here so the
+-- API routes can cap calls per user per hour and protect the ANTHROPIC_API_KEY
+-- bill from abuse or runaway loops. Written and read by the service role only
+-- (RLS enabled with no policies => anon/authenticated see nothing; the service
+-- role bypasses RLS). Idempotent / re-runnable.
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS ai_usage (
+  id         BIGSERIAL PRIMARY KEY,
+  user_id    UUID NOT NULL REFERENCES profiles(id)      ON DELETE CASCADE,
+  org_id     UUID          REFERENCES organizations(id) ON DELETE CASCADE,
+  kind       TEXT NOT NULL,                       -- 'chat' | 'quiz'
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS ai_usage_user_kind_time_idx ON ai_usage (user_id, kind, created_at);
+CREATE INDEX IF NOT EXISTS ai_usage_org_time_idx       ON ai_usage (org_id, created_at);
+
+ALTER TABLE ai_usage ENABLE ROW LEVEL SECURITY;
+-- No policies on purpose: only the service role (which bypasses RLS) touches it.
+
+GRANT SELECT, INSERT ON ai_usage TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE ai_usage_id_seq TO service_role;

@@ -3,6 +3,7 @@ export const maxDuration = 30
 import { NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { APP_NAME } from '@/lib/brand'
+import { enforceAiRateLimit } from '@/lib/ai-rate-limit'
 import { aiComplete, aiConfigured, AiProviderError } from '@/lib/ai'
 
 const BASE_PROMPT = `You are a helpful, friendly AI assistant built into ${APP_NAME}, a training platform for teams. Your role is to help team members quickly find information, understand their training materials, and get answers about their responsibilities and company policies.
@@ -76,6 +77,15 @@ export async function POST(req: NextRequest) {
     return new Response(
       JSON.stringify({ error: 'The AI assistant is not switched on yet.' }),
       { status: 503, headers: { 'Content-Type': 'application/json' } }
+    )
+  }
+
+  // Per-user hourly cap (protects the AI bill from abuse / runaway loops).
+  const rate = await enforceAiRateLimit(user.id, 'chat')
+  if (!rate.ok) {
+    return new Response(
+      JSON.stringify({ error: `You've reached the limit of ${rate.limit} AI messages per hour. Please try again later.` }),
+      { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(rate.retryAfter) } }
     )
   }
 
