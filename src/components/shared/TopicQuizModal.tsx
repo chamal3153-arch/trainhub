@@ -46,6 +46,9 @@ export default function TopicQuizModal({
   const [answers,     setAnswers]     = useState<number[]>([])
   const [saving,      setSaving]      = useState(false)
   const [error,       setError]       = useState('')
+  // True when the server has no AI provider set up, so no quiz can be made.
+  // Learners get a calm "carry on" message instead of an error and a retry.
+  const [noQuiz,      setNoQuiz]      = useState(false)
   const [isRetake,    setIsRetake]    = useState(false)
 
   useEffect(() => { loadQuiz() }, [])
@@ -79,6 +82,7 @@ export default function TopicQuizModal({
         body: JSON.stringify({ topicId }),
       })
       const json = await res.json()
+      if (res.status === 503) { setNoQuiz(true); return }
       if (!res.ok || !json.quiz) {
         setError(json.error ?? 'Failed to generate quiz')
         return
@@ -177,7 +181,14 @@ export default function TopicQuizModal({
         {/* ── Loading phase ─────────────────────────────────────────────── */}
         {phase === 'loading' && (
           <div className="flex-1 flex flex-col items-center justify-center py-16 gap-4">
-            {error ? (
+            {noQuiz ? (
+              <>
+                <CheckCircle2 className="w-10 h-10 text-emerald-500" />
+                <p className="text-slate-700 text-sm font-medium text-center">There's no quiz for this topic yet.</p>
+                <p className="text-slate-500 text-xs text-center max-w-xs">Your progress is saved, so you can carry on with your training.</p>
+                <Button size="sm" onClick={onClose}>Continue</Button>
+              </>
+            ) : error ? (
               <>
                 <XCircle className="w-10 h-10 text-red-400" />
                 <p className="text-slate-600 text-sm text-center max-w-xs">{error}</p>

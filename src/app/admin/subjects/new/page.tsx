@@ -25,9 +25,11 @@ export default function NewSubjectPage() {
 
 function NewSubjectInner() {
   const router = useRouter()
-  const isClientTraining = useSearchParams().get('client') === '1'
+  const params = useSearchParams()
+  const isClientTraining = params.get('client') === '1'
   const backHref = isClientTraining ? '/admin/clients' : '/admin/subjects'
-  const [title, setTitle] = useState('')
+  // ?title= pre-fills the name, e.g. from the General SOPs page's "Create" button.
+  const [title, setTitle] = useState(() => (params.get('title') ?? '').slice(0, 120))
   const [description, setDescription] = useState('')
   const [color, setColor] = useState(COVER_COLORS[0])
   const [emoji, setEmoji] = useState(COVER_EMOJIS[0])

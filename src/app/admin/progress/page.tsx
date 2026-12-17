@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic'
 
 import Link from 'next/link'
-import { Users, TrendingUp, CheckCircle2, Clock, Award, ChevronRight } from 'lucide-react'
+import { Users, TrendingUp, CheckCircle2, Clock, Award } from 'lucide-react'
 import { formatRelativeDate } from '@/lib/utils'
 import { createClient } from '@/lib/supabase/server'
 
@@ -243,10 +243,6 @@ export default async function ProgressPage() {
                     {l.lastActive ? formatRelativeDate(l.lastActive) : 'Never'}
                   </p>
 
-                  {/* Detail link */}
-                  <Link href={`/admin/progress/${l.profile.id}`} className="shrink-0 p-1.5 rounded-lg hover:bg-slate-100 transition-colors">
-                    <ChevronRight className="w-4 h-4 text-slate-400" />
-                  </Link>
                 </div>
 
                 {/* Module breakdown */}

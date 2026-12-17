@@ -38,6 +38,7 @@ export default async function UserDashboard() {
       .from('assignments')
       .select('id, created_at, subjects(id, title, emoji, cover_color)')
       .eq('user_id', user.id)
+      .is('completed_at', null)
       .order('created_at', { ascending: false }),
   ])
 

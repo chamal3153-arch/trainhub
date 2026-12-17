@@ -231,7 +231,7 @@ export function CommandPalette({ open, onClose }: Props) {
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search modules, units, steps, tools…"
+            placeholder="Search modules, units and steps…"
             className="flex-1 text-[15px] text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
           />
           {query ? (

@@ -5,9 +5,9 @@ import { BookOpen, Users, ClipboardCheck, Award, ArrowUpRight, Activity } from '
 
 const stats = [
   { label: 'Training Modules', value: 8,  icon: BookOpen,      light: 'bg-violet-50 text-violet-700',  href: '/preview/admin/subjects', change: 'View library' },
-  { label: 'Active Users',     value: 30, icon: Users,          light: 'bg-violet-50 text-violet-600',  href: '#',                        change: 'Manage team' },
-  { label: 'Assignments',      value: 54, icon: ClipboardCheck, light: 'bg-sky-50 text-sky-600',        href: '#',                        change: 'View all' },
-  { label: 'Quizzes Passed',   value: 47, icon: Award,          light: 'bg-emerald-50 text-emerald-600',href: '#',                        change: 'See reports' },
+  { label: 'Active Users',     value: 30, icon: Users,          light: 'bg-violet-50 text-violet-600',  href: '/signup',                        change: 'Manage team' },
+  { label: 'Assignments',      value: 54, icon: ClipboardCheck, light: 'bg-sky-50 text-sky-600',        href: '/signup',                        change: 'View all' },
+  { label: 'Quizzes Passed',   value: 47, icon: Award,          light: 'bg-emerald-50 text-emerald-600',href: '/signup',                        change: 'See reports' },
 ]
 
 const recentModules = [
@@ -50,9 +50,9 @@ export default function PreviewAdminDashboard() {
           {[
             { label: 'Dashboard', icon: NavDashboard,        href: '/preview/admin',    active: true },
             { label: 'Training Library', icon: NavLibrary, href: '/preview/admin/subjects', active: false },
-            { label: 'Users', icon: NavUsers,            href: '#', active: false },
-            { label: 'Assignments', icon: NavAssign,      href: '#', active: false },
-            { label: 'Reports', icon: NavReports,          href: '#', active: false },
+            { label: 'Users', icon: NavUsers,            href: '/signup', active: false },
+            { label: 'Assignments', icon: NavAssign,      href: '/signup', active: false },
+            { label: 'Reports', icon: NavReports,          href: '/signup', active: false },
           ].map(item => (
             <Link key={item.label} href={item.href} title={item.label}
               className={`sb-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${item.active ? 'bg-violet-700 text-white shadow-md shadow-violet-900/50' : 'text-violet-300/80 hover:bg-white/[0.07] hover:text-white'}`}>
@@ -70,9 +70,9 @@ export default function PreviewAdminDashboard() {
               <p className="text-[10px] text-violet-400/60 truncate">Operations · Team Lead</p>
             </div>
           </div>
-          <Link href="/login" title="Back to Login" className="sb-item flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
+          <Link href="/signup" title="Start your free trial" className="sb-item flex w-full items-center gap-3 px-3 py-2 rounded-lg text-sm text-violet-400/70 hover:bg-white/[0.07] hover:text-white transition-all">
             <NavBack className="w-4 h-4 shrink-0" />
-            <span className="sb-hide">Back to Login</span>
+            <span className="sb-hide">Start free trial</span>
           </Link>
         </div>
       </CollapsibleSidebar>
@@ -85,7 +85,7 @@ export default function PreviewAdminDashboard() {
             <h1 className="text-[22px] font-bold text-slate-900 tracking-tight">Good morning, Alex 👋</h1>
             <p className="text-slate-400 text-sm mt-0.5">Here's what's happening with your training platform.</p>
           </div>
-          <Link href="/preview/admin/subjects/new">
+          <Link href="/signup">
             <button className="flex items-center gap-2 bg-violet-700 hover:bg-violet-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors shadow-sm shadow-violet-300">
               + New Module
             </button>

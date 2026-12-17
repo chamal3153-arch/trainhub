@@ -185,7 +185,7 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
       doc.setFont('helvetica', 'normal')
       doc.setTextColor(100, 116, 139)
       doc.text(
-        `${l.email}${l.pod ? '  ·  Pod: ' + l.pod.replace(/_/g, ' ') : ''}  ·  Last active: ${fmtDate(l.lastActive)}`,
+        `${l.email}${l.pod ? '  ·  Team: ' + l.pod.replace(/_/g, ' ') : ''}  ·  Last active: ${fmtDate(l.lastActive)}`,
         14, 44
       )
       doc.setTextColor(...SLATE)
@@ -269,7 +269,7 @@ export default function ReportsDownloads({ learners: initialLearners }: { learne
 
       autoTable(doc, {
         startY: y + 8,
-        head: [['Learner', 'Email', 'Pod', 'Modules', 'Steps', 'Overall', 'Quizzes Passed', 'Avg Score', 'Last Active', 'Status']],
+        head: [['Learner', 'Email', 'Team', 'Modules', 'Steps', 'Overall', 'Quizzes Passed', 'Avg Score', 'Last Active', 'Status']],
         body: learners.map(l => [
           l.name,
           l.email,

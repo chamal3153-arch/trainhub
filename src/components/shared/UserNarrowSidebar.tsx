@@ -39,6 +39,7 @@ export function UserNarrowSidebar({ userName }: Props) {
         .from('assignments')
         .select('id')
         .eq('user_id', user.id)
+        .is('completed_at', null)
       const pending = (data ?? []).length
       setTodoCount(pending)
     }
