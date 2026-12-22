@@ -125,7 +125,7 @@ export default function LandingPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_75%_0%,rgba(124,58,237,0.45),transparent_60%),radial-gradient(ellipse_60%_50%_at_10%_100%,rgba(79,70,229,0.35),transparent_60%)]" aria-hidden />
           <div className="absolute inset-0 opacity-[0.05] bg-[linear-gradient(rgba(255,255,255,0.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.8)_1px,transparent_1px)] bg-[size:56px_56px]" aria-hidden />
 
-          <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-36 pb-20 md:pt-44 md:pb-28 grid gap-14 lg:grid-cols-[1.25fr_1fr] items-center">
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-36 pb-20 md:pt-44 md:pb-28 grid grid-cols-1 gap-14 lg:grid-cols-[1.25fr_1fr] items-center">
             <div>
               <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-slate-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
@@ -192,7 +192,7 @@ export default function LandingPage() {
 
       {/* Features */}
       <section id="features" className="mx-auto max-w-6xl px-5 sm:px-8 py-24 scroll-mt-24">
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end mb-14">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end mb-14">
           <div>
             <Eyebrow>What you get</Eyebrow>
             <h2 className="font-display mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-[#07061a] leading-[1.05]">
@@ -234,7 +234,7 @@ export default function LandingPage() {
       </section>
 
       {/* Sound familiar */}
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 py-24 grid gap-12 lg:grid-cols-2 items-center">
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 py-24 grid grid-cols-1 gap-12 lg:grid-cols-2 items-center">
         <div>
           <Eyebrow>Sound familiar?</Eyebrow>
           <h2 className="font-display mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-[#07061a] leading-[1.05]">
@@ -340,7 +340,7 @@ export default function LandingPage() {
         <div className="relative overflow-hidden rounded-[28px] bg-[#07061a] text-white">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_0%,rgba(79,70,229,0.4),transparent_60%)]" aria-hidden />
           <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-20 pb-10">
-            <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
               <div>
                 <Eyebrow dark>Get started</Eyebrow>
                 <h2 className="font-display mt-5 text-4xl sm:text-5xl font-bold tracking-tight leading-[1.05]">
