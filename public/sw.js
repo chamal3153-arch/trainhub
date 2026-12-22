@@ -1,8 +1,8 @@
-// MyLearning service worker.
+// TrainSprout service worker.
 // Pages always come from the network, so nobody sees stale training or
 // someone else's data. If the phone is offline, a small "you're offline"
 // page is shown instead of the browser's error screen.
-const CACHE = 'mylearning-offline-v1'
+const CACHE = 'trainsprout-offline-v1'
 const OFFLINE_URL = '/offline.html'
 
 self.addEventListener('install', event => {

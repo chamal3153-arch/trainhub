@@ -1,4 +1,4 @@
-# TrainHub — GP Bookkeeper Training Platform
+# TrainSprout — staff training and onboarding for small teams
 
 An internal training platform built for the GP Bookkeeper team (~30 members across 3 pods).
 

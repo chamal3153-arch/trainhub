@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-/** Registers /sw.js so phones can install MyLearning as an app. */
+/** Registers /sw.js so phones can install TrainSprout as an app. */
 export function RegisterServiceWorker() {
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return

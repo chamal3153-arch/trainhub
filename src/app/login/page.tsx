@@ -3,7 +3,7 @@
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Eye, EyeOff, AlertCircle, GraduationCap, PlayCircle } from 'lucide-react'
+import { Eye, EyeOff, AlertCircle, Sprout, PlayCircle } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 
 function GoogleLogo() {
@@ -84,7 +84,7 @@ function LoginPageInner() {
         <div className="relative z-10 flex flex-col h-full px-14 py-12">
           <div className="flex items-center gap-3 mb-16">
             <div className="w-9 h-9 rounded-xl bg-violet-600 flex items-center justify-center shadow-lg shadow-violet-900/50">
-              <GraduationCap className="w-5 h-5 text-white" />
+              <Sprout className="w-5 h-5 text-white" />
             </div>
             <span className="text-white font-bold text-lg tracking-tight">{APP_NAME}</span>
           </div>
@@ -108,7 +108,7 @@ function LoginPageInner() {
           {/* Mobile logo */}
           <div className="flex items-center gap-2.5 mb-8 lg:hidden">
             <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-white" />
+              <Sprout className="w-5 h-5 text-white" />
             </div>
             <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
           </div>

@@ -1,6 +1,6 @@
 {
-  "name": "MyLearning Training",
-  "short_name": "MyLearning",
+  "name": "TrainSprout",
+  "short_name": "TrainSprout",
   "description": "Your team's training, quizzes and progress.",
   "id": "/start",
   "start_url": "/start",

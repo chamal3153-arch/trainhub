@@ -9,8 +9,8 @@
 // Keep the product name in this one place so it can be changed in a single edit.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const APP_NAME = 'MyLearning'
-export const APP_TAGLINE = 'Training Platform'
+export const APP_NAME = 'TrainSprout'
+export const APP_TAGLINE = 'Staff training for small teams'
 
 /** Default accent colour (violet-600) used when an org sets no custom colour. */
 export const DEFAULT_BRAND_COLOR = '#7C3AED'

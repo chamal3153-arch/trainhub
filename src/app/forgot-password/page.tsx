@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { GraduationCap, ArrowLeft, Mail, CheckCircle2, AlertCircle } from 'lucide-react'
+import { Sprout, ArrowLeft, Mail, CheckCircle2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import { APP_NAME } from '@/lib/brand'
 
@@ -38,7 +38,7 @@ export default function ForgotPasswordPage() {
         {/* Logo */}
         <div className="flex items-center gap-2.5 mb-8 justify-center">
           <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center shadow-md">
-            <GraduationCap className="w-5 h-5 text-white" />
+            <Sprout className="w-5 h-5 text-white" />
           </div>
           <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
         </div>

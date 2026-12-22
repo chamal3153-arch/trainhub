@@ -19,7 +19,7 @@ directory = ".open-next/assets"
 [vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://sojgzxlxedyhbziyinla.supabase.co"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvamd6eGx4ZWR5aGJ6aXlpbmxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM4NTAsImV4cCI6MjExMjcyOTg1MH0.LiNghD-LKYfb63Q5Bq3cbmLfyP6RpshMU7elX_mYBv4"
-RESEND_FROM = "TrainHub <onboarding@resend.dev>"
+RESEND_FROM = "TrainSprout <onboarding@resend.dev>"
 
 # Previews don't inherit [vars]. These are the same public (browser-safe)
 # values, so a Preview talks to the live Supabase project. Previews get no
@@ -27,7 +27,7 @@ RESEND_FROM = "TrainHub <onboarding@resend.dev>"
 [previews.vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://sojgzxlxedyhbziyinla.supabase.co"
 NEXT_PUBLIC_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNvamd6eGx4ZWR5aGJ6aXlpbmxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNTM4NTAsImV4cCI6MjExMjcyOTg1MH0.LiNghD-LKYfb63Q5Bq3cbmLfyP6RpshMU7elX_mYBv4"
-RESEND_FROM = "TrainHub <onboarding@resend.dev>"
+RESEND_FROM = "TrainSprout <onboarding@resend.dev>"
 
 # Secrets — set via: wrangler secret put ANTHROPIC_API_KEY (etc.)
 # ANTHROPIC_API_KEY

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { GraduationCap } from 'lucide-react'
+import { Sprout } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { APP_NAME } from '@/lib/brand'
 
@@ -39,7 +39,7 @@ export function BrandMark({ subtitle }: { subtitle?: string }) {
         />
       ) : (
         <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-md shrink-0">
-          <GraduationCap className="w-4 h-4 text-white" />
+          <Sprout className="w-4 h-4 text-white" />
         </div>
       )}
       <div className="sb-hide min-w-0">

@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { GraduationCap, CheckCircle2, Clock, AlertTriangle } from 'lucide-react'
+import { Sprout, CheckCircle2, Clock, AlertTriangle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { hasAccess, trialActive, trialDaysLeft, type OrgBilling } from '@/lib/access'
 import { billingConfigured, PLAN_PRICE_LABEL } from '@/lib/stripe'
@@ -80,7 +80,7 @@ export default async function BillingPage({
       <div className="h-14 bg-white border-b border-slate-100 flex items-center px-6">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-violet-700 flex items-center justify-center">
-            <GraduationCap className="w-4 h-4 text-white" />
+            <Sprout className="w-4 h-4 text-white" />
           </div>
           <span className="font-bold text-slate-900">{APP_NAME}</span>
         </div>

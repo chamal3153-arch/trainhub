@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { GraduationCap, Eye, EyeOff, CheckCircle2, AlertCircle, Lock } from 'lucide-react'
+import { Sprout, Eye, EyeOff, CheckCircle2, AlertCircle, Lock } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 
 export default function ResetPasswordPage() {
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
         {/* Logo */}
         <div className="flex items-center gap-2.5 mb-8 justify-center">
           <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center shadow-md">
-            <GraduationCap className="w-5 h-5 text-white" />
+            <Sprout className="w-5 h-5 text-white" />
           </div>
           <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
         </div>

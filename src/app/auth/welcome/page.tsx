@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
-import { GraduationCap, Mail, ArrowRight, Loader2 } from 'lucide-react'
+import { Sprout, Mail, ArrowRight, Loader2 } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 
 function GoogleLogo() {
@@ -55,7 +55,7 @@ export default function WelcomePage() {
 
         <div className="flex items-center justify-center gap-2.5 mb-8">
           <div className="w-10 h-10 rounded-xl bg-violet-700 flex items-center justify-center shadow-lg shadow-violet-200">
-            <GraduationCap className="w-5 h-5 text-white" />
+            <Sprout className="w-5 h-5 text-white" />
           </div>
           <span className="font-bold text-xl text-slate-900">{APP_NAME}</span>
         </div>

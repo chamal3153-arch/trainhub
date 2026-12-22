@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { LayoutDashboard as NavDashboard, BookOpen as NavLibrary, Users as NavUsers, ClipboardCheck as NavAssign, BarChart3 as NavReports, TrendingUp as NavProgress, ArrowLeft as NavBack } from 'lucide-react'
 import { CollapsibleSidebar } from '@/components/shared/CollapsibleSidebar'
+import { Sprout } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 import { BookOpen, Plus, FileText, HelpCircle, ArrowRight } from 'lucide-react'
 
 const subjects = [
@@ -22,10 +24,10 @@ export default function PreviewSubjectsPage() {
         <div className="sb-head px-5 h-16 flex items-center border-b border-white/[0.07]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center shadow-md">
-              <BookOpen className="w-4 h-4 text-white" />
+              <Sprout className="w-4 h-4 text-white" />
             </div>
             <div className="sb-hide">
-              <p className="text-white font-semibold text-sm leading-none">MyLearning</p>
+              <p className="text-white font-semibold text-sm leading-none">{APP_NAME}</p>
               <p className="text-violet-500 text-[10px] mt-0.5 leading-none">Admin Portal</p>
             </div>
           </div>

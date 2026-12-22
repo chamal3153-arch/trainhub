@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import { Eye, EyeOff, AlertCircle, GraduationCap, Building2 } from 'lucide-react'
+import { Eye, EyeOff, AlertCircle, Sprout, Building2 } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 
 export default function SignupPage() {
@@ -55,7 +55,7 @@ export default function SignupPage() {
         <div className="relative z-10 flex flex-col h-full px-14 py-12">
           <div className="flex items-center gap-3 mb-16">
             <div className="w-9 h-9 rounded-xl bg-violet-600 flex items-center justify-center shadow-lg shadow-violet-900/50">
-              <GraduationCap className="w-5 h-5 text-white" />
+              <Sprout className="w-5 h-5 text-white" />
             </div>
             <span className="text-white font-bold text-lg tracking-tight">{APP_NAME}</span>
           </div>
@@ -79,7 +79,7 @@ export default function SignupPage() {
         <div className="w-full max-w-[400px]">
           <div className="flex items-center gap-2.5 mb-8 lg:hidden">
             <div className="w-9 h-9 rounded-xl bg-violet-700 flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-white" />
+              <Sprout className="w-5 h-5 text-white" />
             </div>
             <span className="font-bold text-lg text-slate-900">{APP_NAME}</span>
           </div>

@@ -1,6 +1,6 @@
-# Setting up a fresh Supabase project for MyLearning
+# Setting up a fresh Supabase project for TrainSprout
 
-This is the checklist for standing up MyLearning on a **new Supabase project**
+This is the checklist for standing up TrainSprout on a **new Supabase project**
 (for example, your own account rather than a client's). Order matters.
 
 ## 1. Create the project
@@ -42,7 +42,7 @@ Copy these from **Project Settings → API** and set them wherever the app runs
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Settings → API → anon public key | ✅ |
 | `SUPABASE_SERVICE_ROLE_KEY` | Settings → API → service_role key (**secret**) | ✅ |
 | `RESEND_API_KEY` | Resend dashboard | for emails |
-| `RESEND_FROM` | e.g. `MyLearning <onboarding@resend.dev>` | for emails |
+| `RESEND_FROM` | e.g. `TrainSprout <onboarding@resend.dev>` | for emails |
 | `ANTHROPIC_API_KEY` (server secret only, never `NEXT_PUBLIC_`) | Anthropic console | for AI chat and quiz generation |
 | `STRIPE_SECRET_KEY` | Stripe dashboard | for billing |
 | `STRIPE_PRICE_ID` | Stripe → your $29.99/mo price | for billing |
