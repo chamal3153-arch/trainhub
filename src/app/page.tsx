@@ -19,7 +19,7 @@ export const metadata = {
   description: `${APP_NAME} is a training and onboarding platform for small teams. Build courses, assign them to your staff and see who's finished, with your own branding. From the team at CostSaverAI.`,
 }
 
-const PRICE = process.env.NEXT_PUBLIC_PLAN_PRICE_LABEL ?? '$29.99 / month'
+const PRICE = process.env.NEXT_PUBLIC_PLAN_PRICE_LABEL ?? 'A$29.99 / month'
 const PRICE_AMOUNT = PRICE.split('/')[0].trim()
 const PRICE_PERIOD = PRICE.split('/')[1]?.trim() || 'month'
 

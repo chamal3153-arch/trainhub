@@ -22,4 +22,4 @@ export const STRIPE_PRICE_ID = process.env.STRIPE_PRICE_ID ?? ''
 export const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET ?? ''
 
 /** Price shown in the UI. Keep in sync with the Stripe Price. */
-export const PLAN_PRICE_LABEL = process.env.NEXT_PUBLIC_PLAN_PRICE_LABEL ?? '$29.99 / month'
+export const PLAN_PRICE_LABEL = process.env.NEXT_PUBLIC_PLAN_PRICE_LABEL ?? 'A$29.99 / month'
